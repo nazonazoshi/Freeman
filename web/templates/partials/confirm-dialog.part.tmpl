@@ -1,0 +1,8 @@
+{{/* confirm-dialog は form[data-confirm] の確認に使うモーダル（P1-1）。
+
+     ブラウザの window.confirm ではなく dialog で確認する。Svelte（web/assets/confirm.js）が
+     #confirm-root へ ConfirmDialog を mount し、対象フォームの data-confirm を本文へ写して開く。 */}}
+{{define "confirm-dialog"}}
+<div id="confirm-root"></div>
+{{asset "assets/confirm.js"}}
+{{end}}

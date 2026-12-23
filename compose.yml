@@ -1,0 +1,27 @@
+services:
+  freeman:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: freeman
+    init: true
+    ports:
+      - "127.0.0.1:8108:8108"
+    shm_size: "2gb"
+    environment:
+      FREEMAN_HOME: /home/freeman/.freeman
+      TZ: Asia/Tokyo
+      # 必要に応じてホスト側の環境変数で渡してください
+      OPENCODE_API_KEY: ${OPENCODE_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      CMD_API_KEY: ${CMD_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    volumes:
+      # 設定・SQLite DB・会話履歴・添付ファイルの永続化
+      - freeman_home:/home/freeman/.freeman
+      # Repository to work on (e.g. WORKSPACE_DIR=/path/to/my-repo docker compose up)
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+    restart: unless-stopped
+
+volumes:
+  freeman_home:

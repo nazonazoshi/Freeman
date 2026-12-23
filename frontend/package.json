@@ -1,0 +1,30 @@
+{
+  "name": "freeman-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run check && npm run build:svelte && npm run build:tailwind && npm run manifest",
+    "manifest": "node scripts/write-manifest.mjs",
+    "build:svelte": "node scripts/clean-chunks.mjs && node scripts/sync-icons.mjs && vite build",
+    "sync-icons": "node scripts/sync-icons.mjs",
+    "build:tailwind": "tailwindcss -i src/app.css -o ../web/assets/style.css --minify",
+    "watch": "tailwindcss -i src/app.css -o ../web/assets/style.css --watch",
+    "test": "vitest run",
+    "check": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^22.20.8",
+    "happy-dom": "^21.0.4",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  }
+}

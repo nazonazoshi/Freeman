@@ -1,0 +1,14 @@
+/* Tailwind CSS v4 のエントリ。
+ * ビルドは frontend/ で行い、web/assets/style.css を生成する（npm run build）。 */
+@import "tailwindcss";
+
+/* テンプレート（shell）と Svelte 画面が使うクラスを走査対象にする（自動検出に任せない）。
+ * 生成 JS が使うクラスは frontend/src の走査で賄えるため、web/assets は走査しない。 */
+@source ".";
+@source "../../web/templates";
+
+@import "./styles/theme.css";
+@import "./styles/base.css";
+@import "./styles/chat.css";
+@import "./styles/markdown.css";
+@import "./styles/components.css";

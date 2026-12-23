@@ -1,0 +1,12 @@
+# golangci-lint 設定（R3 で固定。基準は golangci-lint 2.15.0 のデフォルト linter）。
+#
+# - デフォルト linter（errcheck / ineffassign / staticcheck / unused 等）を正とする。
+# - MCP Roots の非推奨 API（SA1019）は各箇所の //nolint:staticcheck で抑制する。
+#   期限は 2027-06-30 まで。代替方針はツール引数化 or 設定化（計画書 §7.4 に移行課題を記録）。
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: standard

@@ -1,0 +1,2 @@
+{{define "options-prompt-page"}}{{template "page-head" (dict "Title" (print "Freeman - " (t "options.page.prompt")) "CSRF" true)}}
+{{template "options-body" (dict "RootID" "options-prompt-root" "Script" "assets/options-prompt.js" "InitialDataJSON" .InitialDataJSON)}}{{end}}

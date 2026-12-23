@@ -1,0 +1,2 @@
+{{define "options-maintenance-page"}}{{template "page-head" (dict "Title" (print "Freeman - " (t "options.page.maintenance")) "CSRF" true)}}
+{{template "options-body" (dict "RootID" "options-maintenance-root" "Script" "assets/options-maintenance.js" "InitialDataJSON" .InitialDataJSON)}}{{end}}

@@ -1,0 +1,20 @@
+{{/* options-body は options 8 画面の共通外枠（<body> から </html> まで）。
+
+     必須: RootID（Svelte アイランドのルート id）/ Script（画面の JS アセット）/
+           InitialDataJSON（初期データ JSON）
+     page-head の直後に呼ぶ。 */}}
+{{define "options-body"}}<body data-base-path="{{base_path}}">
+<a class="skip-link" href="#main">{{t "layout.skip_to_main"}}</a>
+<div class="flex min-h-dvh flex-col">
+{{template "site-header" (dict "Width" "max-w-5xl" "Back" true "Badge" "options" "End" "sessions")}}
+
+<main id="main" tabindex="-1" class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-6 lg:flex-row lg:items-start">
+<div id="{{.RootID}}" class="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
+{{template "loading-placeholder"}}
+</div>
+</main>
+</div>
+<script type="application/json" id="initial-data">{{.InitialDataJSON}}</script>
+{{asset .Script}}
+</body>
+</html>{{end}}

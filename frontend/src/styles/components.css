@@ -1,0 +1,1634 @@
+/* ==== 自前コンポーネント @utility 群 ====
+ * 色はテーマ変数（--color-{tone}-500 / -contrast-500 / --color-surface-*）だけを参照する。
+ * フラットデザイン方針のため inset 影・text-shadow・noise 背景は入れない。
+ * 数値系（radius / size / border）は自前変数に置く。 */
+:root {
+  --freeman-radius-field: 0;
+  --freeman-radius-box: 0;
+  --freeman-radius-selector: 0;
+  --freeman-size-field: 0.25rem;
+  --freeman-size-selector: 0.25rem;
+  --freeman-border: 1px;
+}
+
+/* fieldset 系 */
+@utility fieldset {
+  display: grid;
+  gap: 0.375rem;
+  padding-block: 0.25rem;
+  font-size: 0.75rem;
+  grid-template-columns: 1fr;
+  grid-auto-rows: max-content;
+}
+
+@utility fieldset-legend {
+  margin-block-end: -0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
+  color: var(--color-surface-50);
+  font-weight: 600;
+  margin-inline-end: auto;
+}
+
+@utility label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  white-space: nowrap;
+  color: color-mix(in oklab, currentcolor 60%, transparent);
+
+  &:has(input) {
+    cursor: pointer;
+  }
+}
+
+/* ボタン系。変種は --btn-color / --btn-fg を設定し、本体が --btn-bg 等を参照する。 */
+@utility btn {
+  --size: calc(var(--freeman-size-field) * 10);
+  --btn-p: 1rem;
+  --btn-fg: var(--color-surface-50);
+  display: inline-flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  text-align: center;
+  vertical-align: middle;
+  outline-offset: 2px;
+  user-select: none;
+  font-weight: 600;
+  border-start-start-radius: var(--join-ss, var(--freeman-radius-field));
+  border-start-end-radius: var(--join-se, var(--freeman-radius-field));
+  border-end-start-radius: var(--join-es, var(--freeman-radius-field));
+  border-end-end-radius: var(--join-ee, var(--freeman-radius-field));
+  border-width: var(--freeman-border);
+  touch-action: manipulation;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-duration: 0.2s;
+  --btn-bg: var(--btn-color, var(--color-surface-900));
+  --btn-border: var(--btn-color, var(--color-surface-900));
+  height: var(--size);
+  padding-inline: var(--btn-p);
+  font-size: var(--fontsize, 0.875rem);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border-color: var(--btn-border);
+  border-style: var(--btn-border-style, solid);
+  outline-color: var(--btn-color, var(--color-surface-50));
+
+  @media (hover: hover) {
+    &:hover {
+      --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-surface-900)), #000 7%);
+      color: var(--btn-fg);
+      --btn-border: var(--btn-bg);
+      --btn-border-style: solid;
+    }
+  }
+
+  &:active:not(.btn-active, [aria-pressed="true"], [aria-checked="true"], [aria-current]:not([aria-current="false"], [aria-current=""])) {
+    translate: 0 0.5px;
+    --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-surface-900)), #000 5%);
+    color: var(--btn-fg);
+    --btn-border: color-mix(in oklab, var(--btn-color, var(--color-surface-900)), #000 7%);
+    --btn-border-style: solid;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--btn-color, var(--color-surface-50));
+    outline-offset: 2px;
+  }
+
+  &:is(:disabled, [disabled], [aria-disabled="true"], .btn-disabled) {
+    pointer-events: none;
+    color: color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+    --btn-bg: transparent;
+    --btn-border: transparent;
+
+    &:not(.btn-ghost) {
+      background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+    }
+  }
+}
+
+@utility btn-primary {
+  --btn-color: var(--color-primary-500);
+  --btn-fg: var(--color-primary-contrast-500);
+}
+
+@utility btn-secondary {
+  --btn-color: var(--color-secondary-500);
+  --btn-fg: var(--color-secondary-contrast-500);
+}
+
+@utility btn-warning {
+  --btn-color: var(--color-warning-500);
+  --btn-fg: var(--color-warning-contrast-500);
+}
+
+@utility btn-error {
+  --btn-color: var(--color-error-500);
+  --btn-fg: var(--color-error-contrast-500);
+}
+
+@utility btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-surface-50);
+  --btn-border: transparent;
+  color: var(--color-surface-50);
+
+  @media (hover: hover) {
+    &:hover {
+      --btn-bg: transparent;
+      --btn-border: transparent;
+      background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+      color: var(--color-surface-50);
+    }
+  }
+
+  &:active {
+    background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+  }
+}
+
+@utility btn-xs {
+  --fontsize: 0.6875rem;
+  --btn-p: 0.5rem;
+  --size: calc(var(--freeman-size-field) * 6);
+}
+
+@utility btn-sm {
+  --fontsize: 0.75rem;
+  --btn-p: 0.75rem;
+  --size: calc(var(--freeman-size-field) * 8);
+}
+
+@utility btn-square {
+  padding-inline: 0;
+  width: var(--size);
+  height: var(--size);
+}
+
+/* バッジ系 */
+@utility badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--freeman-radius-selector);
+  vertical-align: middle;
+  color: var(--badge-fg);
+  border: var(--freeman-border) solid var(--badge-color, var(--color-surface-900));
+  font-size: 0.875rem;
+  width: fit-content;
+  background-color: var(--badge-bg);
+  --badge-bg: var(--badge-color, var(--color-surface-950));
+  --badge-fg: var(--color-surface-50);
+  --size: calc(var(--freeman-size-selector) * 6);
+  height: var(--size);
+  padding-inline: calc(var(--size) / 2 - var(--freeman-border));
+}
+
+@utility badge-primary {
+  --badge-color: var(--color-primary-500);
+  --badge-fg: var(--color-primary-contrast-500);
+}
+
+@utility badge-info {
+  --badge-color: var(--color-info-500);
+  --badge-fg: var(--color-info-contrast-500);
+}
+
+@utility badge-success {
+  --badge-color: var(--color-success-500);
+  --badge-fg: var(--color-success-contrast-500);
+}
+
+@utility badge-warning {
+  --badge-color: var(--color-warning-500);
+  --badge-fg: var(--color-warning-contrast-500);
+}
+
+@utility badge-error {
+  --badge-color: var(--color-error-500);
+  --badge-fg: var(--color-error-contrast-500);
+}
+
+@utility badge-ghost {
+  border-color: var(--color-surface-900);
+  background-color: var(--color-surface-900);
+  color: var(--color-surface-50);
+}
+
+/* soft は薄い混色背景＋文字色は --badge-color。 */
+@utility badge-soft {
+  color: var(--badge-color, var(--color-surface-50));
+  background-color: color-mix(in oklab, var(--badge-color, var(--color-surface-50)) 8%, transparent);
+  border-color: color-mix(in oklab, var(--badge-color, var(--color-surface-50)) 10%, transparent);
+}
+
+@utility badge-sm {
+  --size: calc(var(--freeman-size-selector) * 5);
+  font-size: 0.75rem;
+}
+
+@utility badge-xs {
+  --size: calc(var(--freeman-size-selector) * 4);
+  font-size: 0.625rem;
+}
+
+/* アラート系。アイコン＋本文を横並びにする grid。 */
+@utility alert {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  border: var(--freeman-border) solid var(--alert-border-color, var(--color-surface-900));
+  border-radius: var(--freeman-radius-box);
+  padding-inline: 1rem;
+  padding-block: 0.75rem;
+  color: var(--color-surface-50);
+  background-color: var(--alert-color, var(--color-surface-900));
+  justify-content: start;
+  justify-items: start;
+  grid-auto-flow: column;
+  grid-template-columns: auto;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+
+  &:has(> :nth-child(2)) {
+    grid-template-columns: auto minmax(auto, 1fr);
+  }
+}
+
+@utility alert-success {
+  color: var(--color-success-contrast-500);
+  --alert-border-color: var(--color-success-500);
+  --alert-color: var(--color-success-500);
+}
+
+@utility alert-warning {
+  color: var(--color-warning-contrast-500);
+  --alert-border-color: var(--color-warning-500);
+  --alert-color: var(--color-warning-500);
+}
+
+@utility alert-error {
+  color: var(--color-error-contrast-500);
+  --alert-border-color: var(--color-error-500);
+  --alert-color: var(--color-error-500);
+}
+
+@utility alert-soft {
+  color: var(--alert-color, var(--color-surface-50));
+  background: color-mix(in oklab, var(--alert-color, var(--color-surface-50)) 8%, var(--color-surface-950));
+  --alert-border-color: color-mix(in oklab, var(--alert-color, var(--color-surface-50)) 10%, var(--color-surface-950));
+}
+
+/* 入力系。幅は clamp() を既定にし、画面側の w-full が上書きする前提にする。 */
+@utility input {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 1;
+  appearance: none;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface-950);
+  padding-inline: 0.75rem;
+  vertical-align: middle;
+  white-space: nowrap;
+  --size: calc(var(--freeman-size-field) * var(--in-size-mul, 10));
+  --input-color: color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+  cursor: text;
+  width: clamp(3rem, 20rem, 100%);
+  height: var(--size);
+  font-size: var(--font-size-min, 0.875rem);
+  touch-action: manipulation;
+  border-start-start-radius: var(--join-ss, var(--freeman-radius-field));
+  border-start-end-radius: var(--join-se, var(--freeman-radius-field));
+  border-end-start-radius: var(--join-es, var(--freeman-radius-field));
+  border-end-end-radius: var(--join-ee, var(--freeman-radius-field));
+  border: var(--freeman-border) solid var(--input-color, transparent);
+
+  &::placeholder {
+    color: var(--color-surface-50);
+    opacity: 50%;
+  }
+
+  &:focus, &:focus-within {
+    --input-color: var(--color-surface-50);
+    outline: 2px solid var(--input-color);
+    outline-offset: 2px;
+  }
+
+  &:is(:disabled, [disabled]) {
+    cursor: not-allowed;
+    border-color: var(--color-surface-900);
+    background-color: var(--color-surface-900);
+    color: color-mix(in oklab, var(--color-surface-50) 40%, transparent);
+
+    &::placeholder {
+      color: var(--color-surface-50);
+      opacity: 20%;
+    }
+  }
+}
+
+@utility input-sm {
+  --in-size-mul: 8;
+  --font-size-min: 0.75rem;
+}
+
+@utility select {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 1;
+  appearance: none;
+  align-items: center;
+  gap: 0.375rem;
+  background-color: var(--color-surface-950);
+  padding-inline-start: 0.75rem;
+  padding-inline-end: 1.75rem;
+  vertical-align: middle;
+  --size: calc(var(--freeman-size-field) * var(--sl-size-mul, 10));
+  --input-color: color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+  width: clamp(3rem, 20rem, 100%);
+  height: var(--size);
+  font-size: var(--font-size-min, 0.875rem);
+  touch-action: manipulation;
+  border-start-start-radius: var(--join-ss, var(--freeman-radius-field));
+  border-start-end-radius: var(--join-se, var(--freeman-radius-field));
+  border-end-start-radius: var(--join-es, var(--freeman-radius-field));
+  border-end-end-radius: var(--join-ee, var(--freeman-radius-field));
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 20px) calc(1px + 50%), calc(100% - 16.1px) calc(1px + 50%);
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: var(--freeman-border) solid var(--input-color, transparent);
+
+  /* Chrome/Edge ではダークテーマに合う picker 表示のために base-select を有効化する。
+   * Firefox 等では OS 標準のセレクト UI へそのままフォールバックする。
+   * .settings-panel .select だけは selectedcontent の切り詰めのため appearance: none へ戻している。 */
+  @supports (appearance: base-select) {
+    &, &::picker(select) {
+      appearance: base-select;
+    }
+
+    &::picker(select) {
+      color: inherit;
+      max-height: min(24rem, 70dvh);
+      margin-inline: 0.5rem;
+      translate: -0.5rem 0;
+      border: var(--freeman-border) solid var(--color-surface-900);
+      margin-block: 0.5rem;
+      border-radius: var(--freeman-radius-box);
+      padding: 0.5rem;
+      background-color: inherit;
+    }
+
+    &::picker-icon {
+      display: none;
+    }
+
+    & selectedcontent {
+      width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    & option {
+      border-radius: var(--freeman-radius-field);
+      padding-block: 0.375rem;
+      padding-inline: calc(0.25rem * var(--option-px, 3));
+      transition-property: color, background-color;
+      transition-duration: 0.2s;
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+      white-space: normal;
+
+      &:not(:disabled) {
+        &:hover, &:focus-visible {
+          cursor: pointer;
+          background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+          outline-style: none;
+        }
+
+        &:active {
+          background-color: var(--color-surface-800);
+          color: var(--color-menu-active-fg);
+        }
+      }
+    }
+  }
+
+  &:focus, &:focus-within, &:open {
+    --input-color: var(--color-surface-50);
+    outline: 2px solid var(--input-color);
+    outline-offset: 2px;
+  }
+
+  &:open {
+    background-image: linear-gradient(135deg, transparent 50%, currentColor 50%), linear-gradient(45deg, currentColor 50%, transparent 50%);
+  }
+
+  &:is(:disabled, [disabled]) {
+    cursor: not-allowed;
+    border-color: var(--color-surface-900);
+    background-color: var(--color-surface-900);
+    color: color-mix(in oklab, var(--color-surface-50) 40%, transparent);
+
+    &::placeholder {
+      color: var(--color-surface-50);
+      opacity: 20%;
+    }
+  }
+}
+
+@utility select-sm {
+  --sl-size-mul: 8;
+  --font-size-min: 0.75rem;
+  --option-px: 2.5;
+}
+
+@utility textarea {
+  min-height: calc(0.25rem * 20);
+  flex-shrink: 1;
+  appearance: none;
+  border-radius: var(--freeman-radius-field);
+  background-color: var(--color-surface-950);
+  padding-inline: 0.75rem;
+  padding-block: 0.5rem;
+  vertical-align: middle;
+  --input-color: color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+  width: clamp(3rem, 20rem, 100%);
+  font-size: var(--font-size-min, 0.875rem);
+  touch-action: manipulation;
+  border: var(--freeman-border) solid var(--input-color, transparent);
+
+  &::placeholder {
+    color: var(--color-surface-50);
+    opacity: 50%;
+  }
+
+  &:focus, &:focus-within {
+    --input-color: var(--color-surface-50);
+    outline: 2px solid var(--input-color);
+    outline-offset: 2px;
+  }
+
+  &:is(:disabled, [disabled]) {
+    cursor: not-allowed;
+    border-color: var(--color-surface-900);
+    background-color: var(--color-surface-900);
+    color: color-mix(in oklab, var(--color-surface-50) 40%, transparent);
+
+    &::placeholder {
+      color: var(--color-surface-50);
+      opacity: 20%;
+    }
+  }
+}
+
+@utility checkbox {
+  border: var(--freeman-border) solid var(--input-color, color-mix(in oklab, var(--color-surface-50) 20%, transparent));
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  border-radius: var(--freeman-radius-selector);
+  padding: 0.25rem;
+  vertical-align: middle;
+  color: var(--color-surface-50);
+  --size: calc(var(--freeman-size-selector) * 6);
+  width: var(--size);
+  height: var(--size);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.2s, box-shadow 0.2s;
+  }
+
+  &::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    rotate: 45deg;
+    background-color: currentcolor;
+    opacity: 0%;
+    clip-path: polygon(20% 100%, 20% 80%, 50% 80%, 50% 80%, 70% 80%, 70% 100%);
+    font-size: 1rem;
+    line-height: 0.75;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: clip-path 0.3s, opacity 0.1s, rotate 0.3s, translate 0.3s;
+      transition-delay: 0.1s;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--input-color, currentColor);
+    outline-offset: 2px;
+  }
+
+  &:checked, &[aria-checked="true"] {
+    background-color: var(--input-color, transparent);
+
+    &::before {
+      clip-path: polygon(20% 100%, 20% 80%, 50% 80%, 50% 0%, 70% 0%, 70% 100%);
+      translate: 3.5% -7%;
+      opacity: 100%;
+    }
+  }
+
+  &:indeterminate, &[aria-checked="mixed"] {
+    background-color: var(--input-color, color-mix(in oklab, var(--color-surface-50) 20%, transparent));
+
+    &::before {
+      rotate: 0deg;
+      opacity: 100%;
+      translate: 0 -40%;
+      clip-path: polygon(20% 100%, 20% 80%, 50% 80%, 50% 80%, 80% 80%, 80% 100%);
+    }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 20%;
+  }
+}
+
+@utility checkbox-sm {
+  padding: 0.1875rem;
+  --size: calc(var(--freeman-size-selector) * 5);
+}
+
+@utility toggle {
+  border: var(--freeman-border) solid currentColor;
+  color: var(--input-color);
+  position: relative;
+  display: inline-grid;
+  flex-shrink: 0;
+  cursor: pointer;
+  appearance: none;
+  place-content: center;
+  vertical-align: middle;
+  user-select: none;
+  grid-template-columns: 0fr 1fr 1fr;
+  --radius-selector-max: calc(var(--freeman-radius-selector) + var(--freeman-radius-selector) + var(--freeman-radius-selector));
+  border-radius: calc(var(--freeman-radius-selector) + min(var(--toggle-p), var(--radius-selector-max)) + min(var(--freeman-border), var(--radius-selector-max)));
+  padding: var(--toggle-p);
+  --input-color: color-mix(in oklab, var(--color-surface-50) 50%, transparent);
+  --toggle-p: calc(var(--size) * 0.125);
+  --size: calc(var(--freeman-size-selector) * 6);
+  width: calc((var(--size) * 2) - (var(--freeman-border) + var(--toggle-p)) * 2);
+  height: var(--size);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 0.3s, grid-template-columns 0.2s;
+  }
+
+  & > * {
+    z-index: 1;
+    grid-column: span 1 / span 1;
+    grid-column-start: 2;
+    grid-row-start: 1;
+    height: 100%;
+    cursor: pointer;
+    appearance: none;
+    background-color: transparent;
+    padding: 0.125rem;
+    border: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: opacity 0.2s, rotate 0.4s;
+    }
+
+    &:nth-child(2) {
+      color: var(--color-surface-950);
+      rotate: 0deg;
+    }
+
+    &:nth-child(3) {
+      color: var(--color-surface-950);
+      opacity: 0%;
+      rotate: -15deg;
+    }
+  }
+
+  &:has(:checked) {
+    & > :nth-child(2) {
+      opacity: 0%;
+      rotate: 15deg;
+    }
+
+    & > :nth-child(3) {
+      opacity: 100%;
+      rotate: 0deg;
+    }
+  }
+
+  &::before {
+    position: relative;
+    inset-inline-start: 0;
+    grid-column-start: 2;
+    grid-row-start: 1;
+    aspect-ratio: 1 / 1;
+    height: 100%;
+    width: 100%;
+    border-radius: var(--freeman-radius-selector);
+    background-color: currentcolor;
+    translate: 0;
+    content: "";
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.1s, translate 0.2s, inset-inline-start 0.2s;
+    }
+  }
+
+  &:focus-visible, &:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &:checked, &[aria-checked="true"], &:has(> input:checked) {
+    grid-template-columns: 1fr 1fr 0fr;
+    background-color: var(--color-surface-950);
+    --input-color: var(--color-surface-50);
+
+    &::before {
+      background-color: currentcolor;
+    }
+  }
+
+  &:indeterminate {
+    grid-template-columns: 0.5fr 1fr 0.5fr;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 30%;
+
+    &::before {
+      background-color: transparent;
+      border: var(--freeman-border) solid currentColor;
+    }
+  }
+}
+
+@utility toggle-sm {
+  &:is([type="checkbox"]), &:has([type="checkbox"]) {
+    --size: calc(var(--freeman-size-selector) * 5);
+  }
+}
+
+/* カード系（既存 .card-* の置き換え用） */
+@utility card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--freeman-radius-box);
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  & > figure:first-child {
+    overflow: hidden;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+
+  & > figure:last-child {
+    overflow: hidden;
+    border-end-start-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  & > figure {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@utility card-body {
+  display: flex;
+  flex: auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+
+  & p {
+    flex-grow: 1;
+  }
+}
+
+@utility card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* 表系（<table> 要素専用）。Tailwind v4 組み込みの .table（display: table）と共存する。 */
+@utility table {
+  font-size: 0.875rem;
+  position: relative;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: var(--freeman-radius-box);
+  text-align: start;
+
+  & :where(th, td) {
+    padding-inline: 1rem;
+    padding-block: 0.75rem;
+    vertical-align: middle;
+  }
+
+  & :where(thead, tfoot) {
+    white-space: nowrap;
+    color: color-mix(in oklab, var(--color-surface-50) 60%, transparent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  & :where(thead tr :is(td, th), tbody tr:not(:last-child) :is(td, th)) {
+    border-block-end: var(--freeman-border) solid color-mix(in oklab, var(--color-surface-50) 5%, transparent);
+  }
+
+  & tr.row-hover:hover {
+    @media (hover: hover) {
+      background-color: var(--color-surface-900);
+    }
+  }
+}
+
+@utility table-sm {
+  & :where(th, td) {
+    padding-inline: 0.75rem;
+    padding-block: 0.5rem;
+  }
+
+  & :not(thead, tfoot) tr {
+    font-size: 0.75rem;
+  }
+}
+
+/* 結合（join）。--join-* 変数で隣接する要素の角丸を制御する。 */
+@utility join {
+  display: inline-flex;
+  align-items: stretch;
+  --join-ss: 0;
+  --join-se: 0;
+  --join-es: 0;
+  --join-ee: 0;
+  --join-ml: 0;
+  --join-mt: 0;
+  --join-last: 0;
+  --join-v: 0;
+  --join-h: 1;
+  --join-r: initial;
+  --join-r-ss: initial;
+  --join-r-se: initial;
+  --join-r-es: initial;
+  --join-r-ee: initial;
+
+  & > :first-child {
+    --join-ss: var(--join-r-ss, var(--join-r, var(--freeman-radius-field)));
+    --join-se: calc(var(--join-r-se, var(--join-r, var(--freeman-radius-field))) * var(--join-v));
+    --join-es: calc(var(--join-r-es, var(--join-r, var(--freeman-radius-field))) * var(--join-h));
+    --join-ee: 0;
+  }
+
+  & > :last-child {
+    --join-ss: 0;
+    --join-se: calc(var(--join-r-se, var(--join-r, var(--freeman-radius-field))) * var(--join-h));
+    --join-es: calc(var(--join-r-es, var(--join-r, var(--freeman-radius-field))) * var(--join-v));
+    --join-ee: var(--join-r-ee, var(--join-r, var(--freeman-radius-field)));
+    --join-last: 1;
+  }
+
+  & > :only-child {
+    --join-ss: var(--join-r-ss, var(--join-r, var(--freeman-radius-field)));
+    --join-se: var(--join-r-se, var(--join-r, var(--freeman-radius-field)));
+    --join-es: var(--join-r-es, var(--join-r, var(--freeman-radius-field)));
+    --join-ee: var(--join-r-ee, var(--join-r, var(--freeman-radius-field)));
+  }
+
+  & > :not(:first-child) {
+    --join-ml: calc(var(--freeman-border) * -1 * var(--join-h));
+    --join-mt: calc(var(--freeman-border) * -1 * var(--join-v));
+  }
+
+  & > :focus, & > :has(:focus) {
+    z-index: 2;
+  }
+
+  @media (hover: hover) {
+    & > .btn:hover, & > :has(.btn:hover) {
+      z-index: 1;
+    }
+  }
+}
+
+@utility join-item {
+  border-style: solid;
+  border-width: var(--freeman-border);
+  border-start-start-radius: var(--join-ss, var(--freeman-radius-field));
+  border-start-end-radius: var(--join-se, var(--freeman-radius-field));
+  border-end-start-radius: var(--join-es, var(--freeman-radius-field));
+  border-end-end-radius: var(--join-ee, var(--freeman-radius-field));
+
+  & > * {
+    --join-ss: initial;
+    --join-se: initial;
+    --join-es: initial;
+    --join-ee: initial;
+    --join-last: initial;
+  }
+
+  &:not(:disabled, [disabled], .btn-disabled) {
+    margin-inline-start: var(--join-ml, 0);
+    margin-block-start: var(--join-mt, 0);
+  }
+
+  &:is(:disabled, [disabled], .btn-disabled) {
+    border-width: var(--freeman-border);
+    border-inline-end-width: calc(var(--freeman-border) * max(var(--join-v), var(--join-last, 0)));
+    border-block-end-width: calc(var(--freeman-border) * max(var(--join-h), var(--join-last, 0)));
+  }
+}
+
+/* リスト系 */
+@utility list {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.875rem;
+
+  & > :not(:last-child)::after {
+    content: "";
+    border-block-end: var(--freeman-border) solid color-mix(in oklab, var(--color-surface-50) 5%, transparent);
+    inset-inline: var(--freeman-radius-box);
+    position: absolute;
+    bottom: 0;
+  }
+}
+
+@utility list-row {
+  --list-grid-cols: minmax(0, auto) 1fr;
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 1rem;
+  border-radius: var(--freeman-radius-box);
+  padding: 1rem;
+  word-break: break-word;
+  grid-template-columns: var(--list-grid-cols);
+
+  & > * {
+    grid-row-start: 1;
+  }
+}
+
+/* 折りたたみ系（checkbox 駆動および <details> 駆動）。
+ * 開閉は grid-template-rows と content-visibility で行う。
+ * content-visibility: hidden の領域はアクセシビリティツリーとページ内検索から除外されるため、
+ * 非表示中も検索可能にしたいコンテンツには使わないこと。
+ * 装飾擬似要素（::after）は空の content: "" だけを使う。記号文字を入れる場合は content: "記号" / "" とする。 */
+@utility collapse {
+  display: grid;
+  position: relative;
+  border-radius: var(--freeman-radius-box);
+  width: 100%;
+  grid-template-rows: max-content 0fr;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+
+  /* Tailwind CSS v4 組み込みの .collapse（visibility: collapse）が後勝ちするため、
+   * テーブル要素以外では親の visibility を継承して打ち消す。 */
+  &:not(td, tr, colgroup) {
+    visibility: inherit;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: grid-template-rows 0.2s;
+  }
+
+  & > input:is([type="checkbox"], [type="radio"]) {
+    grid-column-start: 1;
+    grid-row-start: 1;
+    appearance: none;
+    opacity: 0;
+    z-index: 1;
+    width: 100%;
+    padding: 1rem;
+    padding-inline-end: 3rem;
+    min-height: 1lh;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: background-color 0.2s ease-out;
+    }
+  }
+
+  &:is([open], [tabindex]:focus:not(.collapse-close), [tabindex]:focus-within:not(.collapse-close)),
+  &:not(.collapse-close):has(> input:is([type="checkbox"], [type="radio"]):checked),
+  &.collapse-open {
+    grid-template-rows: max-content 1fr;
+  }
+
+  &:is([open], [tabindex]:focus:not(.collapse-close), [tabindex]:focus-within:not(.collapse-close)) > .collapse-content,
+  &:not(.collapse-close) > :where(input:is([type="checkbox"], [type="radio"]):checked ~ .collapse-content),
+  &.collapse-open > .collapse-content {
+    --overflow-delay: 0.2s;
+    overflow: visible;
+    content-visibility: visible;
+    min-height: fit-content;
+    padding-block-end: 1rem;
+
+    @supports not (content-visibility: visible) {
+      visibility: visible;
+    }
+  }
+
+  &:focus-visible, &:has(> input:is([type="checkbox"], [type="radio"]):focus-visible) {
+    outline: 2px solid var(--color-surface-50);
+    outline-offset: 2px;
+  }
+
+  &:not(.collapse-close) {
+    & > input[type="checkbox"], & > input[type="radio"]:not(:checked), & > .collapse-title {
+      cursor: pointer;
+    }
+  }
+}
+
+@utility collapse-open {
+  grid-template-rows: max-content 1fr;
+
+  & > .collapse-content {
+    --overflow-delay: 0.2s;
+    overflow: visible;
+    content-visibility: visible;
+    min-height: fit-content;
+    padding-block-end: 1rem;
+
+    @supports not (content-visibility: visible) {
+      visibility: visible;
+    }
+  }
+}
+
+@utility collapse-title {
+  grid-column-start: 1;
+  grid-row-start: 1;
+  position: relative;
+  width: 100%;
+  padding: 1rem;
+  padding-inline-end: 3rem;
+  min-height: 1lh;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: background-color 0.2s ease-out;
+  }
+}
+
+@utility collapse-content {
+  --overflow-delay: 0s;
+  content-visibility: hidden;
+  overflow: clip;
+  grid-column-start: 1;
+  grid-row-start: 2;
+  min-height: 0;
+  padding-inline-start: 1rem;
+  padding-inline-end: 1rem;
+  cursor: unset;
+
+  @supports not (content-visibility: hidden) {
+    visibility: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: overflow 0.2s allow-discrete var(--overflow-delay), content-visibility 0.2s allow-discrete, visibility 0.2s allow-discrete, min-height 0.2s ease-out allow-discrete, padding 0.1s ease-out 20ms, background-color 0.2s ease-out;
+  }
+}
+
+@utility collapse-arrow {
+  & > .collapse-title::after {
+    position: absolute;
+    display: block;
+    height: 0.5rem;
+    width: 0.5rem;
+    translate: 0 -100%;
+    rotate: 45deg;
+    top: 50%;
+    inset-inline-end: 1.4rem;
+    content: "";
+    transform-origin: 75% 75%;
+    box-shadow: 2px 2px;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: translate, rotate;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 0.2s;
+    }
+  }
+
+  &:is([open]) > .collapse-title::after,
+  &.collapse-open > .collapse-title::after,
+  &:not(.collapse-close):has(> input:is([type="checkbox"], [type="radio"]):checked) > .collapse-title::after {
+    translate: 0 -50%;
+    rotate: 225deg;
+  }
+}
+
+/* モーダル系（ネイティブ dialog 前提。開状態は [open] 等で判定する） */
+@utility modal {
+  pointer-events: none;
+  visibility: hidden;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  height: 100%;
+  max-height: none;
+  width: 100%;
+  max-width: none;
+  align-items: center;
+  justify-items: center;
+  background-color: transparent;
+  padding: 0;
+  color: inherit;
+  overflow: clip;
+  overscroll-behavior: contain;
+  z-index: 999;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: overlay 0.3s allow-discrete, visibility 0.3s allow-discrete, background-color 0.3s ease-out, opacity 0.1s ease-out;
+  }
+
+  &::backdrop {
+    display: none;
+  }
+
+  &[popover] {
+    inset: 0;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    max-width: none;
+    max-height: none;
+
+    &::backdrop {
+      background-color: var(--color-scrim);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: background-color 0.3s ease-out;
+      }
+    }
+  }
+
+  &.modal-open, &[open], &:popover-open, &:target {
+    pointer-events: auto;
+    visibility: visible;
+    opacity: 100%;
+    background-color: var(--color-scrim);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: visibility 0s allow-discrete, background-color 0.3s ease-out, opacity 0.1s ease-out;
+    }
+
+    & > .modal-box {
+      translate: 0 0;
+      scale: 1;
+      opacity: 1;
+    }
+  }
+}
+
+@utility modal-box {
+  grid-column-start: 1;
+  grid-row-start: 1;
+  max-height: 100vh;
+  width: calc(11 / 12 * 100%);
+  max-width: 32rem;
+  background-color: var(--color-surface-950);
+  padding: 1.5rem;
+  border-radius: var(--freeman-radius-box);
+  scale: 95%;
+  opacity: 0;
+  box-shadow: var(--shadow-modal-color) 0 25px 50px -12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: translate 0.3s ease-out, scale 0.3s ease-out, opacity 0.2s ease-out 0.05s, box-shadow 0.3s ease-out;
+  }
+}
+
+@utility modal-backdrop {
+  grid-column-start: 1;
+  grid-row-start: 1;
+  display: grid;
+  align-self: stretch;
+  justify-self: stretch;
+  color: transparent;
+  z-index: -1;
+
+  & button {
+    cursor: pointer;
+  }
+}
+
+@utility modal-action {
+  margin-block-start: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* メニュー系 */
+@utility menu {
+  display: flex;
+  width: fit-content;
+  flex-direction: column;
+  flex-wrap: wrap;
+  padding: 0.5rem;
+  --menu-active-fg: var(--color-menu-active-fg);
+  --menu-active-bg: var(--color-surface-800);
+  font-size: 0.875rem;
+
+  & :where(li ul, li menu) {
+    position: relative;
+    margin-inline-start: 1rem;
+    padding-inline-start: 0.5rem;
+    white-space: nowrap;
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0.75rem;
+      bottom: 0.75rem;
+      background-color: var(--color-surface-50);
+      opacity: 10%;
+      width: var(--freeman-border);
+      content: "";
+    }
+  }
+
+  & :where(li > .menu-dropdown:not(.menu-dropdown-show)) {
+    display: none;
+  }
+
+  & :where(li:not(.menu-title) > *:not(ul, menu, details, .menu-title, .btn)),
+  & :where(li:not(.menu-title) > details > summary:not(.menu-title)) {
+    display: grid;
+    grid-auto-flow: column;
+    align-content: flex-start;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: var(--freeman-radius-field);
+    padding-inline: 0.75rem;
+    padding-block: 0.375rem;
+    text-align: start;
+    grid-auto-columns: minmax(auto, max-content) auto max-content;
+    user-select: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-property: color, background-color, box-shadow;
+      transition-duration: 0.2s;
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+
+  & :where(li > details > summary) {
+    outline-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  & :where(li > details > summary), & :where(li > .menu-dropdown-toggle) {
+    &::after {
+      justify-self: flex-end;
+      display: block;
+      height: 0.375rem;
+      width: 0.375rem;
+      rotate: -135deg;
+      translate: 0 -1px;
+      content: "";
+      transform-origin: 50% 50%;
+      box-shadow: 2px 2px inset;
+      pointer-events: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition-property: rotate, translate;
+        transition-duration: 0.2s;
+      }
+    }
+  }
+
+  & details {
+    overflow: hidden;
+    interpolate-size: allow-keywords;
+  }
+
+  & details::details-content {
+    block-size: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition-behavior: allow-discrete;
+      transition-property: block-size, content-visibility;
+      transition-duration: 0.2s;
+      transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+
+  & details[open]::details-content {
+    block-size: auto;
+  }
+
+  & :where(li > details[open] > summary)::after,
+  & :where(li > .menu-dropdown-toggle.menu-dropdown-show)::after {
+    rotate: 45deg;
+    translate: 0 1px;
+  }
+
+  & :where(li:not(.menu-title, .disabled) > *:not(ul, menu, details, .menu-title)):not(.menu-active, :active, .btn, [aria-current]:not([aria-current="false"], [aria-current=""])),
+  & :where(li:not(.menu-title, .disabled) > details > summary:not(.menu-title)):not(.menu-active, :active, .btn, [aria-current]:not([aria-current="false"], [aria-current=""])) {
+    &.menu-focus, &:focus-visible {
+      cursor: pointer;
+      background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+      color: var(--color-surface-50);
+      outline-style: none;
+    }
+
+    &:hover {
+      cursor: pointer;
+      background-color: color-mix(in oklab, var(--color-surface-50) 10%, transparent);
+      outline-style: none;
+    }
+  }
+
+  & :where(li) {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: stretch;
+
+    & > *:not(ul, menu, .menu-title, details, .btn):active,
+    & > *:not(ul, menu, .menu-title, details, .btn).menu-active,
+    & > *:not(ul, menu, .menu-title, details, .btn):is([aria-current]:not([aria-current="false"], [aria-current=""])),
+    & > details > summary:active {
+      outline-style: none;
+      color: var(--menu-active-fg);
+      background-color: var(--menu-active-bg);
+    }
+
+    &.menu-disabled, &:has(> [disabled]) {
+      pointer-events: none;
+      color: color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+    }
+  }
+}
+
+@utility menu-horizontal {
+  flex-direction: row;
+  align-items: flex-start;
+  display: inline-flex;
+}
+
+@utility menu-vertical {
+  flex-direction: column;
+  align-items: stretch;
+  display: inline-flex;
+}
+
+@utility menu-active {
+  outline-style: none;
+  color: var(--menu-active-fg, var(--color-menu-active-fg));
+  background-color: var(--menu-active-bg, var(--color-surface-800));
+}
+
+/* タブ系。tabs-lift の角のグラデーションは半径 0 のため幅が消え、border の形だけを再現する。 */
+@utility tabs {
+  display: flex;
+  flex-wrap: wrap;
+  --tabs-height: auto;
+  --tabs-direction: row;
+  --tab-height: calc(var(--freeman-size-field) * 10);
+  height: var(--tabs-height);
+  flex-direction: var(--tabs-direction);
+}
+
+@utility tab {
+  &:is(.tabs > .tab) {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+    appearance: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    user-select: none;
+    --tab-p: 0.75rem;
+    --tab-bg: var(--color-surface-950);
+    --tab-border-color: var(--color-surface-700);
+    --tab-order: 0;
+    border-color: transparent;
+    order: var(--tab-order);
+    height: var(--tab-height, calc(var(--freeman-size-field) * 10));
+    font-size: 0.875rem;
+    padding-inline: var(--tab-p);
+
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-surface-50);
+      }
+    }
+
+    &:is(input[type="radio"]) {
+      min-width: fit-content;
+
+      &::after {
+        content: attr(aria-label);
+      }
+    }
+
+    &:is(label) {
+      position: relative;
+
+      & input {
+        position: absolute;
+        inset: 0;
+        cursor: pointer;
+        appearance: none;
+        opacity: 0%;
+      }
+    }
+
+    &:checked, &:is(label:has(:checked)),
+    &:is(.tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""])) {
+      & + .tab-content {
+        display: block;
+      }
+    }
+
+    &:not(:checked, label:has(:checked), :hover, .tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""])) {
+      color: color-mix(in oklab, var(--color-surface-50) 50%, transparent);
+    }
+
+    &:not(input):empty {
+      flex-grow: 1;
+      cursor: default;
+    }
+
+    &:focus {
+      outline-style: none;
+    }
+
+    &:focus-visible, &:is(label:has(:checked:focus-visible)) {
+      outline: 2px solid currentColor;
+      outline-offset: -5px;
+    }
+
+    &[disabled] {
+      pointer-events: none;
+      opacity: 40%;
+    }
+  }
+}
+
+@utility tabs-lift {
+  --tabs-height: auto;
+  --tabs-direction: row;
+
+  & > .tab {
+    --tab-border: 0 0 var(--freeman-border) 0;
+    --tab-paddings: var(--freeman-border) var(--tab-p) 0 var(--tab-p);
+    --tab-border-colors: transparent transparent var(--tab-border-color) transparent;
+    border-width: var(--tab-border);
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding: var(--tab-paddings);
+    border-color: var(--tab-border-colors);
+
+    &:is(.tab-active, [aria-selected="true"], [aria-current]:not([aria-current="false"], [aria-current=""])):not(.tab-disabled, [disabled]),
+    &:is(input:checked, label:has(:checked)) {
+      --tab-border: var(--freeman-border) var(--freeman-border) 0 var(--freeman-border);
+      --tab-border-colors: var(--tab-border-color) var(--tab-border-color) transparent var(--tab-border-color);
+      --tab-paddings: 0 calc(var(--tab-p) - var(--freeman-border)) var(--freeman-border) calc(var(--tab-p) - var(--freeman-border));
+      background-color: var(--tab-bg);
+    }
+  }
+}
+
+@utility tab-active {
+  color: var(--color-surface-50);
+}
+
+/* ==== 色・角丸・レイアウト等のユーティリティ定義 ====
+ * テーマ変数（--color-surface-* 等）を参照して定義する。 */
+
+@utility bg-surface-950 {
+  background-color: var(--color-surface-950);
+}
+
+@utility bg-surface-900 {
+  background-color: var(--color-surface-900);
+}
+
+@utility bg-surface-700 {
+  background-color: var(--color-surface-700);
+}
+
+@utility border-surface-700 {
+  border-color: var(--color-surface-700);
+}
+
+@utility border-warning {
+  border-color: var(--color-warning-500);
+}
+
+@utility text-error {
+  color: var(--color-error-500);
+}
+
+@utility text-warning {
+  color: var(--color-warning-500);
+}
+
+@utility text-info {
+  color: var(--color-info-500);
+}
+
+@utility text-success {
+  color: var(--color-success-500);
+}
+
+@utility rounded-box {
+  border-radius: var(--freeman-radius-box);
+}
+
+@utility rounded-field {
+  border-radius: var(--freeman-radius-field);
+}
+
+@utility card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+@utility btn-circle {
+  border-radius: 9999px;
+  aspect-ratio: 1;
+  padding-inline: 0;
+}
+
+@utility btn-outline {
+  --btn-bg: transparent;
+  --btn-fg: var(--btn-color, var(--color-surface-50));
+  --btn-border: var(--btn-color, var(--color-surface-700));
+  --btn-border-style: solid;
+  border-color: var(--btn-border);
+  color: var(--btn-fg);
+  background-color: transparent;
+
+  @media (hover: hover) {
+    &:hover {
+      --btn-bg: color-mix(in oklab, var(--btn-color, var(--color-surface-50)) 10%, transparent);
+      background-color: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+  }
+}
+
+@utility navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 4rem;
+  padding: 0.5rem;
+}
+
+@utility navbar-start {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@utility navbar-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  flex: 0 0 auto;
+}
+
+
+@utility bg-surface-900\/95 {
+  background-color: color-mix(in oklab, var(--color-surface-900) 95%, transparent);
+}
+
+@utility loading {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  vertical-align: middle;
+  border: 2px solid color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+  border-block-start-color: var(--color-surface-50);
+  animation: freeman-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
+}
+
+@keyframes freeman-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility loading-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+@utility tabs-border {
+  border-block-end: var(--freeman-border) solid var(--color-surface-700);
+}
+
+/* link は下線リンク、radio/radio-sm はラジオボタン。 */
+@utility link {
+  color: var(--color-primary-500);
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+@utility link-hover {
+  text-decoration-line: none;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+@utility radio {
+  appearance: none;
+  cursor: pointer;
+  width: calc(var(--freeman-size-selector) * 6);
+  height: calc(var(--freeman-size-selector) * 6);
+  border-radius: 9999px;
+  border: var(--freeman-border) solid color-mix(in oklab, var(--color-surface-50) 20%, transparent);
+  background-color: transparent;
+  vertical-align: middle;
+
+  &:checked {
+    border-color: var(--color-primary-500);
+    background-color: var(--color-primary-500);
+    box-shadow: inset 0 0 0 3px var(--color-surface-950);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+  }
+}
+
+@utility radio-sm {
+  width: calc(var(--freeman-size-selector) * 5);
+  height: calc(var(--freeman-size-selector) * 5);
+}

@@ -1,0 +1,83 @@
+/* Phosphor Icons（MIT）の SVG を文字色・文字サイズに合わせて表示する。 */
+@utility icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+
+  & svg {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+/* 処理中表示。ナイフアイコン（icons/knife.svg）を回して実行中であることを示す。 */
+.knife-spinner {
+  display: inline-flex;
+  flex-shrink: 0;
+  animation: freeman-spin 1.1s linear infinite;
+}
+
+.badge .knife-spinner .icon svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+/* 非実行中表示。タイトルの前に塗り潰しのファイルアイコンを止めて置く（色は付けない）。 */
+.file-idle {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.badge .file-idle .icon svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .knife-spinner {
+    animation: none;
+  }
+}
+
+/* パネル（枠・角丸・地色の組み合わせ）。テンプレートと Svelte が同じ意味で使う。 */
+@utility panel {
+  border-radius: var(--freeman-radius-box);
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--color-surface-700);
+  background-color: var(--color-surface-950);
+}
+
+/* 補助テキスト・キャプション・注記。無効状態や待機中を表すときは使わず opacity-60 を残す。 */
+@utility muted {
+  opacity: 60%;
+}
+
+/* footer の 1 行（ラベルと値を両端に置く）。ラベルの淡色もここで与える。 */
+@utility stat-row {
+  @apply flex items-baseline justify-between gap-2;
+
+  & dt {
+    opacity: 60%;
+  }
+}
+
+/* 設定パネル。lg（64rem 以上、Tailwind の lg と同じ）では常に開いた状態で使うため、
+ * 折りたたみの手がかりである見出しの矢印をそのときだけ消す。狭い画面では残す。 */
+@utility settings-panel {
+  @media (min-width: 64rem) {
+    & > .collapse-title::after {
+      display: none;
+    }
+  }
+}
+
+/* 本文へ移動するスキップリンク。キーボードでフォーカスしたときだけ左上に出す。 */
+@utility skip-link {
+  @apply sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-50 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold;
+
+  &:focus {
+    border-radius: var(--freeman-radius-box);
+    background-color: var(--color-surface-950);
+  }
+}

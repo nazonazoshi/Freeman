@@ -1,0 +1,8 @@
+/freeman
+/freeman.exe
+/freeman-next.exe
+/next.log
+/tmp/
+# compose.yml の既定マウント先。ディレクトリだけ追跡し、中身は無視する。
+/workspace/*
+!/workspace/.gitkeep

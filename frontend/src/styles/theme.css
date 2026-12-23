@@ -1,0 +1,283 @@
+/* Skeleton 形式の freeman テーマ。
+ * ほぼ黒の面に細いボーダー、角丸なし、オレンジのアクセントで技術的なダッシュボードの見た目にする。
+ * freeman の単色を 500 番アンカーとし、明度は 50=0.97 / 500=アンカー / 950=0.05 を
+ * 結ぶ区分的線形、彩度は 500 をピークに cerberus 比率で減衰させる 10 段階スケール
+ * （彩度を一定にすると薄い段が sRGB ガムット外でクリップされるため）。
+ * accent は tertiary、Skeleton に対応の無い info は --color-info-* として自前定義する。 */
+[data-theme="freeman"] {
+	--color-primary-50: oklch(0.9700 0.0406 40.0600);
+	--color-primary-100: oklch(0.9379 0.0812 40.0600);
+	--color-primary-200: oklch(0.8738 0.1111 40.0600);
+	--color-primary-300: oklch(0.8097 0.1517 40.0600);
+	--color-primary-400: oklch(0.7455 0.1922 40.0600);
+	--color-primary-500: oklch(0.6814 0.2136 40.0600);
+	--color-primary-600: oklch(0.5411 0.1922 40.0600);
+	--color-primary-700: oklch(0.4008 0.1730 40.0600);
+	--color-primary-800: oklch(0.2605 0.1431 40.0600);
+	--color-primary-900: oklch(0.1202 0.1111 40.0600);
+	--color-primary-950: oklch(0.0500 0.0812 40.0600);
+	--color-primary-contrast-dark: var(--color-primary-950);
+	--color-primary-contrast-light: oklch(1.0000 0.0000 89.88);
+	--color-primary-contrast-50: var(--color-primary-contrast-dark);
+	--color-primary-contrast-100: var(--color-primary-contrast-dark);
+	--color-primary-contrast-200: var(--color-primary-contrast-dark);
+	--color-primary-contrast-300: var(--color-primary-contrast-dark);
+	--color-primary-contrast-400: var(--color-primary-contrast-dark);
+	--color-primary-contrast-500: var(--color-primary-contrast-light);
+	--color-primary-contrast-600: var(--color-primary-contrast-light);
+	--color-primary-contrast-700: var(--color-primary-contrast-light);
+	--color-primary-contrast-800: var(--color-primary-contrast-light);
+	--color-primary-contrast-900: var(--color-primary-contrast-light);
+	--color-primary-contrast-950: var(--color-primary-contrast-light);
+	--color-primary: var(--color-primary-500);
+	--color-secondary-50: oklch(0.9700 0.0312 286.9500);
+	--color-secondary-100: oklch(0.9403 0.0624 286.9500);
+	--color-secondary-200: oklch(0.8809 0.0854 286.9500);
+	--color-secondary-300: oklch(0.8215 0.1167 286.9500);
+	--color-secondary-400: oklch(0.7621 0.1479 286.9500);
+	--color-secondary-500: oklch(0.7027 0.1643 286.9500);
+	--color-secondary-600: oklch(0.5577 0.1479 286.9500);
+	--color-secondary-700: oklch(0.4126 0.1331 286.9500);
+	--color-secondary-800: oklch(0.2676 0.1101 286.9500);
+	--color-secondary-900: oklch(0.1225 0.0854 286.9500);
+	--color-secondary-950: oklch(0.0500 0.0624 286.9500);
+	--color-secondary-contrast-dark: oklch(0.1861 0.0305 295.55);
+	--color-secondary-contrast-light: var(--color-secondary-50);
+	--color-secondary-contrast-50: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-100: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-200: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-300: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-400: var(--color-secondary-contrast-dark);
+	--color-secondary-contrast-500: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-600: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-700: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-800: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-900: var(--color-secondary-contrast-light);
+	--color-secondary-contrast-950: var(--color-secondary-contrast-light);
+	--color-secondary: var(--color-secondary-500);
+	--color-tertiary-50: oklch(0.9700 0.0317 163.6900);
+	--color-tertiary-100: oklch(0.9537 0.0633 163.6900);
+	--color-tertiary-200: oklch(0.9210 0.0867 163.6900);
+	--color-tertiary-300: oklch(0.8883 0.1184 163.6900);
+	--color-tertiary-400: oklch(0.8557 0.1500 163.6900);
+	--color-tertiary-500: oklch(0.8230 0.1667 163.6900);
+	--color-tertiary-600: oklch(0.6512 0.1500 163.6900);
+	--color-tertiary-700: oklch(0.4794 0.1350 163.6900);
+	--color-tertiary-800: oklch(0.3077 0.1117 163.6900);
+	--color-tertiary-900: oklch(0.1359 0.0867 163.6900);
+	--color-tertiary-950: oklch(0.0500 0.0633 163.6900);
+	--color-tertiary-contrast-dark: oklch(0.2312 0.0391 169.13);
+	--color-tertiary-contrast-light: var(--color-tertiary-50);
+	--color-tertiary-contrast-50: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-100: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-200: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-300: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-400: var(--color-tertiary-contrast-dark);
+	--color-tertiary-contrast-500: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-600: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-700: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-800: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-900: var(--color-tertiary-contrast-light);
+	--color-tertiary-contrast-950: var(--color-tertiary-contrast-light);
+	--color-tertiary: var(--color-tertiary-500);
+	--color-info-50: oklch(0.9700 0.0302 252.3500);
+	--color-info-100: oklch(0.9405 0.0603 252.3500);
+	--color-info-200: oklch(0.8816 0.0825 252.3500);
+	--color-info-300: oklch(0.8226 0.1127 252.3500);
+	--color-info-400: oklch(0.7637 0.1428 252.3500);
+	--color-info-500: oklch(0.7047 0.1587 252.3500);
+	--color-info-600: oklch(0.5592 0.1428 252.3500);
+	--color-info-700: oklch(0.4137 0.1285 252.3500);
+	--color-info-800: oklch(0.2682 0.1063 252.3500);
+	--color-info-900: oklch(0.1227 0.0825 252.3500);
+	--color-info-950: oklch(0.0500 0.0603 252.3500);
+	--color-info-contrast-dark: oklch(0.2157 0.0452 254.99);
+	--color-info-contrast-light: var(--color-info-50);
+	--color-info-contrast-50: var(--color-info-contrast-dark);
+	--color-info-contrast-100: var(--color-info-contrast-dark);
+	--color-info-contrast-200: var(--color-info-contrast-dark);
+	--color-info-contrast-300: var(--color-info-contrast-dark);
+	--color-info-contrast-400: var(--color-info-contrast-dark);
+	--color-info-contrast-500: var(--color-info-contrast-light);
+	--color-info-contrast-600: var(--color-info-contrast-light);
+	--color-info-contrast-700: var(--color-info-contrast-light);
+	--color-info-contrast-800: var(--color-info-contrast-light);
+	--color-info-contrast-900: var(--color-info-contrast-light);
+	--color-info-contrast-950: var(--color-info-contrast-light);
+	--color-info: var(--color-info-500);
+	--color-success-50: oklch(0.9700 0.0401 150.0500);
+	--color-success-100: oklch(0.9526 0.0802 150.0500);
+	--color-success-200: oklch(0.9177 0.1098 150.0500);
+	--color-success-300: oklch(0.8829 0.1499 150.0500);
+	--color-success-400: oklch(0.8480 0.1900 150.0500);
+	--color-success-500: oklch(0.8132 0.2111 150.0500);
+	--color-success-600: oklch(0.6436 0.1900 150.0500);
+	--color-success-700: oklch(0.4740 0.1710 150.0500);
+	--color-success-800: oklch(0.3044 0.1414 150.0500);
+	--color-success-900: oklch(0.1348 0.1098 150.0500);
+	--color-success-950: oklch(0.0500 0.0802 150.0500);
+	--color-success-contrast-dark: oklch(0.2314 0.0536 150.21);
+	--color-success-contrast-light: var(--color-success-50);
+	--color-success-contrast-50: var(--color-success-contrast-dark);
+	--color-success-contrast-100: var(--color-success-contrast-dark);
+	--color-success-contrast-200: var(--color-success-contrast-dark);
+	--color-success-contrast-300: var(--color-success-contrast-dark);
+	--color-success-contrast-400: var(--color-success-contrast-dark);
+	--color-success-contrast-500: var(--color-success-contrast-light);
+	--color-success-contrast-600: var(--color-success-contrast-light);
+	--color-success-contrast-700: var(--color-success-contrast-light);
+	--color-success-contrast-800: var(--color-success-contrast-light);
+	--color-success-contrast-900: var(--color-success-contrast-light);
+	--color-success-contrast-950: var(--color-success-contrast-light);
+	--color-success: var(--color-success-500);
+	--color-warning-50: oklch(0.9700 0.0314 75.0400);
+	--color-warning-100: oklch(0.9526 0.0627 75.0400);
+	--color-warning-200: oklch(0.9177 0.0858 75.0400);
+	--color-warning-300: oklch(0.8828 0.1172 75.0400);
+	--color-warning-400: oklch(0.8480 0.1485 75.0400);
+	--color-warning-500: oklch(0.8131 0.1650 75.0400);
+	--color-warning-600: oklch(0.6435 0.1485 75.0400);
+	--color-warning-700: oklch(0.4739 0.1337 75.0400);
+	--color-warning-800: oklch(0.3044 0.1106 75.0400);
+	--color-warning-900: oklch(0.1348 0.0858 75.0400);
+	--color-warning-950: oklch(0.0500 0.0627 75.0400);
+	--color-warning-contrast-dark: oklch(0.2327 0.0486 77.52);
+	--color-warning-contrast-light: var(--color-warning-50);
+	--color-warning-contrast-50: var(--color-warning-contrast-dark);
+	--color-warning-contrast-100: var(--color-warning-contrast-dark);
+	--color-warning-contrast-200: var(--color-warning-contrast-dark);
+	--color-warning-contrast-300: var(--color-warning-contrast-dark);
+	--color-warning-contrast-400: var(--color-warning-contrast-dark);
+	--color-warning-contrast-500: var(--color-warning-contrast-light);
+	--color-warning-contrast-600: var(--color-warning-contrast-light);
+	--color-warning-contrast-700: var(--color-warning-contrast-light);
+	--color-warning-contrast-800: var(--color-warning-contrast-light);
+	--color-warning-contrast-900: var(--color-warning-contrast-light);
+	--color-warning-contrast-950: var(--color-warning-contrast-light);
+	--color-warning: var(--color-warning-500);
+	--color-error-50: oklch(0.9700 0.0408 25.0400);
+	--color-error-100: oklch(0.9370 0.0815 25.0400);
+	--color-error-200: oklch(0.8710 0.1116 25.0400);
+	--color-error-300: oklch(0.8050 0.1524 25.0400);
+	--color-error-400: oklch(0.7390 0.1931 25.0400);
+	--color-error-500: oklch(0.6730 0.2146 25.0400);
+	--color-error-600: oklch(0.5346 0.1931 25.0400);
+	--color-error-700: oklch(0.3961 0.1738 25.0400);
+	--color-error-800: oklch(0.2577 0.1438 25.0400);
+	--color-error-900: oklch(0.1192 0.1116 25.0400);
+	--color-error-950: oklch(0.0500 0.0815 25.0400);
+	--color-error-contrast-dark: var(--color-error-950);
+	--color-error-contrast-light: oklch(1.0000 0.0000 89.88);
+	--color-error-contrast-50: var(--color-error-contrast-dark);
+	--color-error-contrast-100: var(--color-error-contrast-dark);
+	--color-error-contrast-200: var(--color-error-contrast-dark);
+	--color-error-contrast-300: var(--color-error-contrast-dark);
+	--color-error-contrast-400: var(--color-error-contrast-dark);
+	--color-error-contrast-500: var(--color-error-contrast-light);
+	--color-error-contrast-600: var(--color-error-contrast-light);
+	--color-error-contrast-700: var(--color-error-contrast-light);
+	--color-error-contrast-800: var(--color-error-contrast-light);
+	--color-error-contrast-900: var(--color-error-contrast-light);
+	--color-error-contrast-950: var(--color-error-contrast-light);
+	--color-error: var(--color-error-500);
+	--color-surface-50: oklch(0.9304 0.0020 286.1500);
+	--color-surface-100: oklch(0.8389 0.0020 286.1500);
+	--color-surface-200: oklch(0.7474 0.0020 286.1500);
+	--color-surface-300: oklch(0.6559 0.0020 286.1500);
+	--color-surface-400: oklch(0.5644 0.0020 286.1500);
+	--color-surface-500: oklch(0.4729 0.0020 286.1500);
+	--color-surface-600: oklch(0.3814 0.0020 286.1500);
+	--color-surface-700: oklch(0.2899 0.0020 286.1500);
+	--color-surface-800: oklch(0.2186 0.0020 286.1500);
+	--color-surface-900: oklch(0.1826 0.0020 286.1500);
+	--color-surface-950: oklch(0.1452 0.0020 286.1500);
+	--color-surface-contrast-dark: var(--color-surface-950);
+	--color-surface-contrast-light: var(--color-surface-50);
+	--color-surface-contrast-50: var(--color-surface-contrast-dark);
+	--color-surface-contrast-100: var(--color-surface-contrast-dark);
+	--color-surface-contrast-200: var(--color-surface-contrast-dark);
+	--color-surface-contrast-300: var(--color-surface-contrast-dark);
+	--color-surface-contrast-400: var(--color-surface-contrast-light);
+	--color-surface-contrast-500: var(--color-surface-contrast-light);
+	--color-surface-contrast-600: var(--color-surface-contrast-light);
+	--color-surface-contrast-700: var(--color-surface-contrast-light);
+	--color-surface-contrast-800: var(--color-surface-contrast-light);
+	--color-surface-contrast-900: var(--color-surface-contrast-light);
+	--color-surface-contrast-950: var(--color-surface-contrast-light);
+	--color-surface: var(--color-surface-500);
+	--color-root-bg-light: var(--color-surface-50);
+	--color-root-bg-dark: var(--color-surface-950);
+	--color-brand-light: var(--color-primary-500);
+	--color-brand-dark: var(--color-primary-500);
+	--color-brand-contrast-light: var(--color-primary-contrast-500);
+	--color-brand-contrast-dark: var(--color-primary-contrast-500);
+	--radius-base: 0rem;
+	--radius-container: 0rem;
+	--corner-shape-base: inherit;
+	--corner-shape-container: inherit;
+	/* メニュー選択時の文字色。components.css の直書き値 oklch(0.8694 0.0027 106.46) をトークン化。 */
+	--color-menu-active-fg: oklch(0.8694 0.0027 106.46);
+	/* モーダル背景の暗幕。components.css の直書き値 oklch(0% 0 0 / 0.4) をトークン化。 */
+	--color-scrim: oklch(0% 0 0 / 0.4);
+	/* モーダルの影色。components.css の直書き値 oklch(0% 0 0 / 0.25) をトークン化。 */
+	--shadow-modal-color: oklch(0% 0 0 / 0.25);
+	color-scheme: dark;
+}
+
+@layer base {
+  [data-theme="freeman"] {
+    background-color: var(--color-surface-950);
+    color: var(--color-surface-50);
+  }
+}
+
+/* コードブロックの地色。highlight.js のテーマ（github-dark）に合わせた既定値で、
+ * テーマごとに変えたくなったときはここを上書きする。 */
+:root {
+  --color-code-bg: #0d0d0e;
+}
+
+/* UI フォントは IBM Plex Sans JP（SIL OFL 1.1、web/assets/fonts/ofl.txt）。
+ * 外部 CDN に依存せずオフラインで動かすため、woff2 を同梱して配信する。
+ * 実際に使うウェイトは 400 / 600 / 700 の 3 種（font-normal / semibold / bold）。 */
+@font-face {
+  font-family: "IBM Plex Sans JP";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-jp-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans JP";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-jp-semibold.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Sans JP";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-jp-bold.woff2") format("woff2");
+}
+
+/* Tailwind の --font-sans を差し替えると html の既定フォントに反映される。
+ * 欧文・数字は等幅で技術的な印象にし、和文は Plex、記号は OS の絵文字フォントに落とす。 */
+:root {
+  --font-sans: ui-monospace, "SF Mono", "Cascadia Mono", Consolas,
+    "IBM Plex Sans JP", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Chrome/Edge 129+ での内在サイズ（auto）トランジション有効化（プログレッシブエンハンスメント）。
+   * Firefox/Safari では即時切替へフォールバックする。 */
+  interpolate-size: allow-keywords;
+}
+
+/* テキスト選択はアクセント色で示す。 */
+::selection {
+  background: var(--color-primary-500);
+  color: var(--color-primary-contrast-500);
+}

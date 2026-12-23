@@ -1,0 +1,75 @@
+{{define "session-page"}}{{template "page-head" (dict "Title" (print "Freeman - " .Session.Title) "CSRF" true "ExtraAssets" "assets/highlight.min.css")}}
+<body data-base-path="{{base_path}}" data-session-id="{{.Session.ID}}" data-provider="{{.Session.Provider}}">
+<a class="skip-link" href="#main">{{t "layout.skip_to_main"}}</a>
+<div class="flex min-h-dvh flex-col">
+<header class="sticky top-0 z-10 border-b border-surface-700 bg-surface-900/95 backdrop-blur">
+<div class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-2 px-3 py-2">
+{{if .Session.Subagent}}
+{{/* サブエージェント画面では TOP へ戻るボタン・オプション・タイトルは出さない。
+     代わりに左端へ「親セッションへ戻る」を置く（誤って TOP へ戻らないため）。 */}}
+<a class="btn btn-ghost btn-sm shrink-0" href="{{url (print "/sessions/" .Session.ParentID)}}" data-parent-link>{{t "session.back_to_parent"}}</a>
+<div class="min-w-0 flex-1 basis-0"></div>
+{{template "subagent-badges" .Session}}
+{{else}}
+{{template "header-back"}}
+{{/* 既存セッションメニュー（Svelte アイランド）。TOP ボタンの右・タイトルの左に置く。
+     押して開いた時点で GET /session-menu を取得し、cwd ごとの最新最大 10 件を出す。 */}}
+<div id="session-menu-root" class="shrink-0"></div>
+<div class="min-w-0 flex-1 basis-0">
+<div class="relative">
+<h1 id="session-title" class="truncate text-base font-bold" title="{{.Session.Title}}">{{title_short .Session.Title 40}}</h1>
+{{/* タイトル編集の入力欄はタイトルの真上に重ねて出す（案A）。
+     開閉は Chat.svelte が hidden と aria-expanded を切り替える。 */}}
+<form id="rename-form" method="post" action="{{url (print "/sessions/" .Session.ID "/rename")}}" class="absolute start-0 top-1/2 z-20 flex max-w-[calc(100dvw-1.5rem)] -translate-y-1/2 items-center gap-1 bg-surface-900 py-1 pe-2 join" hidden>
+<input type="hidden" name="_csrf_token" value="{{csrf_token}}">
+<input type="text" name="title" value="{{.RenameTitle}}" aria-label="{{t "session.title_label"}}" placeholder="{{t "session.title_label"}}" autocomplete="off" class="input input-sm join-item w-64 min-w-0 sm:w-96">
+<button type="submit" class="btn btn-sm join-item" title="{{t "session.rename"}}">{{icon "check"}}<span class="sr-only">{{t "session.rename"}}</span></button>
+<button type="button" class="btn btn-ghost btn-sm join-item" id="rename-close" title="{{t "session.close"}}" aria-label="{{t "session.close"}}">×</button>
+</form>
+</div>
+</div>
+<button type="button" id="rename-open" class="btn btn-ghost btn-sm btn-square" data-disable-while-running aria-label="{{t "session.rename_open"}}" title="{{t "session.rename_open"}}" aria-expanded="false" aria-controls="rename-form">{{icon "pencil-simple"}}</button>
+<button type="button" id="session-id-copy" class="btn btn-ghost btn-sm btn-square" title="{{t "session.copy_id"}}" aria-label="{{t "session.copy_id"}}" data-session-id="{{.Session.ID}}">{{icon "copy"}}</button>
+<form method="post" action="{{url (print "/sessions/" .Session.ID "/delete")}}" data-confirm="{{t "session.delete_confirm"}}">
+<input type="hidden" name="_csrf_token" value="{{csrf_token}}">
+<button type="submit" class="btn btn-ghost btn-sm btn-square text-error" data-disable-while-running title="{{t "session.delete"}}" aria-label="{{t "session.delete"}}">{{icon "trash"}}</button>
+</form>
+{{template "header-options"}}
+{{end}}
+</div>
+</header>
+
+{{/* Svelte アイランド（S1-3）: 会話・composer・フッター・設定は chat-root 内で描く。
+     初期データ JSON は案A（実行中部分保存行を除く）で埋め込む。JS が無い場合も
+     ヘッダーだけは表示される shell として残す。
+     shell 側が <main id="main"> を持ち、Chat.svelte はその内側に描く。 */}}
+<main id="main" tabindex="-1" class="contents">
+<div id="chat-root" class="mx-auto flex w-full max-w-6xl grow flex-col gap-4 lg:flex-row">
+{{template "loading-placeholder"}}
+</div>
+</main>
+{{if .InitialDataJSON}}<script type="application/json" id="initial-data">{{.InitialDataJSON}}</script>{{end}}
+</div>
+{{template "confirm-dialog"}}
+{{asset "assets/highlight.min.js"}}
+{{asset "assets/chat.js"}}
+</body>
+</html>{{end}}
+
+{{define "subagent-badges"}}
+<span class="flex flex-wrap items-center gap-1">
+<span class="badge badge-soft badge-info badge-sm" data-subagent-badge>subagent</span>
+{{if .Preset}}<span class="badge badge-ghost badge-sm" data-subagent-preset>{{.Preset}}</span>{{end}}
+{{if .Label}}<span class="text-xs muted" data-subagent-label>{{.Label}}</span>{{end}}
+{{if .Running}}<span class="badge badge-soft badge-warning badge-sm" data-subagent-running>{{t "session.running"}}</span><span class="text-xs muted" data-running-since="{{.RunningSince.Format "2006-01-02T15:04:05Z07:00"}}">{{t "session.running_since" (dict "time" (timeago .RunningSince))}}</span>{{end}}
+</span>
+{{end}}
+
+{{define "subagent-readonly-notice"}}
+<div class="card mx-3 mt-auto mb-3 bg-surface-900" data-subagent-readonly>
+<div class="card-body gap-2 p-3 text-sm">
+<p>{{t "session.subagent_notice"}}</p>
+<a class="link text-xs" href="{{url (print "/sessions/" .ParentID)}}">{{t "session.back_to_parent"}}</a>
+</div>
+</div>
+{{end}}

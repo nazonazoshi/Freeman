@@ -1,0 +1,2 @@
+{{define "options-config-page"}}{{template "page-head" (dict "Title" (print "Freeman - " (t "options.page.config")) "CSRF" true)}}
+{{template "options-body" (dict "RootID" "options-config-root" "Script" "assets/options-config.js" "InitialDataJSON" .InitialDataJSON)}}{{end}}

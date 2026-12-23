@@ -1,0 +1,456 @@
+/* セッション一覧のタブ。タブが多い場合は横スクロールにし、タブ自体が潰れて読めなくならないようにする。
+ * 親に tabs tabs-lift を付けることで選択タブが面に接続する形状になる。
+ * 選択状態は aria-selected / tab-active のどちらでも効くよう自前でも下線＋太字＋背景で強調する。 */
+.session-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  /* 横専用のスクロール。overflow-x: auto だけでは overflow-y が auto に計算され、
+   * タブ内が少しでも縦にはみ出すと縦スクロールバーが出るため、縦は切る。 */
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
+  border-block-end: 1px solid var(--color-surface-700);
+  /* tabs-lift は tab-content 前提で高さを変えるため、タブ列の高さはタブ自体に合わせる。 */
+  height: auto;
+}
+.session-tabs .tab {
+  flex-shrink: 0;
+  /* 既定で flex-wrap: wrap にすると、max-width 12rem で切り詰めた
+   * タブでは実行中の印が2行目へ折れ、固定高からはみ出して
+   * タブ列の縦スクロールバーを誘発する。ラベル側は nowrap + ellipsis 済みなので、
+   * タブ内も折り返さない。 */
+  flex-wrap: nowrap;
+  max-width: 12rem;
+  min-height: 2.25rem;
+  gap: 0.375rem;
+  /* 非選択タブを少し沈めて、選択タブとの差を付ける。 */
+  color: color-mix(in oklab, var(--color-surface-50) 55%, transparent);
+  background-color: var(--color-surface-900);
+  border: 1px solid var(--color-surface-700);
+  border-block-end: none;
+  border-start-start-radius: var(--freeman-radius-field);
+  border-start-end-radius: var(--freeman-radius-field);
+  cursor: pointer;
+}
+.session-tabs .tab:hover {
+  color: var(--color-surface-50);
+  background-color: color-mix(in oklab, var(--color-surface-900) 70%, var(--color-surface-950));
+}
+.session-tabs .tab:is(.tab-active, [aria-selected="true"]) {
+  position: relative;
+  z-index: 1;
+  margin-block-end: -1px;
+  padding-block-end: calc(0.375rem + 1px);
+  color: var(--color-surface-50);
+  background-color: var(--color-surface-950);
+  border-block-end: 1px solid var(--color-surface-950);
+  box-shadow: inset 0 3px 0 var(--color-primary-500);
+  font-weight: 700;
+}
+.session-tabs .tab:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: -2px;
+}
+/* タブ内の実行中印（回転ナイフ）。非選択タブでも沈まないよう少し小さくする。 */
+.session-tabs .tab .tab-running {
+  flex-shrink: 0;
+}
+.session-tabs .tab .tab-running .icon svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.session-tab-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* パネル側は lg で画面高に合わせた内側スクロールにする（aside 側のスクロールは外した）。 */
+.session-panel-scroll {
+  min-height: 0;
+}
+@media (min-width: 64rem) {
+  .session-panel-scroll {
+    max-height: calc(100dvh - 11rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* セッション一覧は左ペインに縦へ並ぶため、list-row 既定（padding 1rem、
+ * gap 1rem）では行間が空きすぎる。行の高さと左右余白を詰め、
+ * 本文を 1fr・削除ボタンを auto にしてゴミ箱ボタンを右端へ揃える。 */
+.list-row.session-item,
+.list-row.session-children {
+  gap: 0.375rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem;
+}
+
+.list-row.session-item {
+  --list-grid-cols: minmax(0, 1fr) auto;
+}
+
+.list-row.session-children {
+  --list-grid-cols: minmax(0, 1fr);
+}
+
+.list-row.session-item .btn-xs {
+  --size: 1.25rem;
+}
+
+.list-row.session-item > a {
+  line-height: 1.35;
+}
+
+/* チャット右ペインの設定パネル（モデル / Thinking Level）の縦余白を詰める。 */
+.settings-panel .fieldset {
+  gap: 0.125rem;
+  padding-block: 0.125rem;
+}
+
+.settings-panel .fieldset-legend {
+  margin-block-end: 0;
+  padding-block: 0.125rem;
+  line-height: 1.25;
+}
+
+.settings-panel .select {
+  --sl-size-mul: 6.5;
+}
+
+/* 作曲欄（フォーム）とエラー表示・サブエージェント通知は、Chat.svelte の
+ * sticky bottom-3 ラッパーで画面下端に張り付く。改行で textarea が伸びても
+ * 送信ボタンが画面外へ押し出されないための固定。
+ * 会話の末尾追従（window スクロールで scrollTop=scrollHeight）はこの sticky と
+ * 両立する（ボタンは常に画面内、会話は末尾が見える位置に来る）。 */
+
+/* 添付のドラッグ中だけ作曲欄を強調する（chat.js がクラスを付与する）。 */
+#composer.dragging {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
+/* 会話本文は全幅ストリーム表示。
+ * ユーザー発言はオレンジを混ぜたフラット帯＋細枠＋先頭 `>` で識別し、
+ * アシスタント発言は素の surface-950 に流してツールパネルと左端・幅を揃える。 */
+.messages {
+  gap: 0.375rem;
+}
+
+.message {
+  width: 100%;
+  align-items: stretch;
+}
+
+.message.user[data-turn-start]:not(:first-child) {
+  margin-block-start: 1rem;
+}
+
+.msg-block {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.bubble {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: var(--color-surface-50);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.message.summary {
+  margin-block: 0.25rem 0.5rem;
+}
+
+.msg-summary {
+  width: 100%;
+  border: 1px solid var(--color-surface-700);
+  border-radius: 0.25rem;
+  background-color: color-mix(in oklab, var(--color-surface-900) 70%, transparent);
+}
+
+.msg-summary-title {
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  color: color-mix(in oklab, var(--color-surface-50) 75%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.msg-summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline: 0.875rem;
+  padding-block-end: 0.5rem;
+  font-size: 0.8125rem;
+  color: color-mix(in oklab, var(--color-surface-50) 85%, transparent);
+}
+
+.msg-block-user .bubble {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 0.45rem;
+  padding-inline: 0.875rem;
+  background-color: color-mix(in oklab, var(--color-primary-500) 11%, var(--color-surface-900));
+  border: 1px solid color-mix(in oklab, var(--color-primary-500) 32%, var(--color-surface-700));
+}
+
+.msg-prompt {
+  display: inline;
+  flex-shrink: 0;
+  color: var(--color-primary-500);
+  font-weight: 700;
+  user-select: none;
+}
+
+.msg-user-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.msg-block-assistant .bubble {
+  background: transparent;
+  border: none;
+  padding-block: 0.125rem;
+}
+
+.msg-block-assistant:not(.is-comment) .bubble {
+  padding-inline-end: 2rem;
+}
+
+/* ツール実行前のモデルコメントには控えめなアイコンを添え、作業過程として少し沈める。 */
+.msg-block-assistant.is-comment {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.msg-block-assistant.is-comment .bubble {
+  font-size: 0.8125rem;
+  color: color-mix(in oklab, var(--color-surface-50) 70%, transparent);
+}
+
+.msg-comment-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-block-start: 0.125rem;
+  font-size: 0.8125rem;
+  height: 1.5em;
+  color: var(--color-surface-400);
+}
+
+.msg-comment-icon .icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* 途中経過（コメント＋ツール実行）の折りたたみ。入れ子の重い枠を避けるため上下の細線だけで区切る。 */
+.work-log {
+  margin-block: 0.125rem 0.25rem;
+  border-block: 1px solid var(--color-surface-700);
+  background-color: transparent;
+}
+
+.work-log > summary {
+  padding-block: 0.375rem;
+  padding-inline: 0.25rem 3rem;
+  color: color-mix(in oklab, var(--color-surface-50) 70%, transparent);
+  cursor: pointer;
+}
+
+.work-log > summary:hover {
+  color: var(--color-surface-50);
+}
+
+.work-log-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-inline-start: 0.45rem;
+  padding-block-start: 0.125rem;
+  padding-block-end: 0.5rem;
+  padding-inline-start: 0.75rem;
+  border-inline-start: 1px solid var(--color-surface-700);
+}
+
+.msg-final {
+  margin-block-start: 0.25rem;
+}
+
+/* 完了直後の最終結果ブロックをわずかなスライド＋薄い水色の背景と四辺のアクセント枠で強調し、
+ * 数秒で元のフラットな見た目に溶け込ませる（レイアウトをずらさないため ::before を使用）。
+ * 二重フェードによるちらつきを避けるため opacity は触らず、translate と色だけ変化させる。
+ * 期間（1.4s）は Chat.svelte の SETTLED_HIGHLIGHT_MS（1600ms）と対で管理する。 */
+.is-settled {
+  position: relative;
+  animation:
+    final-settle-in 260ms ease-out both,
+    final-settle-glow 1.4s ease-out both;
+}
+
+.is-settled::before {
+  content: "";
+  position: absolute;
+  inset-block: -0.25rem;
+  inset-inline: -0.5rem;
+  border: 2px solid var(--color-info-400);
+  border-radius: 0.25rem;
+  pointer-events: none;
+  animation: final-settle-bar 1.4s ease-out both;
+}
+
+@keyframes final-settle-in {
+  from {
+    translate: 0 4px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes final-settle-glow {
+  from {
+    background-color: color-mix(in oklab, var(--color-info-300) 16%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+
+@keyframes final-settle-bar {
+  0%, 35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* コピーボタンはブロック右下にホバー表示する（常時領域を確保して行折り返しのズレを防ぐ）。 */
+.msg-copy {
+  position: absolute;
+  bottom: 0.125rem;
+  inset-inline-end: 0;
+  background-color: color-mix(in oklab, var(--color-surface-950) 85%, transparent);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.msg-block-assistant:is(:hover, :focus-within) .msg-copy {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .msg-copy {
+    opacity: 0.7;
+  }
+}
+
+/* ストリーミング中と送信直後の本文は Markdown 変換前の生テキストを入れるため、
+ * 改行をそのまま見せる（変換後の HTML は goldmark が <br> を出すので二重にならない）。 */
+.bubble.raw {
+  white-space: pre-wrap;
+}
+
+/* ストリーミング中の本文末尾にカーソルを出す。 */
+.bubble.streaming::after {
+  content: "▍";
+  content: "▍" / "";
+  margin-inline-start: 0.1em;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+/* ストリーミング中の 1 行フローティングティッカー（Composer 直上）。
+ * 短いときは左寄せ、幅を超えたら末尾（最新テキスト）が常に見えるよう右端を優先する。 */
+.stream-ticker {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  background-color: color-mix(in oklab, var(--color-surface-900) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid color-mix(in oklab, var(--color-warning-500) 35%, var(--color-surface-700));
+  border-radius: var(--freeman-radius-field);
+  color: color-mix(in oklab, var(--color-surface-50) 85%, transparent);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  box-shadow: 0 2px 10px color-mix(in oklab, black 28%, transparent);
+  overflow: hidden;
+}
+
+.stream-ticker-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: var(--color-warning-500);
+  animation: ticker-pulse 1.2s ease-in-out infinite;
+}
+
+.stream-ticker-viewport {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stream-ticker-viewport.is-overflow {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 1.25rem);
+  mask-image: linear-gradient(to right, transparent, black 1.25rem);
+}
+
+.stream-ticker-text {
+  display: inline-block;
+  min-width: 100%;
+  white-space: pre;
+}
+
+.stream-ticker-text::after {
+  content: "▍";
+  content: "▍" / "";
+  margin-inline-start: 0.1em;
+  color: var(--color-warning-500);
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes ticker-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* OS で「視差効果を減らす」を選んでいる場合は点滅を止める（カーソル自体は残す）。 */
+@media (prefers-reduced-motion: reduce) {
+  .bubble.streaming::after,
+  .stream-ticker-text::after,
+  .stream-ticker-dot,
+  .is-settled,
+  .is-settled::before {
+    animation: none;
+  }
+
+  .is-settled::before {
+    opacity: 0;
+  }
+}

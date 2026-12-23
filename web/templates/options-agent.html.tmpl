@@ -1,0 +1,2 @@
+{{define "options-agent-page"}}{{template "page-head" (dict "Title" (print "Freeman - " (t "options.page.agent")) "CSRF" true)}}
+{{template "options-body" (dict "RootID" "options-agent-root" "Script" "assets/options-agent.js" "InitialDataJSON" .InitialDataJSON)}}{{end}}

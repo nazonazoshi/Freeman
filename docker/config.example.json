@@ -1,0 +1,155 @@
+{
+  "server": {
+    "addr": "0.0.0.0:8108",
+    "base_path": "",
+    "allowed_hosts": [
+      "localhost",
+      "127.0.0.1"
+    ],
+    "open_browser": false,
+    "shutdown_timeout_sec": 10,
+    "max_concurrent_runs": 4
+  },
+  "ui": {
+    "locale": "ja"
+  },
+  "default_provider": "opencode-go",
+  "providers": {
+    "commandcode-goat": {
+      "protocol": "openai-chat",
+      "base_url": "https://api.commandcode.ai/provider/v1",
+      "api_key": "",
+      "api_key_env": "CMD_API_KEY",
+      "default_model": "",
+      "session_header": "CommandCode-Session-Id",
+      "user_agent": "freeman/0.1",
+      "headers": {
+        "x-cmd-zdr": "1"
+      },
+      "debug_log": false,
+      "timeout_seconds": 300
+    },
+    "gemini": {
+      "protocol": "gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key": "",
+      "api_key_env": "GEMINI_API_KEY",
+      "default_model": "gemini-4-helium",
+      "user_agent": "freeman/0.1",
+      "debug_log": false,
+      "timeout_seconds": 300
+    },
+    "opencode-go": {
+      "protocol": "openai-chat",
+      "base_url": "https://opencode.ai/inference/go/openai/v1",
+      "models_url": "https://opencode.ai/inference/go/v1/models",
+      "api_key": "",
+      "api_key_env": "OPENCODE_API_KEY",
+      "default_model": "",
+      "session_header": "x-opencode-session",
+      "user_agent": "freeman/0.1",
+      "request_extra": {
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "debug_log": false,
+      "timeout_seconds": 300
+    },
+    "openrouter": {
+      "protocol": "openai-chat",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key": "",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "default_model": "",
+      "session_header": "x-session-id",
+      "user_agent": "freeman/0.1",
+      "headers": {
+        "HTTP-Referer": "http://localhost:8108",
+        "X-Title": "Freeman"
+      },
+      "request_extra": {
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "debug_log": false,
+      "timeout_seconds": 300
+    }
+  },
+  "db": {
+    "path": "/home/freeman/.freeman/freeman.sqlite"
+  },
+  "agent": {
+    "reasoning_effort": "high",
+    "bash_timeout_s": 120,
+    "tool_output_max_chars": 4000,
+    "max_cost_usd": 0,
+    "progress_updates": true,
+    "compaction": {
+      "enabled": true,
+      "reserve_tokens": 16384,
+      "keep_recent_tokens": 20000
+    },
+    "request_max_retries": 4,
+    "stream_max_retries": 5,
+    "stream_idle_timeout_ms": 300000,
+    "max_duration_m": 0
+  },
+  "log": {
+    "dir": ""
+  },
+  "limits": {
+    "attachment_max_bytes": 2097152,
+    "attachment_request_bytes": 4194304,
+    "message_max_runes": 20000
+  },
+  "mcp": {
+    "timeout_ms": 60000,
+    "max_tools": 128,
+    "max_message_bytes": 16777216,
+    "max_calls_per_turn": 0,
+    "disable_standalone_sse": true,
+    "cache_file": "/home/freeman/.freeman/mcp/tools.json",
+    "servers": {
+      "chrome-devtools": {
+        "transport": "stdio",
+        "command": "chrome-devtools-mcp",
+        "args": [
+          "--headless",
+          "--executablePath",
+          "/usr/bin/chromium",
+          "--chromeArg",
+          "--no-sandbox",
+          "--chromeArg",
+          "--disable-dev-shm-usage"
+        ]
+      }
+    }
+  },
+  "tools": {
+    "search": {
+      "max_results": 8,
+      "detail_schema_max_chars": 4000
+    }
+  },
+  "subagent": {
+    "enabled": true,
+    "max_cost_usd": 0,
+    "call_max_cost_usd": 5,
+    "max_calls_per_call": 200,
+    "max_tasks": 8,
+    "max_parallel": 4,
+    "max_concurrent": 4,
+    "task_max_chars": 20000,
+    "presets": [],
+    "max_duration_m": 30
+  },
+  "session_retention": {
+    "max_sessions_per_cwd": 50,
+    "trash_retention_days": 30
+  },
+  "session_menu": {
+    "max_per_cwd": 10
+  }
+}

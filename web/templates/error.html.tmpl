@@ -1,0 +1,23 @@
+{{define "error-page"}}{{template "page-head" (dict "Title" (print "Freeman - " .Status))}}
+<body data-base-path="{{base_path}}">
+<a class="skip-link" href="#main">{{t "layout.skip_to_main"}}</a>
+<div class="flex min-h-dvh flex-col">
+{{template "site-header" (dict "Width" "max-w-3xl" "Badge" (t "app.tagline"))}}
+
+<main id="main" tabindex="-1" class="mx-auto flex w-full max-w-3xl grow items-center justify-center px-4 py-10">
+<div class="card w-full bg-surface-900">
+<div class="card-body items-center gap-4 text-center">
+<h1 class="sr-only">{{t "error.heading" (dict "status" .Status)}}</h1>
+<div role="alert" class="alert alert-error alert-soft w-full">
+<span>{{.Message}}</span>
+</div>
+<p class="text-xs muted">HTTP {{.Status}}</p>
+<div class="card-actions">
+<a class="btn btn-sm" href="{{url "/"}}">{{icon "arrow-left"}}{{t "header.back_to_list"}}</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body>
+</html>{{end}}

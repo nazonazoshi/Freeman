@@ -1,0 +1,2 @@
+{{define "options-mcp-page"}}{{template "page-head" (dict "Title" (print "Freeman - " (t "options.page.mcp")) "CSRF" true)}}
+{{template "options-body" (dict "RootID" "options-mcp-root" "Script" "assets/options-mcp.js" "InitialDataJSON" .InitialDataJSON)}}{{end}}

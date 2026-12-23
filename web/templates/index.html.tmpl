@@ -1,0 +1,17 @@
+{{define "index-page"}}{{template "page-head" (dict "Title" "Freeman" "CSRF" true)}}
+<body data-base-path="{{base_path}}">
+<a class="skip-link" href="#main">{{t "layout.skip_to_main"}}</a>
+<div class="flex min-h-dvh flex-col">
+{{template "site-header" (dict "Width" "max-w-[112rem]" "Badge" (t "app.tagline") "End" "menu")}}
+
+<main id="main" tabindex="-1" class="mx-auto flex w-full max-w-[112rem] flex-col gap-6 px-4 py-6 lg:flex-row lg:items-start">
+<div id="top-root" class="flex w-full flex-col gap-6 lg:flex-row lg:items-start">
+{{template "loading-placeholder"}}
+</div>
+</main>
+</div>
+<script type="application/json" id="initial-data">{{.InitialDataJSON}}</script>
+{{template "confirm-dialog"}}
+{{asset "assets/top.js"}}
+</body>
+</html>{{end}}

@@ -1,0 +1,11 @@
+.git
+.gitignore
+.golangci.yml
+*.exe
+*.log
+tmp/
+frontend/node_modules/
+docs/
+docker/README.md
+compose.yml
+workspace/

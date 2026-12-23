@@ -1,0 +1,55 @@
+{{/* ページ共通のレイアウト。
+
+     html/template はテンプレートへ 1 つの値しか渡せないため、任意引数は dict で渡す。
+     キーを渡さなければその要素は出ない（error ページの csrf-token / base-path など）。 */}}
+
+{{/* page-head は <html> から </head> までを描く。
+
+     必須: Title（title 要素の中身）
+     任意: CSRF（真なら csrf-token と base-path の meta を出す）
+     任意: ExtraAssets（style.css の後に足す追加アセットのパス） */}}
+{{define "page-head"}}<!doctype html>
+<html lang="{{lang}}" data-theme="freeman">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{if .CSRF}}<meta name="csrf-token" content="{{csrf_token}}">
+<meta name="base-path" content="{{base_path}}">
+{{end}}<title>{{.Title}}</title>
+{{asset "assets/favicon.ico"}}
+{{asset "assets/style.css"}}
+{{if .ExtraAssets}}{{asset .ExtraAssets}}
+{{end}}{{asset "assets/bfcache-reload.js"}}</head>{{end}}
+
+{{/* site-header は navbar 型のサイトヘッダー（index / options / error）。
+
+     必須: Width（navbar の最大幅クラス）/ Badge（バッジの文言）
+     任意: Back（真なら一覧へ戻るボタン）/ End（"menu" はオプション、"sessions" は一覧）
+     外枠は session 画面と同じく画面上端へ固定する（sticky / backdrop-blur）。
+     session は内側のレイアウトが違うため、この定義は使わず
+     header-back / header-options / header-brand だけを共用する。 */}}
+{{define "site-header"}}<header class="sticky top-0 z-10 border-b border-surface-700 bg-surface-900/95 backdrop-blur">
+<div class="navbar mx-auto w-full {{.Width}} px-2">
+<div class="navbar-start gap-2">
+{{if .Back}}{{template "header-back"}}
+{{end}}{{template "header-brand"}}
+{{template "header-badge" .Badge}}
+</div>
+{{if eq .End "menu"}}<div class="navbar-end gap-2">
+<button type="button" id="top-action-open" class="btn btn-ghost btn-sm" title="{{t "header.action_title"}}" aria-haspopup="dialog" aria-controls="action-dialog" aria-label="{{t "header.action"}}">{{icon "lightning"}}<span class="hidden sm:inline">{{t "header.action"}}</span></button>
+<a class="btn btn-ghost btn-sm" href="{{url "/options/providers"}}" title="{{t "header.options"}}" aria-label="{{t "header.options"}}">{{icon "gear-six"}}<span class="hidden sm:inline">{{t "header.options"}}</span></a>
+</div>
+{{else if eq .End "sessions"}}<div class="navbar-end">
+<a class="btn btn-ghost btn-sm" href="{{url "/"}}">{{t "header.sessions"}}</a>
+</div>
+{{end}}</div>
+</header>{{end}}
+
+{{/* ヘッダー内側の共通部品。 */}}
+{{define "header-back"}}<a class="btn btn-ghost btn-sm btn-square" href="{{url "/"}}" title="{{t "header.back_to_list"}}" aria-label="{{t "header.back_to_list"}}">{{icon "arrow-left"}}</a>{{end}}
+{{define "header-options"}}<a class="btn btn-ghost btn-sm btn-square" href="{{url "/options/providers"}}" title="{{t "header.options"}}" aria-label="{{t "header.options"}}">{{icon "gear-six"}}</a>{{end}}
+{{define "header-brand"}}<img src="{{asset_url "assets/freeman-logo.png"}}" alt="Freeman" width="120" height="32" class="h-8 w-auto shrink-0">{{end}}
+{{define "header-badge"}}<span class="badge badge-soft badge-sm">{{.}}</span>{{end}}
+
+{{/* loading-placeholder は Svelte アイランドの描画前に出す読み込み中の表示。 */}}
+{{define "loading-placeholder"}}<p class="px-4 py-8 text-center text-sm muted">{{t "common.loading"}}</p>{{end}}
