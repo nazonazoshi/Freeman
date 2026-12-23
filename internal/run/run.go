@@ -1142,12 +1142,14 @@ type run struct {
 
 // run は生成を実行し、終端イベントを配信してから登録を外す。ctx は生成の寿命を持つ。
 func (r *run) run(ctx context.Context) {
-	// 終端確定の順序: cancel → 登録解除 → 実行中フラグと実行枠の解放 → done の close →
-	// 終了通知（別 goroutine）。終了通知から次の Run（追記キュー）を開始できる（R-AGT-10）。
+	// 終端確定の順序: cancel → 実行中フラグと実行枠の解放 → 登録解除 → done の close →
+	// 終了通知（別 goroutine）。remove より先に release を終えることで、Wait() が
+	// len(m.runs)==0 を見て即座に戻った場合でも実行枠・sessions・actives が解放済みになる。
+	// 終了通知から次の Run（追記キュー）を開始できる（R-AGT-10）。
 	defer r.manager.notifyFinish(r.in.SessionID)
 	defer close(r.done)
-	defer r.manager.release(r.in.SessionID, r.in.TurnID)
 	defer r.manager.remove(r.in.TurnID, r)
+	defer r.manager.release(r.in.SessionID, r.in.TurnID)
 	defer r.cancel()
 
 	go r.heartbeatLoop()
