@@ -732,7 +732,13 @@ func TestWaitTimeoutLeavesNoWaitingGoroutine(t *testing.T) {
 // 置き換わってしまう（前ターンの表示を壊さない）。
 func TestTerminalUsageSkippedWhenNothingWasBilled(t *testing.T) {
 	manager := newManager(t, run.Options{MaxConcurrent: 2})
-	start := startInput("turn-1", "session-1", func(context.Context, *run.Emitter) run.Outcome {
+	gate := make(chan struct{})
+	start := startInput("turn-1", "session-1", func(ctx context.Context, _ *run.Emitter) run.Outcome {
+		select {
+		case <-gate:
+		case <-ctx.Done():
+			return run.Outcome{Status: run.StatusError, Error: "interrupted"}
+		}
 		return run.Outcome{Status: run.StatusError, Error: "設定の読み込みに失敗しました"}
 	})
 	if err := manager.Start(start); err != nil {
@@ -740,9 +746,11 @@ func TestTerminalUsageSkippedWhenNothingWasBilled(t *testing.T) {
 	}
 	sub, ok := manager.Subscribe("turn-1")
 	if !ok {
+		close(gate)
 		t.Fatal("購読できませんでした")
 	}
 	defer sub.Cancel()
+	close(gate)
 
 	for {
 		event := nextEvent(t, sub)
