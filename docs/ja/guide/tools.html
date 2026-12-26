@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ツールとコンテキスト | Freeman ドキュメント</title>
+<meta name="description" content="bash / edit / write、ツール検索、実行時間上限、コンパクション">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/tools.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/tools.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/tools.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../guide/tools.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html" aria-current="page">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / 使い方ガイド</p>
+<h1>ツールとコンテキスト</h1>
+
+<p class="lead">Freeman のツールは、コンテキストを膨らませない設計です。必要になったときだけ探索して読み込みます。</p>
+<h2>組み込みツール</h2>
+<table><thead><tr><th>ツール</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>bash</code></td><td>シェルコマンドを実行します（利用者の OS 権限、確認なし）。既定タイムアウトは 120 秒（<code>agent.bash_timeout_s</code>）。</td></tr>
+<tr><td><code>edit</code></td><td>ファイルの一部を置換します。完全一致・一意性が必須です。</td></tr>
+<tr><td><code>write</code></td><td>ファイルを書き込みます。</td></tr>
+<tr><td><code>tool_search</code> → <code>tool_invoke</code></td><td>MCP ツールやスキルが必要に応じて探索・実行されます（<code>tools.search.max_results</code> 既定 8 件）。</td></tr>
+<tr><td><code>compact_context</code>（InvokeOnly）</td><td>AI モデルがコンテキストをコンパクションするツール（後述）。<code>tool_search</code> で検索し <code>tool_invoke</code> で実行します（検索用の説明に「clean」「クリーンツール」などの語も含まれます）。</td></tr>
+</tbody></table>
+<p>ツール出力は既定で 1 呼び出しあたり 4,000 文字まで（<code>agent.tool_output_max_chars</code>）。上限を超えた出力は末尾／エラー行を優先して切り詰められ、全文は <code>sessions/&lt;id&gt;/outputs/</code> に保存されます。</p>
+<h2>実行時間・コストの上限</h2>
+<ul>
+<li><strong>親エージェント</strong>（<code>agent.max_duration_m</code>、既定 <code>0</code> = 無制限）: 上限到達時にまとめ呼び出しを行わず、そのまま <code>stopped_max_duration</code> で停止します。</li>
+<li><strong>サブエージェント</strong>（<code>subagent.max_duration_m</code>、既定 30 分、<code>0</code> = 無制限）: 上限到達時に 1 回だけツールを実行しないまとめ呼び出しを行い、調査・作業結果や変更ファイル・残作業を最終報告してから終了します。</li>
+<li>コスト上限: <code>agent.max_cost_usd</code>（ターン単位）、<code>subagent.max_cost_usd</code> / <code>subagent.call_max_cost_usd</code> などで制限できます（<code>0</code> は無効）。</li>
+</ul>
+<h2>コンパクション</h2>
+<p>ターン境界で古いツール出力を省略しコンテキストを圧縮します（<code>agent.compaction.enabled</code> 既定 <code>true</code>、<code>reserve_tokens</code> 既定 16384、<code>keep_recent_tokens</code> 既定 20000）。</p>
+<p>長いタスクでは「適度な区分でコミットし、クリーンツールを使ってください」のようにプロンプトへ書くと、AI モデルが <code>compact_context</code> ツール（<code>tool_search</code> → <code>tool_invoke</code>）によるコンパクションを実行します。</p>
+<h2>HTTP 失敗時の再試行</h2>
+<p>リクエスト失敗時の再試行は <code>agent.request_max_retries</code>（既定 4）、ストリーム中断時は <code>agent.stream_max_retries</code>（既定 5）です。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../guide/sessions.html">← セッション管理</a></span><span class="next"><a href="../guide/action-dialog.html">アクションダイアログ →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../guide/tools.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

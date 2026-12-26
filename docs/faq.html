@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Freeman Documentation</title>
+<meta name="description" content="Frequently asked questions">
+<link rel="icon" href="images/favicon.ico">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/faq.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/faq.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="getting-started/install.html">Getting Started</a>
+<a href="guide/chat.html">Guide</a>
+<a href="reference/configuration.html">Reference</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="ja/faq.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="getting-started/install.html">Installation</a></li>
+<li><a href="getting-started/setup.html">Initial Setup</a></li>
+<li><a href="getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="guide/chat.html">Chat</a></li>
+<li><a href="guide/sessions.html">Sessions</a></li>
+<li><a href="guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="guide/subagents.html">Subagents</a></li>
+<li><a href="guide/mcp.html">MCP Servers</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="reference/options.html">Options Screen</a></li>
+<li><a href="reference/configuration.html">config.json Reference</a></li>
+<li><a href="reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="faq.html" aria-current="page">FAQ</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="index.html">Docs</a> / Support</p>
+<h1>FAQ</h1>
+
+<h2>Is Freeman safe without a sandbox?</h2>
+<p>There is no sandbox and no approval UI. Commands executed by the model run directly with your OS user privileges without confirmation. This is an intentional design choice for trusted environments, containers, or VMs. See <a href="reference/security.html">Security</a> for details.</p>
+<h2>Does closing or reloading the browser stop a running turn?</h2>
+<p>No. Generation runs on the server, so closing a tab, reloading the page, or dropping the connection does not stop the turn. The UI reconnects over SSE and resumes streaming from where it left off.</p>
+<h2>Do I need Node.js?</h2>
+<p>Not for normal use. Prebuilt frontend assets (Svelte 5 + Tailwind CSS v4) are included in <code>web/assets/</code> and embedded into the Go binary. Node.js 22 is only required when modifying <code>frontend/</code>, <code>locales/</code>, or <code>web/templates/</code> and rebuilding. After rebuilding frontend assets, rebuild the Go binary and restart it as well.</p>
+<h2>I changed my config, but existing sessions don't reflect it</h2>
+<p>Settings are snapshotted when a session starts, so existing sessions keep their original settings. To apply changes, edit <code>config.json</code>, click "Reload config.json" under Options → Language &amp; Config, and start a new session (<code>agent.max_duration_m</code>, <code>subagent.max_duration_m</code>, and <code>subagent.presets</code> are exceptions and apply immediately). Startup-only keys (<code>server.*</code>, <code>db.path</code>, <code>log.dir</code>, <code>mcp.cache_file</code>, and <code>subagent.max_concurrent / max_tasks / task_max_chars</code>) require a restart.</p>
+<h2>I added an MCP server, but it isn't recognized</h2>
+<p>Editing <code>mcp.servers</code> in <code>config.json</code> alone does not apply it. Open Options → MCP (<code>/options/mcp</code>) and click "Refresh". No restart is required, though refreshing returns <code>409</code> while a turn is running.</p>
+<h2><code>/api/v1</code> returns 404</h2>
+<p>When no API token is configured, <code>/api/v1</code> is disabled and returns <code>404</code>. Generate a token under Options → API or set the <code>FREEMAN_API_TOKEN</code> environment variable.</p>
+<h2>I renamed a subagent or changed its role, and the model no longer recognizes it</h2>
+<p>Freeman derives a hash from each subagent's name and role description, so changing either mid-session can prevent the parent agent from recognizing it. Start a new session to use the updated definition.</p>
+<h2>Tool output is truncated</h2>
+<p>Outputs exceeding <code>agent.tool_output_max_chars</code> (default 4,000 characters) per call are truncated in the conversation, but the full output is saved under <code>sessions/&lt;id&gt;/outputs/</code>. The model can inspect that file when needed.</p>
+<h2>Commands don't work on Windows</h2>
+<p>On Windows, Freeman automatically detects Git Bash. If it isn't found, it falls back to <code>cmd</code>, where normal operation is difficult. Set <code>agent.shell</code> in <code>config.json</code> to the path of Git Bash or another supported shell.</p>
+<h2>Where is conversation history stored, and how do I back it up?</h2>
+<p>Under <code>$FREEMAN_HOME/</code>. Back up <code>freeman.sqlite</code> and <code>sessions/</code> together from the same point in time; if Freeman is running, run <code>PRAGMA wal_checkpoint(TRUNCATE);</code> first. See <a href="reference/data-backup.html">Data &amp; Backup</a> for details.</p>
+<h2>Can I carry context over between sessions?</h2>
+<p>When creating a session from the <a href="guide/action-dialog.html">Action Dialog</a>, you can choose between not carrying history over and carrying over a summary. You can also mention another session ID in a prompt so the model can read it.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="reference/security.html">← Security</a></span><span class="next"><a href="troubleshooting.html">Troubleshooting →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="ja/faq.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data &amp; Backup | Freeman Documentation</title>
+<meta name="description" content="$FREEMAN_HOME directory layout and backup steps">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/data-backup.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/data-backup.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/data-backup.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/data-backup.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html" aria-current="page">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>Data &amp; Backup</h1>
+
+<p class="lead">All runtime data is stored under <code>$FREEMAN_HOME</code> (default <code>~/.freeman</code>).</p>
+<pre><code>$FREEMAN_HOME/
+├── config.json
+├── secret.key
+├── freeman.sqlite
+├── sessions/&lt;session-id&gt;/
+│   ├── transcript.json
+│   ├── transcript.last-good.json
+│   ├── trace.jsonl
+│   ├── attachments/
+│   └── outputs/
+└── trash/</code></pre>
+<table><thead><tr><th>Path</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>freeman.sqlite</code></td><td>WAL-mode SQLite database holding sessions, turns, messages, attachments, subagent runs, settings, models, MCP cache, and idempotency keys.</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/transcript.json</code></td><td>Source of truth for messages sent to the model. Validated and synced with SQLite before each turn; restored from <code>last-good</code> if corrupted.</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/outputs/</code></td><td>Full text of tool outputs exceeding <code>agent.tool_output_max_chars</code>.</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/attachments/</code></td><td>Uploaded image and text attachments.</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/trace.jsonl</code></td><td>Redacted per-session execution trace.</td></tr>
+<tr><td><code>secret.key</code></td><td>Encryption key for API keys saved via the Options UI (32 random bytes; mode 0600 recommended).</td></tr>
+<tr><td><code>mcp/tools.json</code></td><td>Cached MCP tool catalog (<code>mcp.cache_file</code>).</td></tr>
+<tr><td><code>models.json</code></td><td>Cached model list.</td></tr>
+<tr><td><code>skills/</code></td><td>User-added skills (<code>freeman-*</code> are re-extracted on startup).</td></tr>
+</tbody></table>
+<h2>Backup Steps</h2>
+<ol class="steps">
+<li>Back up <code>freeman.sqlite</code> and <code>sessions/</code> from the <strong>same point in time</strong> (mixing generations causes inconsistencies).</li>
+<li>If backing up while running, run <code>PRAGMA wal_checkpoint(TRUNCATE);</code> first to flush WAL into the main DB file.</li>
+<li>Treat <code>config.json</code> and <code>secret.key</code> as sensitive files (mode <code>0600</code> recommended) in backups as well. Without <code>secret.key</code>, API keys saved through the UI cannot be decrypted.</li>
+</ol>
+<p>Default retention: 50 sessions per cwd and 30 days in trash (<a href="configuration.html">config.json Reference</a>).</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../reference/http-api.html">← HTTP API</a></span><span class="next"><a href="../reference/security.html">Security →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/data-backup.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

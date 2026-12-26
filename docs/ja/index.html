@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeman ドキュメント</title>
+<meta name="description" content="ローカルで動くコーディングエージェント Freeman の使い方ガイド">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/index.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/index.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freeman">
+<meta property="og:title" content="Freeman ドキュメント">
+<meta property="og:description" content="ローカルで動くコーディングエージェント Freeman の使い方ガイド">
+<meta property="og:url" content="https://nazonazoshi.github.io/Freeman/ja/index.html">
+<meta property="og:image" content="https://nazonazoshi.github.io/Freeman/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freeman ドキュメント">
+<meta name="twitter:description" content="ローカルで動くコーディングエージェント Freeman の使い方ガイド">
+<meta name="twitter:image" content="https://nazonazoshi.github.io/Freeman/images/social-preview.png">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="getting-started/install.html">はじめに</a>
+<a href="guide/chat.html">使い方</a>
+<a href="reference/configuration.html">リファレンス</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../index.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="index.html" aria-current="page">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="getting-started/install.html">インストール</a></li>
+<li><a href="getting-started/setup.html">初期設定</a></li>
+<li><a href="getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="guide/chat.html">会話画面</a></li>
+<li><a href="guide/sessions.html">セッション管理</a></li>
+<li><a href="guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="guide/subagents.html">サブエージェント</a></li>
+<li><a href="guide/mcp.html">MCP サーバー</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="reference/options.html">Options 画面</a></li>
+<li><a href="reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+
+<h1>Freeman ドキュメント</h1>
+<figure><img src="../images/social-preview.png" alt="ソーシャルプレビュー"></figure>
+<div class="hero"><img class="logo" src="../images/freeman-logo-400.png" alt="Freeman ロゴ">
+<p class="lead">Freeman は、ブラウザの Web UI から使うローカル実行のコーディングエージェントです。単一バイナリに Go・SQLite・フロントエンド資産・翻訳辞書を同梱し、外部 CDN に依存しません。生成処理はサーバ側で動き続けるため、タブを閉じても・再接続してもターンは止まりません。</p></div>
+<h2>はじめに</h2>
+<div class="cards">
+<a class="card" href="getting-started/install.html"><strong>インストール</strong><span>配布バイナリのダウンロード（推奨）・ソースビルド・Docker Compose</span></a>
+<a class="card" href="getting-started/setup.html"><strong>初期設定</strong><span>API キー・モデル同期・既定モデルの選択</span></a>
+<a class="card" href="getting-started/first-session.html"><strong>最初のセッション</strong><span>作業ディレクトリを選んで会話を始めるまで</span></a>
+</div>
+<h2>使い方ガイド</h2>
+<div class="cards">
+<a class="card" href="guide/chat.html"><strong>会話画面</strong><span>ストリーミング応答・ツール実行・添付ファイル</span></a>
+<a class="card" href="guide/sessions.html"><strong>セッション管理</strong><span>cwd ごとの管理・履歴の引き継ぎ・ゴミ箱</span></a>
+<a class="card" href="guide/tools.html"><strong>ツールとコンテキスト</strong><span>bash / edit / write、ツール検索、コンパクション</span></a>
+<a class="card" href="guide/action-dialog.html"><strong>アクションダイアログ</strong><span>Alt+/ からセッション作成・Git・worktree・Freeman 設定・Skills</span></a>
+<a class="card" href="guide/subagents.html"><strong>サブエージェント</strong><span>役割ごとに分担して並行・委譲実行</span></a>
+<a class="card" href="guide/mcp.html"><strong>MCP サーバー</strong><span>stdio / streamable HTTP のツールを遅延接続で利用</span></a>
+<a class="card" href="guide/skills.html"><strong>Skills</strong><span><code>SKILL.md</code> で手順をモジュール化</span></a>
+<a class="card" href="guide/shortcuts.html"><strong>ショートカット</strong><span>送信・検索・移動などのキー一覧</span></a>
+</div>
+<h2>リファレンス</h2>
+<div class="cards">
+<a class="card" href="reference/options.html"><strong>Options 画面</strong><span>各設定画面でできること</span></a>
+<a class="card" href="reference/configuration.html"><strong>config.json</strong><span>主要キーと既定値の一覧</span></a>
+<a class="card" href="reference/cli-env.html"><strong>CLI と環境変数</strong><span>起動フラグと <code>FREEMAN_*</code> 変数</span></a>
+<a class="card" href="reference/http-api.html"><strong>HTTP API</strong><span><code>/api/v1</code>・Bearer 認証・SSE</span></a>
+<a class="card" href="reference/data-backup.html"><strong>データとバックアップ</strong><span><code>$FREEMAN_HOME</code> の構成と取得手順</span></a>
+<a class="card" href="reference/security.html"><strong>セキュリティ</strong><span>ローカル実行前提の境界と保護機能</span></a>
+</div>
+<h2>サポート</h2>
+<div class="cards">
+<a class="card" href="faq.html"><strong>FAQ</strong><span>よくある質問</span></a>
+<a class="card" href="troubleshooting.html"><strong>トラブルシューティング</strong><span>困ったときの確認ポイント</span></a>
+</div>
+<figure><img src="../images/home.png" width="1188" height="726" alt="セッション一覧と新規セッション作成のホーム画面"><figcaption>ホーム画面 — セッション一覧と新規セッション作成</figcaption></figure>
+
+<nav class="prevnext" aria-label="ページ送り"><span></span><span class="next"><a href="getting-started/install.html">インストール →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../index.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

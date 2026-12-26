@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security | Freeman Documentation</title>
+<meta name="description" content="Local-execution boundaries, built-in protections, and recommendations">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/security.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/security.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/security.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/security.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html" aria-current="page">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>Security</h1>
+
+<p class="lead">Freeman is a local coding agent designed to run on a trusted machine or inside an isolated container or VM.</p>
+<div class="callout"><strong>Important Warnings</strong>
+<ul style="margin:.3rem 0">
+<li>Freeman has <strong>no sandbox and no command approval UI</strong>.</li>
+<li>Commands run by the <code>bash</code> tool and stdio MCP servers execute directly with the privileges of the OS user running Freeman.</li>
+<li>Do not expose the HTTP server directly to untrusted networks or the public internet.</li>
+<li>Keep the default loopback bind (<code>127.0.0.1:8108</code>) unless you understand the risks and apply appropriate restrictions.</li>
+<li>Treat <code>config.json</code> and <code>secret.key</code> as sensitive files (mode <code>0600</code> recommended).</li>
+</ul></div>
+<h2>Built-in Protections</h2>
+<ul>
+<li>Loopback-only default binding (<code>127.0.0.1:8108</code>)</li>
+<li><code>Host</code> header validation (<code>server.allowed_hosts</code>; mismatch returns <code>400</code>) and CSRF protection (Double Submit Cookie)</li>
+<li>Bearer token auth for <code>/api/v1</code> (disabled with <code>404</code> when unset)</li>
+<li>Markdown sanitization in the chat UI (goldmark followed by bluemonday)</li>
+<li>Request, attachment, message size, and concurrency limits</li>
+<li>Encryption of API keys saved via Options (<code>secret.key</code>), secret redaction in logs/traces, and hiding expanded <code>${VAR}</code> values</li>
+<li>Automatic security checks (e.g. prompt-injection inspection) when installing Skills</li>
+</ul>
+<h2>Recommended Practices</h2>
+<ul>
+<li>Run inside a container or VM when working with untrusted repositories.</li>
+<li>When accessing over a network, combine TLS termination (reverse proxy / Tailscale Serve), strict <code>allowed_hosts</code>, and a Bearer token (<code>FREEMAN_API_TOKEN</code>).</li>
+<li>Only add stdio MCP servers that you trust.</li>
+</ul>
+<h2>Reporting Vulnerabilities</h2>
+<p>If you discover a security vulnerability, do not post exploit details in a public issue. Report it privately via GitHub Security Advisories (Security → Report a vulnerability), including impact, reproduction steps or minimal PoC, affected version/commit, and OS. See <code>SECURITY.md</code> in the repository for the official policy.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../reference/data-backup.html">← Data &amp; Backup</a></span><span class="next"><a href="../faq.html">FAQ →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/security.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI &amp; Environment | Freeman Documentation</title>
+<meta name="description" content="Startup flags and FREEMAN_* / provider environment variables">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/cli-env.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/cli-env.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/cli-env.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/cli-env.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html" aria-current="page">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>CLI &amp; Environment</h1>
+
+<p class="lead">Override listen address, home directory, and API keys using startup flags and environment variables.</p>
+<h2>CLI Flags</h2>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>--addr host:port</code></td><td>Override listen address (cannot be combined with <code>--port</code>)</td></tr>
+<tr><td><code>--port port</code></td><td>Override listen port only</td></tr>
+<tr><td><code>--home dir</code></td><td>Override data directory (takes precedence over <code>FREEMAN_HOME</code>)</td></tr>
+<tr><td><code>--help</code> / <code>-h</code></td><td>Show usage and exit</td></tr>
+</tbody></table>
+<p>Press <code>Ctrl+C</code> (SIGINT) or send <code>SIGTERM</code> to shut down gracefully.</p>
+<h2>Environment Variables</h2>
+<table><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>FREEMAN_HOME</code></td><td>Data directory. Defaults to <code>~/.freeman</code>. Overridden by <code>--home</code>. A leading <code>~</code> is not expanded.</td></tr>
+<tr><td><code>FREEMAN_API_TOKEN</code></td><td>Bearer token for <code>/api/v1</code>. Overrides <code>config.json</code> and UI values (error if shorter than 32 chars).</td></tr>
+<tr><td><code>OPENCODE_API_KEY</code></td><td>API key for the <code>opencode-go</code> profile</td></tr>
+<tr><td><code>OPENROUTER_API_KEY</code></td><td>API key for the <code>openrouter</code> profile</td></tr>
+<tr><td><code>CMD_API_KEY</code></td><td>API key for the <code>commandcode-goat</code> profile</td></tr>
+<tr><td><code>GEMINI_API_KEY</code></td><td>API key for the <code>gemini</code> profile</td></tr>
+<tr><td><code>WORKSPACE_DIR</code> (Docker)</td><td>Path to the workspace repository mounted by Docker Compose</td></tr>
+</tbody></table>
+<div class="callout"><strong>Precedence</strong>Data directory: <code>--home</code> &gt; <code>FREEMAN_HOME</code> &gt; <code>~/.freeman</code>. <code>FREEMAN_API_TOKEN</code> overrides both the config file and the UI value.</div>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../reference/configuration.html">← config.json Reference</a></span><span class="next"><a href="../reference/http-api.html">HTTP API →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/cli-env.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

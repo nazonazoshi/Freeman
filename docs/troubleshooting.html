@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting | Freeman Documentation</title>
+<meta name="description" content="Checkpoints when something goes wrong">
+<link rel="icon" href="images/favicon.ico">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/troubleshooting.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/troubleshooting.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="getting-started/install.html">Getting Started</a>
+<a href="guide/chat.html">Guide</a>
+<a href="reference/configuration.html">Reference</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="ja/troubleshooting.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="getting-started/install.html">Installation</a></li>
+<li><a href="getting-started/setup.html">Initial Setup</a></li>
+<li><a href="getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="guide/chat.html">Chat</a></li>
+<li><a href="guide/sessions.html">Sessions</a></li>
+<li><a href="guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="guide/subagents.html">Subagents</a></li>
+<li><a href="guide/mcp.html">MCP Servers</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="reference/options.html">Options Screen</a></li>
+<li><a href="reference/configuration.html">config.json Reference</a></li>
+<li><a href="reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="index.html">Docs</a> / Support</p>
+<h1>Troubleshooting</h1>
+
+<h2>First Checks</h2>
+<table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td>Cannot open <code>127.0.0.1:8108</code> in a browser</td><td>Check that Freeman is running, check <code>--addr</code> / <code>--port</code> / <code>server.addr</code>, and when accessing from another host check <code>server.allowed_hosts</code> and <code>base_path</code>.</td></tr>
+<tr><td>Model does not respond / list is empty</td><td>Check that you synced models via "Refresh models", enabled and saved the model, and set the API key (e.g. <code>OPENCODE_API_KEY</code>).</td></tr>
+<tr><td>Config changes do not take effect</td><td>After editing <code>config.json</code>, click "Reload config.json" in Options → Language &amp; Config and start a new session (existing sessions are unaffected; reloading returns <code>409</code> during a running turn). Startup-only keys (e.g. <code>server.*</code>) require a restart.</td></tr>
+<tr><td>MCP tools do not appear</td><td>Check that you clicked "Refresh" in Options → MCP. Verify <code>enabled</code>, <code>transport</code>, <code>tool_prefix</code>, and the tool cap (<code>mcp.max_tools</code>, default 128).</td></tr>
+<tr><td><code>/api/v1</code> returns 404</td><td>The API is disabled (404) when no token is configured. Issue a token in Options → API or set <code>FREEMAN_API_TOKEN</code>.</td></tr>
+<tr><td>API returns 400</td><td>The <code>Host</code> header is not in <code>server.allowed_hosts</code>. Update the config when accessing via another hostname or IP.</td></tr>
+<tr><td>SSE disconnects or lags</td><td>Disable reverse-proxy buffering on <code>/api/v1/turns/*/events</code>. On reconnect, events replay via <code>Last-Event-ID</code>; after a server restart, recover with a snapshot (<code>GET /api/v1/turns/:id</code>).</td></tr>
+<tr><td>Model does not recognize a subagent</td><td>Changing a subagent's name or role changes its hash. Start a new session.</td></tr>
+<tr><td>bash fails on Windows</td><td>Check that Git Bash is detected. Set <code>agent.shell</code> explicitly (<code>.bat</code>/<code>.cmd</code> MCP commands are automatically wrapped via <code>cmd.exe</code>).</td></tr>
+<tr><td>Turn stopped at limit</td><td>Check if <code>agent.max_duration_m</code> (parent) or <code>subagent.max_duration_m</code> (child, default 30 min) was reached. Subagents finish with <code>stopped_max_duration</code> after a summary call.</td></tr>
+</tbody></table>
+<h2>Logs and Traces</h2>
+<ul>
+<li>Startup logs are written to stderr. When <code>log.dir</code> is set, daily log files are also written (startup-only setting).</li>
+<li>Per-session execution traces are stored at <code>sessions/&lt;id&gt;/trace.jsonl</code> (secrets redacted).</li>
+<li>Full contents of truncated tool outputs are stored under <code>sessions/&lt;id&gt;/outputs/</code>.</li>
+</ul>
+<h2>Still Stuck?</h2>
+<p>Bug reports and feature ideas are welcome via GitHub Issues (pull requests are not currently accepted). Include the Freeman version/commit, OS, reproduction steps, and any relevant <code>trace.jsonl</code> or error messages (without tokens or API keys). Please report security vulnerabilities <a href="reference/security.html">privately</a> instead of opening a public issue.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="faq.html">← FAQ</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="ja/troubleshooting.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会話画面 | Freeman ドキュメント</title>
+<meta name="description" content="ストリーミング応答、ツール実行、添付ファイル、実行中の操作">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/chat.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/chat.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/chat.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../guide/chat.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html" aria-current="page">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / 使い方ガイド</p>
+<h1>会話画面</h1>
+
+<p class="lead">会話画面では、モデルへの指示と応答のやり取り、ツール実行の進捗を確認できます。</p>
+<h2>基本のやり取り</h2>
+<ul>
+<li>入力欄に指示を書いて送信します（<span class="kbd">Ctrl+Enter</span> / macOS は <span class="kbd">Cmd+Enter</span>）。</li>
+<li>応答はストリーミング表示され、ツール実行は 1 行要約で表示されます。上限を超えたツール出力は切り詰められ、全文は <code>sessions/&lt;id&gt;/outputs/</code> に保存されます。</li>
+<li>ブラウザ接続から独立してサーバ側で生成が続くため、タブを閉じてもターンは止まらず、再接続で続きを表示できます。</li>
+</ul>
+<figure><img src="../../images/chat.png" width="1170" height="844" alt="ストリーミング応答とツール実行要約を含む会話画面"><figcaption>会話画面（デスクトップ）</figcaption></figure>
+<figure><img src="../../images/chat-mobile.png" width="560" height="1217" alt="モバイルでの会話画面" style="max-width:280px"><figcaption>会話画面（モバイル）</figcaption></figure>
+<h2>添付ファイル</h2>
+<ul>
+<li><strong>画像</strong>: PNG / JPEG / WebP / GIF</li>
+<li><strong>テキスト</strong>: <code>.txt</code> / <code>.md</code> / <code>.csv</code></li>
+<li>上限（既定）: 1 ファイル 2 MiB（<code>limits.attachment_max_bytes</code>）、1 リクエスト合計 4 MiB（<code>limits.attachment_request_bytes</code>）、メッセージ 20,000 文字（<code>limits.message_max_runes</code>）</li>
+</ul>
+<h2>実行中の操作</h2>
+<ul>
+<li><strong>差し込み（inject）</strong>: ターン実行中に送信すると、実行中のターンへ差し込まれます。次のモデル応答で取り込まれます。</li>
+<li><strong>追記キュー（followup）</strong>: <span class="kbd">Ctrl+Shift+Enter</span> で、ターン終了後に実行する追記として追加できます。画面から取り消すこともできます。追記キューはインメモリに保持されるため、サーバ再起動で消えます。</li>
+<li><strong>停止</strong>: 実行中のターンを停止できます。</li>
+</ul>
+<h2>会話内検索と移動</h2>
+<p><span class="kbd">Ctrl+F</span>（macOS は <span class="kbd">Cmd+F</span>）または入力欄以外で <span class="kbd">/</span> を押すと会話内検索が開きます。その他の移動系ショートカットは <a href="shortcuts.html">ショートカット</a> を参照してください。</p>
+<h2>Thinking Level とコスト</h2>
+<p>プロンプト欄などで Thinking Level（思考量）を変更でき、トークン・キャッシュ・コストの集計も画面で確認できます。実行時間・コストの上限は設定で制限できます（<a href="tools.html">ツールとコンテキスト</a>）。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../getting-started/first-session.html">← 最初のセッション</a></span><span class="next"><a href="../guide/sessions.html">セッション管理 →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../guide/chat.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLI と環境変数 | Freeman ドキュメント</title>
+<meta name="description" content="起動フラグと FREEMAN_* / プロバイダ系の環境変数">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/cli-env.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/cli-env.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/cli-env.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/cli-env.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html" aria-current="page">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>CLI と環境変数</h1>
+
+<p class="lead">起動フラグと環境変数で、待ち受け先・保存先・API キーを上書きできます。</p>
+<h2>CLI フラグ</h2>
+<table><thead><tr><th>フラグ</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>--addr host:port</code></td><td>待ち受けアドレスを上書き（<code>--port</code> と同時指定不可）</td></tr>
+<tr><td><code>--port ポート</code></td><td>待ち受けポートのみ上書き</td></tr>
+<tr><td><code>--home ディレクトリ</code></td><td>保存先を上書き（<code>FREEMAN_HOME</code> より優先）</td></tr>
+<tr><td><code>--help</code> / <code>-h</code></td><td>使い方を表示して終了</td></tr>
+</tbody></table>
+<p><code>Ctrl+C</code>（SIGINT）または <code>SIGTERM</code> で安全に終了します。</p>
+<h2>環境変数</h2>
+<table><thead><tr><th>変数</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>FREEMAN_HOME</code></td><td>保存先ディレクトリ。未設定時は <code>~/.freeman</code>。<code>--home</code> が優先されます。先頭の <code>~</code> は展開されません。</td></tr>
+<tr><td><code>FREEMAN_API_TOKEN</code></td><td><code>/api/v1</code> の Bearer トークン。<code>config.json</code> / 画面の値より優先（32 文字未満はエラー）。</td></tr>
+<tr><td><code>OPENCODE_API_KEY</code></td><td><code>opencode-go</code> プロファイルの API キー</td></tr>
+<tr><td><code>OPENROUTER_API_KEY</code></td><td><code>openrouter</code> プロファイルの API キー</td></tr>
+<tr><td><code>CMD_API_KEY</code></td><td><code>commandcode-goat</code> プロファイルの API キー</td></tr>
+<tr><td><code>GEMINI_API_KEY</code></td><td><code>gemini</code> プロファイルの API キー</td></tr>
+<tr><td><code>WORKSPACE_DIR</code>（Docker）</td><td>Docker Compose でマウントする作業リポジトリのパス</td></tr>
+</tbody></table>
+<div class="callout"><strong>優先順位</strong>保存先は <code>--home</code> &gt; <code>FREEMAN_HOME</code> &gt; <code>~/.freeman</code>。API トークンは環境変数 <code>FREEMAN_API_TOKEN</code> が設定ファイル・画面の値を上書きします。</div>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../reference/configuration.html">← config.json リファレンス</a></span><span class="next"><a href="../reference/http-api.html">HTTP API →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/cli-env.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

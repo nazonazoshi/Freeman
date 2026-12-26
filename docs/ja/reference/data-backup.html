@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データとバックアップ | Freeman ドキュメント</title>
+<meta name="description" content="$FREEMAN_HOME の構成とバックアップ手順">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/data-backup.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/data-backup.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/data-backup.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/data-backup.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html" aria-current="page">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>データとバックアップ</h1>
+
+<p class="lead">すべての実行時データは <code>$FREEMAN_HOME</code>（既定 <code>~/.freeman</code>）配下にあります。</p>
+<pre><code>$FREEMAN_HOME/
+├── config.json
+├── secret.key
+├── freeman.sqlite
+├── sessions/&lt;session-id&gt;/
+│   ├── transcript.json
+│   ├── transcript.last-good.json
+│   ├── trace.jsonl
+│   ├── attachments/
+│   └── outputs/
+└── trash/</code></pre>
+<table><thead><tr><th>場所</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>freeman.sqlite</code></td><td>WAL モード SQLite。セッション・ターン・メッセージ・添付・サブエージェント実行・設定・モデル・MCP キャッシュ・冪等キーを保持。</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/transcript.json</code></td><td>モデルへ送る会話メッセージの正本。ターン前に検証・SQLite と同期され、壊れた場合は <code>last-good</code> から回復。</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/outputs/</code></td><td><code>agent.tool_output_max_chars</code> を超えたツール出力の全文。</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/attachments/</code></td><td>アップロードされた画像・テキスト添付。</td></tr>
+<tr><td><code>sessions/&lt;id&gt;/trace.jsonl</code></td><td>セッションごとの秘情報マスク済み実行トレース。</td></tr>
+<tr><td><code>secret.key</code></td><td>オプション画面から保存した API キーの暗号化鍵（32 バイト乱数、権限 0600 推奨）。</td></tr>
+<tr><td><code>mcp/tools.json</code></td><td>MCP ツールカタログのキャッシュ（<code>mcp.cache_file</code>）。</td></tr>
+<tr><td><code>models.json</code></td><td>モデル一覧のキャッシュ。</td></tr>
+<tr><td><code>skills/</code></td><td>ユーザー追加のスキル（<code>freeman-*</code> は起動時に展開し直されます）。</td></tr>
+</tbody></table>
+<h2>バックアップ手順</h2>
+<ol class="steps">
+<li><code>freeman.sqlite</code> と <code>sessions/</code> を<strong>同じ世代</strong>で取得してください（片方だけ新しい世代を戻すと不整合になります）。</li>
+<li>起動中に取得する場合は、先に <code>PRAGMA wal_checkpoint(TRUNCATE);</code> を実行して WAL を本体へ反映してください。</li>
+<li><code>config.json</code> と <code>secret.key</code> は機密ファイルです（権限 <code>0600</code> 推奨）。バックアップ保管時も同様に扱ってください。<code>secret.key</code> が無いと、画面から保存した API キーを復号できません。</li>
+</ol>
+<p>保持期間の既定: 同一 cwd あたり 50 セッション、ゴミ箱 30 日（<a href="configuration.html">config.json リファレンス</a>）。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../reference/http-api.html">← HTTP API</a></span><span class="next"><a href="../reference/security.html">セキュリティ →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/data-backup.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

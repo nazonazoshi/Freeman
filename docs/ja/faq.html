@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | Freeman ドキュメント</title>
+<meta name="description" content="よくある質問">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/faq.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/faq.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="getting-started/install.html">はじめに</a>
+<a href="guide/chat.html">使い方</a>
+<a href="reference/configuration.html">リファレンス</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../faq.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="getting-started/install.html">インストール</a></li>
+<li><a href="getting-started/setup.html">初期設定</a></li>
+<li><a href="getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="guide/chat.html">会話画面</a></li>
+<li><a href="guide/sessions.html">セッション管理</a></li>
+<li><a href="guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="guide/subagents.html">サブエージェント</a></li>
+<li><a href="guide/mcp.html">MCP サーバー</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="reference/options.html">Options 画面</a></li>
+<li><a href="reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="faq.html" aria-current="page">FAQ</a></li>
+<li><a href="troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="index.html">ドキュメント</a> / サポート</p>
+<h1>FAQ</h1>
+
+<h2>Freeman はサンドボックスなしで安全ですか？</h2>
+<p>サンドボックスも承認 UI もありません。モデルが実行するコマンドは利用者の OS 権限で確認なしに実行されます。信頼済み環境やコンテナ／VM 内での利用を前提とした割り切りです。詳しくは <a href="reference/security.html">セキュリティ</a> を参照してください。</p>
+<h2>ブラウザを閉じたり再読み込みしたりすると、処理は止まりますか？</h2>
+<p>止まりません。生成処理はサーバ側で動き続けるため、タブを閉じる・再読み込みする・通信が切れるといったことが起きてもターンは止まらず、SSE で再接続して続きから表示できます。</p>
+<h2>Node.js は必要ですか？</h2>
+<p>通常は不要です。フロントエンド資産（Svelte 5 + Tailwind CSS v4）は <code>web/assets/</code> に生成済みのものが同梱されており、Go バイナリに埋め込まれます。Node.js 22 が必要なのは <code>frontend/</code>・<code>locales/</code>・<code>web/templates/</code> を変更して再ビルドするときだけです。再ビルド後は Go バイナリも再ビルドして再起動してください（どちらか片方だけでは UI に反映されません）。</p>
+<h2>設定を変更しましたが、既存セッションに反映されません</h2>
+<p>設定はセッション開始時にスナップショットされるため、既存セッションの設定は変わりません。変更を反映するには、<code>config.json</code> を編集して「オプション → 言語と設定」で「config.json を再読み込み」を押し、新しいセッションを開始してください（<code>agent.max_duration_m</code>・<code>subagent.max_duration_m</code>・<code>subagent.presets</code> は例外で即時反映）。<code>server.*</code>、<code>db.path</code>、<code>log.dir</code>、<code>mcp.cache_file</code>、<code>subagent.max_concurrent / max_tasks / task_max_chars</code> は起動時固定のため、再読み込みでは変わらず再起動が必要です。</p>
+<h2>MCP サーバーを追加しましたが認識されません</h2>
+<p><code>config.json</code> の <code>mcp.servers</code> を編集しただけでは反映されません。「オプション → MCP」（<code>/options/mcp</code>）で「最新の状態に更新」を押してください（再起動は不要ですが、ターン実行中は <code>409</code> になります）。</p>
+<h2><code>/api/v1</code> が 404 を返します</h2>
+<p>API トークンが未設定の場合は <code>404</code> を返して API を無効化します。「オプション → API」でトークンを発行するか、環境変数 <code>FREEMAN_API_TOKEN</code> を設定してください。</p>
+<h2>サブエージェントの名前や役割を変更したら、モデルが認識しなくなりました</h2>
+<p>Freeman はサブエージェントの名前と役割の説明からハッシュを作成しているため、セッション途中でどちらかを変更すると親エージェントから認識できなくなる可能性があります。新しいセッションで使い直してください。</p>
+<h2>ツール出力が途中で切れています</h2>
+<p>1 呼び出しあたり <code>agent.tool_output_max_chars</code>（既定 4,000 文字）を超える出力は切り詰められますが、全文は <code>sessions/&lt;id&gt;/outputs/</code> に保存されています。モデルはその保存先を参照できます。</p>
+<h2>Windows でコマンドが動きません</h2>
+<p>Windows 版は Git Bash を自動認識します。見つからない場合は <code>cmd</code> に設定されますが通常動作は困難です。<code>config.json</code> の <code>agent.shell</code> で Git Bash のパスなどを指定してください。</p>
+<h2>会話履歴はどこに保存されますか？ バックアップは？</h2>
+<p><code>$FREEMAN_HOME/</code> 配下です。<code>freeman.sqlite</code> と <code>sessions/</code> を同じ世代で取得し、起動中なら先に <code>PRAGMA wal_checkpoint(TRUNCATE);</code> を実行してください。詳しくは <a href="reference/data-backup.html">データとバックアップ</a> を参照してください。</p>
+<h2>セッション間で文脈を引き継げますか？</h2>
+<p><a href="guide/action-dialog.html">アクションダイアログ</a>のセッション作成では、会話履歴を「引き継がない」／「要約して引き継ぐ」から選べます。また、セッション ID を指示するとモデルが別セッションを参照できます。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="reference/security.html">← セキュリティ</a></span><span class="next"><a href="troubleshooting.html">トラブルシューティング →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../faq.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

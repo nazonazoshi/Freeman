@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>config.json Reference | Freeman Documentation</title>
+<meta name="description" content="Main configuration keys and default values">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/configuration.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/configuration.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/configuration.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/configuration.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html" aria-current="page">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>config.json Reference</h1>
+
+<p class="lead"><code>config.json</code> lives at <code>$FREEMAN_HOME/config.json</code> and is generated with defaults if missing. User options saved from the UI (<code>ui.locale</code>, <code>agent.max_duration_m</code>, <code>subagent.max_duration_m</code>, <code>system_prompt_append</code>, <code>subagent.presets</code>, <code>default_provider</code>, <code>mcp.server.enabled.*</code>, provider API keys, and <code>server.api_token</code>) are stored in SQLite and override <code>config.json</code>. Enabled models are stored in the <code>models</code> table.</p>
+<h2>Minimal Example</h2>
+<pre><code>{
+  "server": { "addr": "127.0.0.1:8108", "open_browser": false },
+  "default_provider": "opencode-go",
+  "providers": {
+    "opencode-go": { "api_key_env": "OPENCODE_API_KEY" }
+  },
+  "agent": { "bash_timeout_s": 120 }
+}</code></pre>
+<p>See <code>docker/config.example.json</code> for a complete example and <code>docs/configuration.md</code> in the repository for the full key reference.</p>
+<h2>Server (<code>server</code>) — startup-only</h2>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>addr</code></td><td><code>"127.0.0.1:8108"</code></td><td>Listen address. Understand the risks before binding outside loopback.</td></tr>
+<tr><td><code>base_path</code></td><td><code>""</code></td><td>Optional subpath prefix (e.g. <code>"/freeman"</code>)</td></tr>
+<tr><td><code>allowed_hosts</code></td><td><code>["localhost", "127.0.0.1"]</code></td><td>Allowed <code>Host</code> header values. Update when accessing from another host/IP.</td></tr>
+<tr><td><code>open_browser</code></td><td><code>false</code></td><td>Open the default browser on startup</td></tr>
+<tr><td><code>shutdown_timeout_sec</code></td><td><code>10</code></td><td>Graceful shutdown timeout (seconds)</td></tr>
+<tr><td><code>max_concurrent_runs</code></td><td><code>4</code></td><td>Maximum concurrent active turns</td></tr>
+<tr><td><code>api_token</code></td><td><code>""</code></td><td>Bearer token for <code>/api/v1</code> (at least 32 chars). <code>FREEMAN_API_TOKEN</code> overrides this.</td></tr>
+</tbody></table>
+<h2>UI &amp; Storage (<code>ui</code> / <code>db</code> / <code>log</code>)</h2>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>ui.locale</code></td><td><code>"ja"</code></td><td>UI language (<code>"ja"</code> / <code>"en"</code>). Initialized from OS locale on first run.</td></tr>
+<tr><td><code>db.path</code> (startup-only)</td><td><code>$FREEMAN_HOME/freeman.sqlite</code></td><td>SQLite database path</td></tr>
+<tr><td><code>log.dir</code> (startup-only)</td><td><code>""</code></td><td>When set, writes daily log files in addition to stderr</td></tr>
+</tbody></table>
+<h2>Providers (<code>default_provider</code> / <code>providers</code>)</h2>
+<p><code>default_provider</code> selects the default profile (default <code>"opencode-go"</code>). See <a href="../getting-started/setup.html">Initial Setup</a> for preset details.</p>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>protocol</code></td><td>required</td><td><code>"openai-chat"</code>, <code>"openai-responses"</code>, or <code>"gemini"</code>. Synced model metadata can override this per model.</td></tr>
+<tr><td><code>base_url</code></td><td>required</td><td>Provider API base URL</td></tr>
+<tr><td><code>models_url</code></td><td>—</td><td>Model catalog endpoint (derived from <code>base_url</code> if omitted)</td></tr>
+<tr><td><code>api_key</code> / <code>api_key_env</code></td><td>—</td><td>API key / env var name (<code>api_key</code> takes precedence)</td></tr>
+<tr><td><code>default_model</code></td><td>—</td><td>Default model ID for this profile</td></tr>
+<tr><td><code>user_agent</code></td><td><code>"freeman/0.1"</code></td><td>Custom <code>User-Agent</code></td></tr>
+<tr><td><code>timeout_seconds</code></td><td><code>300</code></td><td>HTTP request timeout (seconds)</td></tr>
+</tbody></table>
+<h2>Agent (<code>agent</code>)</h2>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>reasoning_effort</code></td><td><code>"high"</code></td><td>Default thinking level (<code>auto</code>/<code>off</code>/<code>none</code>/<code>minimal</code>/<code>low</code>/<code>medium</code>/<code>high</code>/<code>xhigh</code>/<code>max</code>)</td></tr>
+<tr><td><code>bash_timeout_s</code></td><td><code>120</code></td><td><code>bash</code> tool timeout (seconds)</td></tr>
+<tr><td><code>tool_output_max_chars</code></td><td><code>4000</code></td><td>Inline tool output cap (full output saved under <code>outputs/</code>)</td></tr>
+<tr><td><code>max_duration_m</code></td><td><code>0</code></td><td>Turn duration cap (minutes, <code>0</code> = unlimited, max 10080). Applies immediately from Options.</td></tr>
+<tr><td><code>max_cost_usd</code></td><td><code>0</code></td><td>Per-turn cost cap (USD, <code>0</code> = disabled)</td></tr>
+<tr><td><code>shell</code></td><td>OS default</td><td>Shell override (<code>bash</code>/<code>cmd</code>/<code>powershell</code>/<code>pwsh</code>/full path)</td></tr>
+<tr><td><code>system_prompt_append</code></td><td><code>""</code></td><td>Text appended to the system prompt for new sessions</td></tr>
+<tr><td><code>compaction.enabled</code></td><td><code>true</code></td><td>Enable context compaction at turn boundaries</td></tr>
+<tr><td><code>compaction.reserve_tokens</code></td><td><code>16384</code></td><td>Tokens reserved during compaction</td></tr>
+<tr><td><code>compaction.keep_recent_tokens</code></td><td><code>20000</code></td><td>Recent tokens kept intact during compaction</td></tr>
+<tr><td><code>request_max_retries</code> / <code>stream_max_retries</code></td><td><code>4</code> / <code>5</code></td><td>Retries on request failure / interrupted stream</td></tr>
+<tr><td><code>stream_idle_timeout_ms</code></td><td><code>300000</code></td><td>Stream idle timeout (milliseconds)</td></tr>
+</tbody></table>
+<h2>Limits, Tool Search, Subagents &amp; Retention</h2>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>limits.message_max_runes</code></td><td><code>20000</code></td><td>Maximum input message length in characters</td></tr>
+<tr><td><code>limits.attachment_max_bytes</code></td><td><code>2097152</code></td><td>Maximum single attachment size (2 MiB)</td></tr>
+<tr><td><code>limits.attachment_request_bytes</code></td><td><code>4194304</code></td><td>Maximum total upload size per request (4 MiB)</td></tr>
+<tr><td><code>tools.search.max_results</code></td><td><code>8</code></td><td>Default number of <code>tool_search</code> results</td></tr>
+<tr><td><code>tools.search.always_public</code></td><td><code>[]</code></td><td>Tool names always included in the model's <code>tools</code> array</td></tr>
+<tr><td><code>subagent.enabled</code></td><td><code>true</code></td><td>Expose the <code>subagent</code> tool</td></tr>
+<tr><td><code>subagent.max_duration_m</code></td><td><code>30</code></td><td>Child turn duration cap (minutes, <code>0</code> = unlimited)</td></tr>
+<tr><td><code>session_retention.max_sessions_per_cwd</code></td><td><code>50</code></td><td>Default session retention per working directory</td></tr>
+<tr><td><code>session_retention.trash_retention_days</code></td><td><code>30</code></td><td>Days before trashed sessions are purged</td></tr>
+<tr><td><code>model_overrides</code></td><td><code>{}</code></td><td>Per-model context window and pricing overrides</td></tr>
+</tbody></table>
+<p>See <a href="../guide/mcp.html">MCP Servers</a> and <a href="../guide/skills.html">Skills</a> for MCP (<code>mcp.*</code>) and Skills details, and <a href="options.html">Options Screen</a> for how reload, startup-only keys, and <code>409</code> conflicts work.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../reference/options.html">← Options Screen</a></span><span class="next"><a href="../reference/cli-env.html">CLI &amp; Environment →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/configuration.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

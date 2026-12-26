@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Initial Setup | Freeman Documentation</title>
+<meta name="description" content="Configure API keys, sync models, and choose your default model">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/getting-started/setup.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/getting-started/setup.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/getting-started/setup.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/getting-started/setup.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html" aria-current="page">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Getting Started</p>
+<h1>Initial Setup</h1>
+
+<p class="lead">On first launch, configure a provider (AI model endpoint) and select the models you want to use.</p>
+<ol class="steps">
+<li><strong>Set an API key</strong><br>Save your API key in Options → Providers (<code>/options/providers</code>), or set an environment variable (<code>OPENCODE_API_KEY</code> / <code>OPENROUTER_API_KEY</code> / <code>CMD_API_KEY</code> / <code>GEMINI_API_KEY</code>, etc.). Keys saved through the UI are encrypted with <code>$FREEMAN_HOME/secret.key</code> and are never written in plaintext to <code>config.json</code>.</li>
+<li><strong>Fetch the model list</strong><br>Click "Refresh models" on the options screen, enable the models you want to use, and save.</li>
+<li><strong>Append to the system prompt (optional)</strong><br>Save extra instructions in Options → Prompt (<code>/options/prompt</code>); they apply to new sessions. The built-in system prompt is minimal (~390 characters), and only <code>AGENTS.md</code> directly inside the session's working directory is loaded. A global <code>$FREEMAN_HOME/AGENTS.md</code> is not loaded, so use this setting for shared instructions.</li>
+<li><strong>Choose a default model</strong><br>Select your default model on the home page.</li>
+<li><strong>Start a session</strong><br>Pick a working directory and click "Start Session".</li>
+</ol>
+<h2>Built-in Providers (Presets)</h2>
+<p>These providers are included when <code>config.json</code> is first generated. The default <code>default_provider</code> is <code>opencode-go</code>.</p>
+<table><thead><tr><th>Profile</th><th>Protocol</th><th>Base URL</th><th>API key env var</th></tr></thead><tbody>
+<tr><td><code>opencode-go</code></td><td><code>openai-chat</code></td><td><code>https://opencode.ai/inference/go/openai/v1</code></td><td><code>OPENCODE_API_KEY</code></td></tr>
+<tr><td><code>openrouter</code></td><td><code>openai-chat</code></td><td><code>https://openrouter.ai/api/v1</code></td><td><code>OPENROUTER_API_KEY</code></td></tr>
+<tr><td><code>commandcode-goat</code></td><td><code>openai-chat</code></td><td><code>https://api.commandcode.ai/provider/v1</code></td><td><code>CMD_API_KEY</code></td></tr>
+<tr><td><code>gemini</code></td><td><code>gemini</code></td><td><code>https://generativelanguage.googleapis.com/v1beta</code></td><td><code>GEMINI_API_KEY</code></td></tr>
+</tbody></table>
+<h3>Using Built-in Providers</h3>
+<ol>
+<li><strong>Provide an API key</strong> using either method:
+<ul>
+<li>Set the environment variable shown above (referenced by <code>api_key_env</code> in the profile).</li>
+<li>Save it in Options → Providers (<code>/options/providers</code>). It is encrypted with <code>$FREEMAN_HOME/secret.key</code> and never stored in plaintext in <code>config.json</code>.</li>
+</ul></li>
+<li><strong>Sync models</strong>: click "Refresh models" for the target profile, enable the models you want, and save (fetched from <code>models_url</code>, or <code>base_url</code> + <code>/models</code> if omitted).</li>
+<li><strong>Select a model</strong>: choose your default model on the home page. To change the default provider, edit <code>default_provider</code> in <code>config.json</code>.</li>
+</ol>
+<p>Preset-specific defaults are already configured. For example, <code>opencode-go</code> uses a separate model list URL (<code>https://opencode.ai/inference/go/v1/models</code>) and sends <code>stream_options.include_usage</code> plus the <code>x-opencode-session</code> header. <code>commandcode-goat</code> sends <code>x-cmd-zdr: 1</code> and <code>CommandCode-Session-Id</code>, and does not support models that only implement <code>/messages</code>. <code>gemini</code> uses the native Gemini API (<code>:streamGenerateContent</code>) rather than an OpenAI-compatible protocol, with default model <code>gemini-4-helium</code>.</p>
+<p>OpenAI Responses API–only models are automatically routed per model based on metadata returned during model sync (overriding the profile's <code>protocol</code>). See <code>docker/config.example.json</code> for a complete example, and <a href="../reference/configuration.html">config.json Reference</a> for all profile keys.</p>
+<h2>Using Custom Providers (OpenAI-Compatible APIs)</h2>
+<p>To use a service or local server not included in the presets, add a new profile under <code>providers</code> in <code>config.json</code>. New profiles cannot be created from the Options UI (the UI only supports saving keys, selecting models, and syncing models for existing profiles).</p>
+<h3>Steps to Add</h3>
+<ol>
+<li>Stop Freeman, or ensure no turn is running so you can reload from Options → Language &amp; Config.</li>
+<li>Add a profile under <code>providers</code> in <code>$FREEMAN_HOME/config.json</code> (default <code>~/.freeman/config.json</code>). If you want it to be the default, update <code>default_provider</code> too.</li>
+<li>Passing the API key via an environment variable (<code>api_key_env</code>) is recommended. Set it before starting Freeman.</li>
+<li>Reload or restart (applies to new sessions), then click "Refresh models" in Options to enable the models you want.</li>
+</ol>
+<pre><code>"default_provider": "my-provider",
+"providers": {
+  "my-provider": {
+    "protocol": "openai-chat",
+    "base_url": "https://example.com/v1",
+    "api_key_env": "MY_PROVIDER_API_KEY",
+    "default_model": "my-model-id",
+    "user_agent": "freeman/0.1",
+    "timeout_seconds": 300
+  }
+}</code></pre>
+<table><thead><tr><th>Key</th><th>Required</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>protocol</code></td><td>Effectively required</td><td>One of <code>"openai-chat"</code>, <code>"openai-responses"</code>, or <code>"gemini"</code>. Empty defaults to <code>openai-chat</code>, but setting it explicitly is recommended.</td></tr>
+<tr><td><code>base_url</code></td><td>Yes</td><td>API base URL. <strong>Do not include endpoint paths</strong>; use e.g. <code>https://example.com/v1</code> (Freeman appends the path).</td></tr>
+<tr><td><code>models_url</code></td><td>Optional</td><td>Model list endpoint URL. Defaults to <code>base_url</code> + <code>/models</code>.</td></tr>
+<tr><td><code>api_key_env</code> / <code>api_key</code></td><td>One of these</td><td>Environment variable name or literal API key. If <code>api_key</code> is set, it takes precedence. Prefer <code>api_key_env</code> over plaintext keys.</td></tr>
+<tr><td><code>default_model</code></td><td>Optional</td><td>Default model ID for this profile.</td></tr>
+<tr><td><code>user_agent</code></td><td>Yes</td><td><code>User-Agent</code> header to send. Usually <code>"freeman/0.1"</code> (empty causes an error).</td></tr>
+<tr><td><code>timeout_seconds</code></td><td>Yes</td><td>HTTP timeout in seconds (1 or higher). Presets use 300.</td></tr>
+<tr><td><code>headers</code></td><td>Optional</td><td>Extra HTTP headers (e.g. vendor-required identification headers).</td></tr>
+<tr><td><code>session_header</code></td><td>Optional</td><td>Header name used to send the Freeman session ID when required by the service.</td></tr>
+<tr><td><code>request_extra</code></td><td>Optional</td><td>Extra JSON fields merged into request bodies (can override default values).</td></tr>
+<tr><td><code>debug_log</code></td><td>Optional</td><td>Set <code>true</code> to log requests and responses (keys are masked) for troubleshooting.</td></tr>
+</tbody></table>
+<h3>Requirements for OpenAI-Compatible APIs</h3>
+<p>For a custom provider to work, the endpoint must satisfy the following:</p>
+<ul>
+<li><strong>Endpoints</strong>: <code>openai-chat</code> POSTs to <code>base_url</code> + <code>/chat/completions</code>; <code>openai-responses</code> POSTs to <code>base_url</code> + <code>/responses</code>. Do not duplicate the endpoint path in <code>base_url</code>.</li>
+<li><strong>Authentication</strong>: OpenAI-compatible protocols send <code>Authorization: Bearer &lt;key&gt;</code> (<code>gemini</code> sends <code>x-goog-api-key</code>). Local servers without auth work with an empty key.</li>
+<li><strong>Model list</strong>: GET <code>/models</code> (or <code>models_url</code>) must return <code>{"data": [{"id": "..."}]}</code> (<code>{"models": [...]}</code> or a plain array also works). Each entry's <code>id</code> becomes the model ID.</li>
+<li><strong>Streaming</strong>: must support <code>stream: true</code> returning SSE (<code>text/event-stream</code>). Non-streaming APIs are not supported. Freeman sends <code>stream_options.include_usage</code> by default and automatically retries without it if rejected.</li>
+<li><strong>Tool calling</strong>: sends <code>tools</code>, <code>tool_choice: "auto"</code>, and <code>parallel_tool_calls: false</code>. Models or APIs without tool calling cannot be used.</li>
+<li><strong>Automatic protocol selection</strong>: when model metadata lists supported endpoints, Freeman switches between <code>chat completion</code> and <code>responses</code> per model. Models that only support Anthropic <code>/messages</code> cannot be used even if synced.</li>
+</ul>
+<div class="callout"><strong>Troubleshooting</strong>If syncing models fails, check <code>base_url</code>, <code>models_url</code>, the API key, and any required <code>headers</code>. If models sync but chat fails, streaming or tool-calling compatibility is the most common cause. Enable <code>debug_log: true</code> to inspect redacted request/response logs.</div>
+<p>Local LLM servers that expose an OpenAI-compatible <code>/v1</code> endpoint can be added the same way: set <code>base_url</code> to e.g. <code>http://127.0.0.1:&lt;port&gt;/v1</code> and omit <code>api_key_env</code> if no key is required.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../getting-started/install.html">← Installation</a></span><span class="next"><a href="../getting-started/first-session.html">First Session →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/getting-started/setup.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Servers | Freeman Documentation</title>
+<meta name="description" content="Use stdio and streamable HTTP MCP tools with lazy connections">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/mcp.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/mcp.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/mcp.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/guide/mcp.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html" aria-current="page">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / User Guide</p>
+<h1>MCP Servers</h1>
+
+<p class="lead">Add servers under <code>mcp.servers</code> in <code>config.json</code> to use MCP tools. Connections are lazy and are never opened at startup.</p>
+<h2>Adding &amp; Refreshing</h2>
+<p>Add a <code>stdio</code> or streamable <code>http</code> server to <code>mcp.servers</code>, then click "Refresh" in Options → MCP (<code>/options/mcp</code>). No restart is required (returns <code>409</code> while a turn is running).</p>
+<ul>
+<li>Only MCP <strong>tools</strong> are supported (resources / prompts / sampling / elicitation are not).</li>
+<li>Tool names are exposed as <code>mcp__&lt;prefix&gt;__&lt;tool&gt;</code> and loaded on demand via <code>tool_search</code> → <code>tool_invoke</code>.</li>
+<li><code>env</code> and <code>headers</code> support <code>${VAR}</code> expansion and are omitted from logs, traces, and UI responses.</li>
+</ul>
+<div class="callout"><strong>Warning</strong><code>stdio</code> servers run with the same OS user privileges as Freeman. Only add servers you trust. If you prefer not to edit JSON manually, ask Freeman Settings in the <a href="action-dialog.html">Action Dialog</a> to add it for you.</div>
+<h2>Main Keys</h2>
+<table><thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>mcp.timeout_ms</code></td><td><code>60000</code></td><td>Timeout for <code>initialize</code> and <code>tools/list</code></td></tr>
+<tr><td><code>mcp.max_tools</code></td><td><code>128</code></td><td>Total cap on exposed tools across all servers</td></tr>
+<tr><td><code>mcp.max_message_bytes</code></td><td><code>16777216</code></td><td>Maximum response payload size (16 MiB, min 64 KiB)</td></tr>
+<tr><td><code>mcp.servers.&lt;name&gt;.transport</code></td><td>— (required)</td><td><code>"stdio"</code> or <code>"http"</code></td></tr>
+<tr><td><code>mcp.servers.&lt;name&gt;.enabled</code></td><td><code>true</code></td><td>Disable a server without removing its definition</td></tr>
+<tr><td><code>mcp.servers.&lt;name&gt;.call_timeout_ms</code></td><td><code>120000</code></td><td>Per-<code>tools/call</code> timeout</td></tr>
+</tbody></table>
+<p>See <a href="../reference/configuration.html">config.json Reference</a> for all keys, and <code>docs/configuration.md</code> in the repository for the full developer reference.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../guide/subagents.html">← Subagents</a></span><span class="next"><a href="../guide/skills.html">Skills →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/guide/mcp.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP API | Freeman Documentation</title>
+<meta name="description" content="Async HTTP API under /api/v1 with Bearer auth, SSE, and idempotency">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/http-api.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/http-api.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/http-api.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/http-api.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html" aria-current="page">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>HTTP API</h1>
+
+<p class="lead">Freeman exposes a Bearer-authenticated async HTTP API at <code>/api/v1</code> for external agents. The running binary serves its own documentation and OpenAPI spec, so external agents only need the base URL and token. Muse integration is also supported through this API.</p>
+<h2>Authentication</h2>
+<p>Set the token via Options → API (<code>/options/api</code>) or the <code>FREEMAN_API_TOKEN</code> environment variable. When unset, <code>/api/v1</code> returns <code>404</code> (disabled).</p>
+<pre><code>TOKEN=...
+BASE=http://127.0.0.1:8108
+curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/guide.md"
+curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/openapi.json"</code></pre>
+<h2>Discovery</h2>
+<table><thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>GET /api/v1/</code></td><td>Discovery document (<code>features</code>, <code>links</code>)</td></tr>
+<tr><td><code>GET /api/v1/guide.md</code></td><td>Recommended workflow, state transitions, and retry/reconnect rules</td></tr>
+<tr><td><code>GET /api/v1/openapi.json</code></td><td>Machine-readable OpenAPI 3.1 specification</td></tr>
+</tbody></table>
+<h2>Endpoints</h2>
+<table><thead><tr><th>Method</th><th>Path</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td><code>/api/v1/models</code></td><td>Available and enabled models</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions</code></td><td>Create a session (supports <code>Idempotency-Key</code>)</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions</code></td><td>List sessions</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions/:id</code></td><td>Session snapshot</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/v1/sessions/:id</code></td><td>Move session to trash</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions/:id/messages</code></td><td>List messages</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions/:id/messages</code></td><td>Send a message (<code>mode=start</code> supports <code>Idempotency-Key</code>)</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions/:id/attachments</code></td><td>Upload an attachment</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/turns/:id</code></td><td>Turn snapshot</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/turns/:id/events</code></td><td>Stream turn events via SSE</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/turns/:id/cancel</code></td><td>Cancel a running turn</td></tr>
+<tr><td><code>GET</code> / <code>POST</code></td><td><code>/api/v1/maintenance</code></td><td>Inspect retention/trash status and run cleanup</td></tr>
+</tbody></table>
+<h2>SSE &amp; Reconnection</h2>
+<ul>
+<li><code>GET /api/v1/turns/:id/events</code> emits events with an <code>id:</code> field (<code>event_seq</code>).</li>
+<li>Passing <code>Last-Event-ID</code> on reconnect replays missed events from an in-memory ring buffer.</li>
+<li>Because the ring buffer is in memory, restarting Freeman clears it. Recover state via <code>GET /api/v1/turns/:id</code> and <code>GET /api/v1/sessions/:id/messages</code>.</li>
+</ul>
+<h2>Idempotency</h2>
+<p><code>POST /api/v1/sessions</code> and <code>POST /api/v1/sessions/:id/messages</code> (<code>mode=start</code>) accept an <code>Idempotency-Key</code> header. Keys are stored in SQLite (<code>api_idempotency</code>) for 24 hours.</p>
+<h2>Operational Notes</h2>
+<ul>
+<li>Requests with a <code>Host</code> header not in <code>server.allowed_hosts</code> are rejected with <code>400</code>.</li>
+<li>Terminate TLS (e.g. reverse proxy or Tailscale Serve) before sending Bearer tokens over a network.</li>
+<li>Buffering reverse proxies can delay or drop SSE; disable buffering on <code>/api/v1/turns/*/events</code>.</li>
+<li>The follow-up queue lives in memory and is cleared on server restart.</li>
+</ul>
+<p>See <code>docs/http-api.md</code> in the repository for the full developer reference.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../reference/cli-env.html">← CLI &amp; Environment</a></span><span class="next"><a href="../reference/data-backup.html">Data &amp; Backup →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/http-api.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

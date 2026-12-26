@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation | Freeman Documentation</title>
+<meta name="description" content="Install Freeman from prebuilt release binaries (recommended), build from source, or run with Docker Compose">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/getting-started/install.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/getting-started/install.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/getting-started/install.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/getting-started/install.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html" aria-current="page">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Getting Started</p>
+<h1>Installation</h1>
+
+<p class="lead">Freeman is distributed as a single Go binary. The recommended method is downloading a prebuilt archive from <a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">GitHub Release v1.0.0</a>. Prebuilt frontend assets (Svelte 5 + Tailwind CSS v4) are embedded, so Node.js is not required for normal use.</p>
+<h2>Download a Prebuilt Binary (Recommended)</h2>
+<ol>
+<li>Open <a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">GitHub Release v1.0.0</a>.</li>
+<li>Download the asset for your OS:
+<ul>
+<li><strong>Windows</strong>: extract <code>freeman_windows_amd64.zip</code> and run <code>freeman.exe</code>.</li>
+<li><strong>Linux</strong>: extract <code>freeman_linux_amd64.tar.gz</code> and run <code>./freeman</code>.</li>
+</ul></li>
+<li>Launch it from the directory containing the executable. By default it listens on <code>http://127.0.0.1:8108/</code>. To open the browser automatically on startup, set <code>server.open_browser</code> to <code>true</code> in <code>config.json</code>.</li>
+</ol>
+<div class="callout"><strong>Note for Windows users (SmartScreen warning)</strong>The Windows binary is not code-signed, so SmartScreen will show a warning ("Windows protected your PC") on first run. Click "More info" → "Run anyway" to launch it.</div>
+<h2>Requirements</h2>
+<ul>
+<li><strong>OS</strong>: Linux / Windows (no prebuilt macOS binary is provided; on macOS, build from source or use Docker Compose below)</li>
+<li><strong>Go</strong> 1.27 (only when building from source)</li>
+<li><strong>Node.js</strong> 22 — only when rebuilding frontend assets</li>
+</ul>
+<div class="callout"><strong>Shell on Windows</strong>On Windows, Freeman automatically detects Git Bash. If it is not found, it falls back to <code>cmd</code>, where normal operation is difficult. You can specify another shell via <code>agent.shell</code> in <code>config.json</code> (<code>bash</code> / <code>cmd</code> / <code>powershell</code> / <code>pwsh</code> / full path). MCP server <code>.bat</code> / <code>.cmd</code> commands (such as <code>npx</code>) are automatically wrapped via <code>cmd.exe</code>.</div>
+<h2>Startup Flags</h2>
+<p>Flags passed after the binary name override <code>config.json</code> for that run only (<code>config.json</code> itself is not modified). Running with no arguments uses the defaults (listening on <code>127.0.0.1:8108</code>).</p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>--addr host:port</code></td><td>Override the listen address. Example: <code>--addr 127.0.0.1:9000</code>, <code>--addr 0.0.0.0:8108</code> (all interfaces). Cannot be combined with <code>--port</code>.</td></tr>
+<tr><td><code>--port port</code></td><td>Override only the listen port (0–65535). The host comes from <code>server.addr</code> in <code>config.json</code>. Example: <code>--port 9000</code></td></tr>
+<tr><td><code>--home dir</code></td><td>Override the config/data directory. Otherwise uses <code>FREEMAN_HOME</code>, or <code>~/.freeman</code>. Example: <code>--home /path/to/freeman-home</code></td></tr>
+<tr><td><code>--help</code> / <code>-h</code></td><td>Show usage and exit.</td></tr>
+</tbody></table>
+<pre><code># Example: listen on port 9000 (Linux / macOS)
+./freeman --port 9000
+# Example: Windows
+.\freeman.exe --port 9000</code></pre>
+<p>Passing positional arguments or combining <code>--addr</code> with <code>--port</code> prints usage and exits with an error. For details including environment variables, see <a href="../reference/cli-env.html">CLI &amp; Environment</a>.</p>
+<h2>Accessing from Other Devices on Your LAN</h2>
+<p>By default, Freeman listens only on <code>127.0.0.1</code> (this PC). To open it from another device or tablet on the same LAN, you must update both the listen address and <code>allowed_hosts</code> (permitted <code>Host</code> headers). Otherwise requests fail with an invalid host header error (HTTP 400).</p>
+<p><strong>Temporary access (flag only)</strong>: launch with your PC's LAN IP address (e.g. <code>192.168.1.10</code>). When binding to a specific IP, that address is automatically added to <code>allowed_hosts</code> for that run.</p>
+<pre><code># Linux / macOS (replace with your PC's LAN IP)
+./freeman --addr 192.168.1.10:8108
+# Windows
+.\freeman.exe --addr 192.168.1.10:8108</code></pre>
+<p><strong>Persistent LAN access (config.json)</strong>: edit <code>server</code> in <code>~/.freeman/config.json</code> and restart.</p>
+<pre><code>"server": {
+  "addr": "0.0.0.0:8108",
+  "allowed_hosts": ["localhost", "127.0.0.1", "192.168.1.10"]
+}</code></pre>
+<ul>
+<li>Set <code>addr</code> to <code>0.0.0.0:8108</code> (all interfaces) or your PC's LAN IP.</li>
+<li>Add the IP address or hostname used to connect to <code>allowed_hosts</code> (e.g. <code>192.168.1.10</code>). Wildcard bindings like <code>--addr 0.0.0.0:8108</code> do not auto-add hosts, so this entry is required.</li>
+<li>On Windows, allow the firewall prompt on first launch, then open <code>http://192.168.1.10:8108/</code> from the other device to verify.</li>
+</ul>
+<div class="callout"><strong>LAN exposure warning</strong>Once exposed, any device on the same LAN can operate Freeman. There is no sandbox and no approval UI; commands executed by the model run with your OS user privileges (the Bearer token protects <code>/api/v1</code> only, not the Web UI). Enable this only on a trusted LAN, and revert to default <code>127.0.0.1:8108</code> when done. If you need authentication, put Freeman behind a reverse proxy such as Caddy. See <a href="../reference/security.html">Security</a> for details.</div>
+<h2>Run with Docker Compose</h2>
+<pre><code>export WORKSPACE_DIR=/path/to/your/repo
+export OPENCODE_API_KEY=...   # or OPENROUTER_API_KEY / CMD_API_KEY / GEMINI_API_KEY
+docker compose up --build</code></pre>
+<p>Open <code>http://127.0.0.1:8108/</code> after startup. Configuration, the SQLite database, and conversation history are stored in the named volume <code>freeman_home</code>, and <code>WORKSPACE_DIR</code> is mounted at <code>/workspace</code>.</p>
+<h2>Build from Source</h2>
+<p>Use this if you need a custom build or want to build for development.</p>
+<pre><code>go build -o freeman ./cmd/freeman
+./freeman</code></pre>
+<p>By default it listens on <code>http://127.0.0.1:8108/</code>. Set <code>server.open_browser</code> to <code>true</code> in <code>config.json</code> to open your browser automatically on startup.</p>
+<p>Press <code>Ctrl+C</code> (SIGINT) or send <code>SIGTERM</code> to shut down gracefully.</p>
+<h2>Next Steps</h2>
+<p>Configure your providers and models in <a href="setup.html">Initial Setup</a>.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../index.html">← Freeman Documentation</a></span><span class="next"><a href="../getting-started/setup.html">Initial Setup →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/getting-started/install.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

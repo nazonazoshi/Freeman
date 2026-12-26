@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options Screen | Freeman Documentation</title>
+<meta name="description" content="Overview of providers, prompt, MCP, API, and other options pages">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/options.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/options.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/options.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/reference/options.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html" aria-current="page">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Reference</p>
+<h1>Options Screen</h1>
+
+<p class="lead">The Options screen is the Web UI entry point for configuration. Values saved here are stored in SQLite and take precedence over <code>config.json</code>. Because settings are snapshotted at session start, changes generally apply to new sessions.</p>
+<figure><img src="../images/options.png" width="1160" height="836" alt="Options and provider configuration screen"><figcaption>Options and provider configuration screen</figcaption></figure>
+<table><thead><tr><th>Page</th><th>Path</th><th>Description</th></tr></thead><tbody>
+<tr><td>Providers</td><td><code>/options/providers</code></td><td>Per-profile API keys (encrypted with <code>secret.key</code> on save; leaving blank preserves the current key) and enabled models. Click "Refresh models" to sync the catalog and enable the models you want. Environment variable keys are also supported.</td></tr>
+<tr><td>Prompt</td><td><code>/options/prompt</code></td><td>Extra instructions appended to the built-in system prompt (<code>agent.system_prompt_append</code>). Saving empty clears it. Applies to new sessions.</td></tr>
+<tr><td>Agent</td><td><code>/options/agent</code></td><td>Set duration limit (<code>agent.max_duration_m</code>, 0–10080 min, <code>0</code> = unlimited). Takes effect immediately even for running turns at the next check (without canceling an in-flight call).</td></tr>
+<tr><td>Subagents</td><td><code>/options/subagent</code></td><td>Model presets and duration limit (<code>subagent.max_duration_m</code>). See <a href="../guide/subagents.html">Subagents</a>.</td></tr>
+<tr><td>MCP Servers</td><td><code>/options/mcp</code></td><td>Inspect MCP server status and click "Refresh" to apply <code>config.json</code> changes without restart (returns <code>409</code> during a running turn). See <a href="../guide/mcp.html">MCP Servers</a>.</td></tr>
+<tr><td>API</td><td><code>/options/api</code></td><td>Issue or revoke the Bearer token for <code>/api/v1</code>. Stored encrypted and shown only once upon creation (32 random bytes, 64 hex chars). Revoke before issuing a new token (takes effect immediately). If <code>FREEMAN_API_TOKEN</code> is set, it overrides the UI and issuance/revocation is disabled.</td></tr>
+<tr><td>Language &amp; Config</td><td><code>/options/config</code></td><td>Check for changes to <code>config.json</code> and reload it (edit the file in a text editor), and set display language (<code>ui.locale</code>). Reloaded values apply to new sessions. Startup-only keys (<code>server</code>, <code>db.path</code>, <code>log.dir</code>, <code>subagent.max_concurrent / max_tasks / task_max_chars</code>) require a restart. Reload returns <code>409</code> during a running turn.</td></tr>
+<tr><td>Trash Cleanup</td><td><code>/options/maintenance</code></td><td>Configure session retention (<code>session_retention.*</code>), inspect and restore trashed sessions, and permanently empty the trash (also compacts the DB file).</td></tr>
+</tbody></table>
+<div class="callout"><strong>Startup-only keys</strong>Require a restart: <code>server.*</code>, <code>db.path</code>, <code>log.dir</code>, <code>mcp.cache_file</code>, <code>subagent.max_concurrent</code>, <code>subagent.max_tasks</code>, and <code>subagent.task_max_chars</code>.</div>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../guide/shortcuts.html">← Keyboard Shortcuts</a></span><span class="next"><a href="../reference/configuration.html">config.json Reference →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/reference/options.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

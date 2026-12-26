@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeman Documentation</title>
+<meta name="description" content="User guide for Freeman, a local-first coding agent with a browser Web UI">
+<link rel="icon" href="images/favicon.ico">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/index.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/index.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freeman">
+<meta property="og:title" content="Freeman Documentation">
+<meta property="og:description" content="User guide for Freeman, a local-first coding agent with a browser Web UI">
+<meta property="og:url" content="https://nazonazoshi.github.io/Freeman/index.html">
+<meta property="og:image" content="https://nazonazoshi.github.io/Freeman/images/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Freeman Documentation">
+<meta name="twitter:description" content="User guide for Freeman, a local-first coding agent with a browser Web UI">
+<meta name="twitter:image" content="https://nazonazoshi.github.io/Freeman/images/social-preview.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="getting-started/install.html">Getting Started</a>
+<a href="guide/chat.html">Guide</a>
+<a href="reference/configuration.html">Reference</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="ja/index.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="index.html" aria-current="page">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="getting-started/install.html">Installation</a></li>
+<li><a href="getting-started/setup.html">Initial Setup</a></li>
+<li><a href="getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="guide/chat.html">Chat</a></li>
+<li><a href="guide/sessions.html">Sessions</a></li>
+<li><a href="guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="guide/subagents.html">Subagents</a></li>
+<li><a href="guide/mcp.html">MCP Servers</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="reference/options.html">Options Screen</a></li>
+<li><a href="reference/configuration.html">config.json Reference</a></li>
+<li><a href="reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+
+<h1>Freeman Documentation</h1>
+<figure><img src="images/social-preview.png" alt="Freeman social preview"></figure>
+<div class="hero"><img class="logo" src="images/freeman-logo-400.png" alt="Freeman logo">
+<p class="lead">Freeman is a local-first coding agent operated through a browser Web UI. It ships as a single binary bundling Go, SQLite, frontend assets, and localization dictionaries with no external CDN dependencies. Generation runs on the server, so closing a tab or reconnecting never stops a turn.</p></div>
+<h2>Getting Started</h2>
+<div class="cards">
+<a class="card" href="getting-started/install.html"><strong>Installation</strong><span>Prebuilt binary download (recommended), build from source, and Docker Compose</span></a>
+<a class="card" href="getting-started/setup.html"><strong>Initial Setup</strong><span>API keys, model sync, and default model selection</span></a>
+<a class="card" href="getting-started/first-session.html"><strong>First Session</strong><span>Pick a working directory and start your first conversation</span></a>
+</div>
+<h2>User Guide</h2>
+<div class="cards">
+<a class="card" href="guide/chat.html"><strong>Chat</strong><span>Streaming responses, tool execution, and attachments</span></a>
+<a class="card" href="guide/sessions.html"><strong>Sessions</strong><span>Per-cwd management, history carryover, and trash</span></a>
+<a class="card" href="guide/tools.html"><strong>Tools &amp; Context</strong><span>bash / edit / write, tool search, and compaction</span></a>
+<a class="card" href="guide/action-dialog.html"><strong>Action Dialog</strong><span>Create sessions, Git, worktree, Freeman settings, and Skills from Alt+/</span></a>
+<a class="card" href="guide/subagents.html"><strong>Subagents</strong><span>Delegate and run tasks in parallel by role</span></a>
+<a class="card" href="guide/mcp.html"><strong>MCP Servers</strong><span>Use stdio / streamable HTTP tools with lazy connections</span></a>
+<a class="card" href="guide/skills.html"><strong>Skills</strong><span>Modularize workflows with <code>SKILL.md</code></span></a>
+<a class="card" href="guide/shortcuts.html"><strong>Keyboard Shortcuts</strong><span>Keys for sending, searching, and navigation</span></a>
+</div>
+<h2>Reference</h2>
+<div class="cards">
+<a class="card" href="reference/options.html"><strong>Options Screen</strong><span>What you can configure in each options page</span></a>
+<a class="card" href="reference/configuration.html"><strong>config.json</strong><span>Main keys and default values</span></a>
+<a class="card" href="reference/cli-env.html"><strong>CLI &amp; Environment</strong><span>Startup flags and <code>FREEMAN_*</code> variables</span></a>
+<a class="card" href="reference/http-api.html"><strong>HTTP API</strong><span><code>/api/v1</code>, Bearer auth, and SSE</span></a>
+<a class="card" href="reference/data-backup.html"><strong>Data &amp; Backup</strong><span><code>$FREEMAN_HOME</code> layout and backup steps</span></a>
+<a class="card" href="reference/security.html"><strong>Security</strong><span>Local-execution boundaries and protections</span></a>
+</div>
+<h2>Support</h2>
+<div class="cards">
+<a class="card" href="faq.html"><strong>FAQ</strong><span>Frequently asked questions</span></a>
+<a class="card" href="troubleshooting.html"><strong>Troubleshooting</strong><span>Checkpoints when something goes wrong</span></a>
+</div>
+<figure><img src="images/home.png" width="1188" height="726" alt="Home screen showing the session list and new session form"><figcaption>Home screen — session list and new session creation</figcaption></figure>
+
+<nav class="prevnext" aria-label="Pagination"><span></span><span class="next"><a href="getting-started/install.html">Installation →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="ja/index.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

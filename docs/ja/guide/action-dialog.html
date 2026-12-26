@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクションダイアログ | Freeman ドキュメント</title>
+<meta name="description" content="Alt+/ からセッション作成・Git・worktree・Skills・Freeman 設定を自動化">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/action-dialog.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/action-dialog.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/action-dialog.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../guide/action-dialog.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html" aria-current="page">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / 使い方ガイド</p>
+<h1>アクションダイアログ</h1>
+
+<p class="lead">スラッシュコマンド・@ コマンドを廃止し、Git・worktree・Skills・設定に関する操作はアクションダイアログ（<span class="kbd">Alt+/</span>）から自動化しています。</p>
+<figure><img src="../../images/action-dialog.png" width="664" height="434" alt="アクションダイアログ"><figcaption>アクションダイアログ（Alt+/）</figcaption></figure>
+<h2>セッション作成</h2>
+<ul>
+<li><strong>作業フォルダ</strong>を指定してセッションを作成します。フォルダピッカーから選ぶこともできます。</li>
+<li><strong>worktree 作成先（親ディレクトリ）</strong>と簡単な説明を指定すると、ブランチ名は AI が自動で決めて worktree を作成します（例:「ログイン機能の修正用」）。</li>
+<li><strong>会話履歴の引き継ぎ</strong>: 「引き継がない」または「要約して引き継ぐ」を選べます。</li>
+</ul>
+<p>実行は裏の一時セッションで行われ、親の会話履歴を引き継がない場合は終了後にゴミ箱へ移されます。作成が完了すると新しいセッションへ移動します。</p>
+<h2>Git</h2>
+<p><strong>対象フォルダ</strong>を指定して、次のどちらかを実行します。実行は裏の一時セッションで行われ、結果はダイアログ内に表示されます。</p>
+<ul>
+<li><strong>commit + push</strong>: 対象リポジトリの変更（staged / unstaged）を確認し、変更の意図が読み取れるものだけをステージして、差分と「短い説明（任意）」から簡潔なコミットメッセージを作成し、現在のブランチへ commit・push します。上流が無い場合は <code>git push -u origin &lt;branch&gt;</code> を使います。変更が無ければコミットせず、その旨だけを報告します。</li>
+<li><strong>pull（fast-forward）</strong>: 作業ツリーに変更が無い場合のみ <code>git pull --ff-only</code> を実行します。変更や競合がある場合は解決せず、そのまま報告して停止します。</li>
+</ul>
+<p>どちらの操作でも、強制 push・<code>--amend</code>・rebase・reset などの履歴書き換えや、秘密情報ファイルの読み書きは行いません。</p>
+<h2>Freeman 設定</h2>
+<p>「設定内容」（例:「DBHub MCP サーバを追加」）を書くと、裏の一時セッションで AI が設定を行い、変更は <code>config.json</code> に反映されます。設定画面から再読み込みすると、新しいセッションから有効になります。</p>
+<div class="callout"><strong>ヒント</strong>MCP サーバを追加したいとき、<code>config.json</code> の値を変更したいとき、skill を追加したいときは、このダイアログの Freeman 設定に頼むのが簡単です。AI が自動で設定してくれます。</div>
+<h2>Skills</h2>
+<p><strong>Skills</strong> からスキルをインストールすると、プロンプトインジェクション等の安全検査が自動で実行されます。詳細は <a href="skills.html">Skills</a> を参照してください。</p>
+<div class="callout"><strong>注意</strong>アクションは一時セッションで実行され、親セッションの画面を切り替えたまま裏で進みます。結果はダイアログ内に表示され、「開く」から対象セッションやフォルダへ移動できます。</div>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../guide/tools.html">← ツールとコンテキスト</a></span><span class="next"><a href="../guide/subagents.html">サブエージェント →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../guide/action-dialog.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

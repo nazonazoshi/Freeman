@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Options 画面 | Freeman ドキュメント</title>
+<meta name="description" content="プロバイダ・プロンプト・MCP・API など各設定画面の役割">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/options.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/options.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/options.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/options.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html" aria-current="page">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>Options 画面</h1>
+
+<p class="lead">オプション画面は Web UI からの設定入口です。画面から保存した値は SQLite に保存され、<code>config.json</code> より優先されます（次に挙げる項目）。設定はセッション開始時にスナップショットされるため、反映先は原則として新しいセッションです。</p>
+<figure><img src="../../images/options.png" width="1160" height="836" alt="オプション・プロバイダ設定画面"><figcaption>オプション・プロバイダ設定画面</figcaption></figure>
+<table><thead><tr><th>画面</th><th>パス</th><th>内容</th></tr></thead><tbody>
+<tr><td>プロバイダ</td><td><code>/options/providers</code></td><td>プロファイルごとの API キー（保存時に <code>secret.key</code> で暗号化。空欄保存では変更なし）と使用モデル。「モデル一覧を更新」で一覧を取得し、使うモデルを有効化します。環境変数のキーも利用できます。</td></tr>
+<tr><td>プロンプト</td><td><code>/options/prompt</code></td><td>組み込みプロンプト末尾への追加指示（<code>agent.system_prompt_append</code>）。空欄で保存すると削除。反映は新規セッションから。</td></tr>
+<tr><td>エージェント</td><td><code>/options/agent</code></td><td>実行時間上限（<code>agent.max_duration_m</code>、0〜10080 分、<code>0</code> で無制限）の設定。保存後は稼働中のターンも含め、次の判定タイミングから即時反映されます（実行中の 1 呼び出しは途中キャンセルしません）。</td></tr>
+<tr><td>サブエージェント</td><td><code>/options/subagent</code></td><td>モデルプリセットと実行時間上限（<code>subagent.max_duration_m</code>）。<a href="../guide/subagents.html">サブエージェント</a> を参照。</td></tr>
+<tr><td>MCP サーバ</td><td><code>/options/mcp</code></td><td>MCP サーバーの状態確認と「最新の状態に更新」（<code>config.json</code> の変更を再起動なしで反映。ターン実行中は <code>409</code>）。<a href="../guide/mcp.html">MCP</a> を参照。</td></tr>
+<tr><td>API</td><td><code>/options/api</code></td><td><code>/api/v1</code> の Bearer トークン発行・無効化。トークンは暗号化保存され、発行時に一度だけ表示されます（32 バイト乱数の hex、64 文字）。発行済みの間は再発行できないため、作り直す場合は先に無効化します（反映は即時）。環境変数 <code>FREEMAN_API_TOKEN</code> が設定済みの場合はそちらが優先され、画面では発行・無効化できません。</td></tr>
+<tr><td>言語と設定</td><td><code>/options/config</code></td><td><code>config.json</code> の変更状態の確認と再読み込み（ファイルはテキストエディタで編集）、および表示言語（<code>ui.locale</code>）の設定。再読み込みの結果は新しいセッションから反映されます。ただし <code>server</code> 節・<code>db.path</code>・<code>log.dir</code>・<code>subagent.max_concurrent / max_tasks / task_max_chars</code> は起動時固定のため、再読み込みしても変わりません（再起動が必要）。ターン実行中は再読み込みできません（<code>409</code>）。</td></tr>
+<tr><td>ゴミ箱の片付け</td><td><code>/options/maintenance</code></td><td>セッション保持（<code>session_retention.*</code>）の設定、ゴミ箱の状態確認と復元、ゴミ箱の完全削除（DB ファイルもコンパクション）。</td></tr>
+</tbody></table>
+<div class="callout"><strong>起動時固定のキー</strong>再起動が必要なもの: <code>server.*</code>、<code>db.path</code>、<code>log.dir</code>、<code>mcp.cache_file</code>、<code>subagent.max_concurrent</code>、<code>subagent.max_tasks</code>、<code>subagent.task_max_chars</code>。</div>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../guide/shortcuts.html">← キーボードショートカット</a></span><span class="next"><a href="../reference/configuration.html">config.json リファレンス →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/options.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

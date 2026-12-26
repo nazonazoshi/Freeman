@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Session | Freeman Documentation</title>
+<meta name="description" content="How to start your first session and navigate the UI">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/getting-started/first-session.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/getting-started/first-session.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/getting-started/first-session.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/getting-started/first-session.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html" aria-current="page">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / Getting Started</p>
+<h1>First Session</h1>
+
+<p class="lead">Once initial setup is complete, start your first session.</p>
+<ol class="steps">
+<li>Select a working directory (<code>cwd</code>) and default model on the home page.</li>
+<li>Click "Start Session" (settings are snapshotted at session start; later changes apply to new sessions).</li>
+<li>Type a prompt in the composer and send it. Responses stream in real time, and tool executions are shown as one-line summaries.</li>
+</ol>
+<h2>UI Overview</h2>
+<ul>
+<li><strong>Home</strong>: session list and new session form. Sessions are organized by working directory (<code>cwd</code>) without depending on Git.</li>
+<li><strong>Chat</strong>: streaming responses, tool execution summaries, attachments, and mid-turn steering / queued follow-ups. See <a href="../guide/chat.html">Chat</a>.</li>
+<li><strong>Action Dialog</strong> (<span class="kbd">Alt+/</span>): session creation, Git (commit + push / pull), worktrees, Skills, Freeman settings, and other shortcuts. See <a href="../guide/action-dialog.html">Action Dialog</a>.</li>
+<li><strong>Options</strong>: providers, prompt, MCP, API tokens, and more. See <a href="../reference/options.html">Options Screen</a>.</li>
+</ul>
+<figure><img src="../images/chat.png" width="1170" height="844" alt="Chat screen with streaming response and tool execution summaries"><figcaption>Chat screen (desktop)</figcaption></figure>
+<div class="callout"><strong>Tip</strong>Generation runs on the server, so closing the tab, reloading, or losing connection never stops a turn. The UI reconnects via SSE and picks up where it left off.</div>
+<p>When giving a task, specifying both the target and done condition helps the model stay on track. For long tasks, adding a note to commit at logical milestones and use the compaction tool lets the model invoke <code>compact_context</code> (via <code>tool_search</code> and <code>tool_invoke</code>) to compress context as it works (<a href="../guide/tools.html">Tools &amp; Context</a>).</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../getting-started/setup.html">← Initial Setup</a></span><span class="next"><a href="../guide/chat.html">Chat →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/getting-started/first-session.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セッション管理 | Freeman ドキュメント</title>
+<meta name="description" content="cwd ごとのセッション管理、履歴、バックアップとの関係">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/sessions.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/sessions.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/sessions.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../guide/sessions.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html" aria-current="page">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / 使い方ガイド</p>
+<h1>セッション管理</h1>
+
+<p class="lead">Freeman は Git と連携せず、作業ディレクトリ（<code>cwd</code>）ごとにセッションを管理します。そのためファイルやディレクトリはフルパスまたは相対パスで認識します。</p>
+<h2>セッションの基本</h2>
+<ul>
+<li>セッション一覧から過去のセッションを開いて続きを作業できます。</li>
+<li>セッション ID はタイトル横からコピーできます。ユーザー指示のセッション ID は Freeman が認識し、モデルが別セッションから参照することもできます。</li>
+<li>設定はセッション開始時にスナップショットされ、既存セッションの設定は変わりません。<code>config.json</code> の変更は「オプション → 言語と設定」で再読み込みしてから新しいセッションを開始すると反映されます（<code>agent.max_duration_m</code>・<code>subagent.max_duration_m</code>・<code>subagent.presets</code> は例外で、オプションでの保存が稼働中のターンにも即時反映されます）。</li>
+</ul>
+<h2>保存形式と回復</h2>
+<p>セッションは SQLite（<code>freeman.sqlite</code>）と <code>sessions/&lt;id&gt;/transcript.json</code> を同期して保持されます。起動時に中断したターンを回復し、<code>transcript.json</code> が壊れている場合は <code>transcript.last-good.json</code> から回復して通知します。</p>
+<ul>
+<li><code>transcript.json</code> を直接編集すると、内容は次ターンへ反映されます（コンテキスト編集）。</li>
+<li>保持数の既定上限: 同一 <code>cwd</code> あたり 50 件（<code>session_retention.max_sessions_per_cwd</code>）。ゴミ箱の保持は既定 30 日（<code>session_retention.trash_retention_days</code>）。</li>
+<li>セッションメニューに表示する件数は <code>session_menu.max_per_cwd</code>（既定 10）で調整できます。</li>
+</ul>
+<h2>一時セッション（アクション実行用）</h2>
+<p><a href="action-dialog.html">アクションダイアログ</a>の実行は裏の一時セッションで行われ、一覧には表示されません。終了後はゴミ箱へ移り、ゴミ箱の保持期間（既定 30 日）で完全に削除されます。</p>
+<p>保存先の全体像とバックアップ手順は <a href="../reference/data-backup.html">データとバックアップ</a> を参照してください。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../guide/chat.html">← 会話画面</a></span><span class="next"><a href="../guide/tools.html">ツールとコンテキスト →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../guide/sessions.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

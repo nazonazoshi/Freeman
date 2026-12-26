@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初期設定 | Freeman ドキュメント</title>
+<meta name="description" content="API キー・モデル同期・既定モデルの設定手順">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/getting-started/setup.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/getting-started/setup.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/getting-started/setup.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../getting-started/setup.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html" aria-current="page">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / はじめに</p>
+<h1>初期設定</h1>
+
+<p class="lead">初回起動時は、プロバイダ（AI モデルへの接続先）と使うモデルを設定します。</p>
+<ol class="steps">
+<li><strong>API キーを設定する</strong><br>「オプション → プロバイダ」（<code>/options/providers</code>）で API キーを保存するか、環境変数（<code>OPENCODE_API_KEY</code> / <code>OPENROUTER_API_KEY</code> / <code>CMD_API_KEY</code> / <code>GEMINI_API_KEY</code> など）を設定します。画面から保存したキーは <code>$FREEMAN_HOME/secret.key</code> で暗号化され、<code>config.json</code> には平文で残りません。</li>
+<li><strong>モデル一覧を取得する</strong><br>オプション画面で「モデル一覧を更新」を押し、使うモデルを有効にして保存します。</li>
+<li><strong>システムプロンプトへの追記（任意）</strong><br>「オプション → プロンプト」（<code>/options/prompt</code>）で追加指示を保存できます（新規セッションから反映）。組み込みのシステムプロンプトは約 390 文字と最小限で、<code>AGENTS.md</code> はセッションの作業ディレクトリ直下のものだけを読み込みます。グローバルな <code>$FREEMAN_HOME/AGENTS.md</code> は読み込まれないため、共通の追加指示にはこちらを使います。</li>
+<li><strong>既定のモデルを選択する</strong><br>トップページで既定のモデルを選択します。</li>
+<li><strong>セッションを開始する</strong><br>作業ディレクトリを選択し、「セッションを開始」でセッションを開始します。</li>
+</ol>
+<h2>標準プロバイダ（プリセット）</h2>
+<p><code>config.json</code> 初回生成時に入っているプロバイダです。<code>default_provider</code> の既定値は <code>opencode-go</code> です。</p>
+<table><thead><tr><th>プロファイル</th><th>プロトコル</th><th>接続先（base_url）</th><th>API キーの環境変数</th></tr></thead><tbody>
+<tr><td><code>opencode-go</code></td><td><code>openai-chat</code></td><td><code>https://opencode.ai/inference/go/openai/v1</code></td><td><code>OPENCODE_API_KEY</code></td></tr>
+<tr><td><code>openrouter</code></td><td><code>openai-chat</code></td><td><code>https://openrouter.ai/api/v1</code></td><td><code>OPENROUTER_API_KEY</code></td></tr>
+<tr><td><code>commandcode-goat</code></td><td><code>openai-chat</code></td><td><code>https://api.commandcode.ai/provider/v1</code></td><td><code>CMD_API_KEY</code></td></tr>
+<tr><td><code>gemini</code></td><td><code>gemini</code></td><td><code>https://generativelanguage.googleapis.com/v1beta</code></td><td><code>GEMINI_API_KEY</code></td></tr>
+</tbody></table>
+<h3>標準プロバイダの使い方</h3>
+<ol>
+<li><strong>API キーを渡す</strong>。次のどちらかです。
+<ul>
+<li>環境変数で渡す（上表の名前。プロファイル側は <code>api_key_env</code> で参照します）</li>
+<li>「オプション → プロバイダ」（<code>/options/providers</code>）で保存する。キーは <code>$FREEMAN_HOME/secret.key</code> で暗号化され、<code>config.json</code> に平文で残りません。</li>
+</ul></li>
+<li><strong>モデル一覧を取得する</strong>。オプション画面で対象プロファイルの「モデル一覧を更新」を押し、使うモデルを有効にして保存します（取得先は <code>models_url</code>、省略時は <code>base_url</code> + <code>/models</code>）。</li>
+<li><strong>モデルを選ぶ</strong>。トップページで既定モデルを選択します。既定プロバイダを変えたい場合は <code>config.json</code> の <code>default_provider</code> を書き換えます（下記の新規プロバイダ追加と同手順）。</li>
+</ol>
+<p>プリセットごとの差異も既定で入っています。たとえば <code>opencode-go</code> はモデル一覧の取得先が <code>base_url</code> と別 (<code>https://opencode.ai/inference/go/v1/models</code>) で、<code>stream_options.include_usage</code> とセッションID用ヘッダー <code>x-opencode-session</code> を送ります。<code>commandcode-goat</code> は ZDR 強制ヘッダー <code>x-cmd-zdr: 1</code> と <code>CommandCode-Session-Id</code> を送り、Chat Completions 非対応（<code>/messages</code> のみ）のモデルは使えません。<code>gemini</code> だけは OpenAI互換ではなく Gemini ネイティブAPI（<code>:streamGenerateContent</code>）で、既定モデルは <code>gemini-4-helium</code> です。</p>
+<p>OpenAI Responses API 専用モデルは、モデル一覧の同期で得たメタデータによりモデル単位で自動ルーティングされます（プロファイルの <code>protocol</code> を上書きします）。完全な設定例はリポジトリの <code>docker/config.example.json</code> を参照してください。プロファイルのキー詳細は <a href="../reference/configuration.html">config.json リファレンス</a> を参照してください。</p>
+<h2>標準でないプロバイダを使う（OpenAI互換API）</h2>
+<p>プリセットにないサービスやローカルサーバを使う場合は、<code>config.json</code> の <code>providers</code> に新しいプロファイルを追加します。オプション画面から新規作成はできず（画面でできるのは既存プロファイルのキー保存・モデル選択・モデル一覧更新のみ）、追加は設定ファイルの編集で行います。</p>
+<h3>追加手順</h3>
+<ol>
+<li>Freeman を止めるか、「オプション → 言語と設定」から再読み込みできる状態にします（ターン実行中は再読み込みできません）。</li>
+<li><code>$FREEMAN_HOME/config.json</code>（既定は <code>~/.freeman/config.json</code>）の <code>providers</code> に、任意の名前のプロファイルを追加します。既定にしたい場合は <code>default_provider</code> もその名前に変えます。</li>
+<li>API キーは環境変数（<code>api_key_env</code>）で渡すのがおすすめです。起動前に設定しておきます。</li>
+<li>再読み込みまたは再起動します（反映は新しいセッションから）。その後オプション画面で「モデル一覧を更新」を押し、使うモデルを有効にします。</li>
+</ol>
+<pre><code>"default_provider": "my-provider",
+"providers": {
+  "my-provider": {
+    "protocol": "openai-chat",
+    "base_url": "https://example.com/v1",
+    "api_key_env": "MY_PROVIDER_API_KEY",
+    "default_model": "my-model-id",
+    "user_agent": "freeman/0.1",
+    "timeout_seconds": 300
+  }
+}</code></pre>
+<table><thead><tr><th>キー</th><th>必須</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>protocol</code></td><td>実質必須</td><td><code>"openai-chat"</code> / <code>"openai-responses"</code> / <code>"gemini"</code> のいずれか。空欄は <code>openai-chat</code> として扱われますが、明示してください。</td></tr>
+<tr><td><code>base_url</code></td><td>必須</td><td>API のベースURL。<strong>エンドポイントパスを含めず</strong>、<code>https://example.com/v1</code> のように付けます（Freeman がパスを足します）。</td></tr>
+<tr><td><code>models_url</code></td><td>省略可</td><td>モデル一覧の取得先。省略時は <code>base_url</code> + <code>/models</code>。一覧エンドポイントが別にある場合はここで指定します。</td></tr>
+<tr><td><code>api_key_env</code> / <code>api_key</code></td><td>どちらか</td><td>API キーの環境変数名 / キーそのもの。<code>api_key</code> が設定されている場合はそちらが優先されます。平文を書くより環境変数を推奨します。</td></tr>
+<tr><td><code>default_model</code></td><td>省略可</td><td>そのプロファイルの既定モデルID。</td></tr>
+<tr><td><code>user_agent</code></td><td>必須</td><td>送信する <code>User-Agent</code>。通常は <code>"freeman/0.1"</code> のままで構いません（空にするとエラー）。</td></tr>
+<tr><td><code>timeout_seconds</code></td><td>必須</td><td>HTTP タイムアウト（秒、1以上）。既定プリセットは 300。</td></tr>
+<tr><td><code>headers</code></td><td>省略可</td><td>追加HTTPヘッダー（例: ベンダーが要求する識別ヘッダー）。</td></tr>
+<tr><td><code>session_header</code></td><td>省略可</td><td>Freeman のセッションIDを送るヘッダー名。サービスがセッションIDを必須にしている場合に指定します。</td></tr>
+<tr><td><code>request_extra</code></td><td>省略可</td><td>リクエストJSONへマージする追加フィールド（既定の送信値を上書きできます）。</td></tr>
+<tr><td><code>debug_log</code></td><td>省略可</td><td><code>true</code> でリクエスト/レスポンスのデバッグログを出します（キーはマスクされます）。つながらないときの切り分け用です。</td></tr>
+</tbody></table>
+<h3>OpenAI互換APIに求められる仕様</h3>
+<p>新規プロバイダが動くには、接続先が次の形を満たしている必要があります。</p>
+<ul>
+<li><strong>エンドポイント</strong>: <code>openai-chat</code> は <code>base_url</code> + <code>/chat/completions</code>、<code>openai-responses</code> は <code>base_url</code> + <code>/responses</code> へPOSTします。<code>base_url</code> にパスを二重に付けないでください（例: <code>.../v1/chat/completions</code> と書くと <code>/chat/completions</code> が余分に付きます）。</li>
+<li><strong>認証</strong>: OpenAI互換は <code>Authorization: Bearer &lt;APIキー&gt;</code> で送ります（<code>gemini</code> プロトコルだけは <code>x-goog-api-key</code>）。キーが不要なローカルサーバの場合も、空キーのまま起動できます。</li>
+<li><strong>モデル一覧</strong>: GET <code>/models</code>（または <code>models_url</code>）が <code>{"data": [{"id": "..."}]}</code> 形式（<code>{"models": [...]}</code> や配列でも可）を返す必要があります。各項目の <code>id</code> がモデルIDになります。</li>
+<li><strong>ストリーミング</strong>: <code>stream: true</code> でSSE（<code>text/event-stream</code>）応答を返す必要があります。非ストリーミングのみの互換APIでは応答を処理できません。また <code>stream_options.include_usage</code> を既定で送ります（プロバイダが受け付けない場合は自動で外して再送します）。</li>
+<li><strong>ツール呼び出し</strong>: <code>tools</code> と <code>tool_choice: "auto"</code>、<code>parallel_tool_calls: false</code> を送ります。ツール呼び出しに非対応のモデルや互換APIでは動作しません。</li>
+<li><strong>プロトコル自動判定</strong>: モデル一覧のメタデータ（対応エンドポイント等）が取れるサービスでは、モデルごとに <code>chat completion</code> / <code>responses</code> が自動で切り替わります。逆に Anthropic <code>/messages</code> 専用のような、どちらのエンドポイントも持たないモデルは同期されても使えません。</li>
+</ul>
+<div class="callout"><strong>切り分け方</strong>モデル一覧の更新が失敗する場合は <code>base_url</code> / <code>models_url</code> / APIキー / 必須ヘッダー（<code>headers</code>）を確認してください。一覧は取れるのに会話が始まらない場合は、ストリーミング応答・ツール呼び出し対応が主な原因です。<code>debug_log: true</code> を付けると、キーをマスクしたリクエスト/レスポンス内容を確認できます。</div>
+<p>ローカルLLMサーバ（OpenAI互換の <code>/v1</code> を公開するもの）も同じ手順で追加できます。その場合は <code>base_url</code> に <code>http://127.0.0.1:&lt;ポート&gt;/v1</code> のようなローカルアドレスを指定し、APIキーが不要なら <code>api_key_env</code> は省略します。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../getting-started/install.html">← インストール</a></span><span class="next"><a href="../getting-started/first-session.html">最初のセッション →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../getting-started/setup.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

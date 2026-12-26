@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>インストール | Freeman ドキュメント</title>
+<meta name="description" content="Freeman のバイナリ配布からのインストール手順（推奨）。ソースからのビルドと Docker Compose も案内します">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/getting-started/install.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/getting-started/install.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/getting-started/install.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../getting-started/install.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html" aria-current="page">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / はじめに</p>
+<h1>インストール</h1>
+
+<p class="lead">Freeman は単一の Go バイナリとして配布されています。通常は <a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">GitHub リリース v1.0.0</a> からダウンロードして使う方法を推奨します。生成済みのフロントエンド資産（Svelte 5 + Tailwind CSS v4）が同梱されているため、通常の利用に Node.js は不要です。</p>
+<h2>バイナリをダウンロードして使う（推奨）</h2>
+<ol>
+<li><a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">GitHub リリース v1.0.0</a> を開きます。</li>
+<li>お使いの OS 向けアセットをダウンロードします。
+<ul>
+<li><strong>Windows</strong>: <code>freeman_windows_amd64.zip</code> を展開し、<code>freeman.exe</code> を実行します。</li>
+<li><strong>Linux</strong>: <code>freeman_linux_amd64.tar.gz</code> を展開し、<code>./freeman</code> を実行します。</li>
+</ul></li>
+<li>実行ファイルのあるディレクトリで起動します。既定では <code>http://127.0.0.1:8108/</code> で待ち受けます。起動時にブラウザで開くには <code>config.json</code> の <code>server.open_browser</code> を <code>true</code> にしてください。</li>
+</ol>
+<div class="callout"><strong>Windows 版をお使いの方へ（SmartScreen の警告）</strong>Windows 版バイナリはコード署名をしていないため、Windows で初回実行時に SmartScreen の警告（WindowsによってPCが保護されました）が表示されます。『詳細情報』→『実行』から起動してください。</div>
+<h2>動作環境</h2>
+<ul>
+<li><strong>OS</strong>: Linux / Windows（macOS 向けバイナリは配布されていません。macOS では下記のソースからのビルドまたは Docker Compose を使ってください）</li>
+<li><strong>Go</strong> 1.27（ソースからビルドする場合のみ）</li>
+<li><strong>Node.js</strong> 22 — フロントエンドを再ビルドするときのみ必要</li>
+</ul>
+<div class="callout"><strong>Windows のシェルについて</strong>Windows 版は自動で Git Bash を認識します。見つからない場合は <code>cmd</code> に設定されますが通常動作は困難です。<code>config.json</code> の <code>agent.shell</code> で別のシェル（<code>bash</code> / <code>cmd</code> / <code>powershell</code> / <code>pwsh</code> / フルパス）を指定できます。MCP サーバの <code>.bat</code> / <code>.cmd</code>（<code>npx</code> など）は自動で <code>cmd.exe</code> 経由に包み直します。</div>
+<h2>起動時のコマンド引数</h2>
+<p>バイナリ名のあとにフラグを指定すると、その実行時だけ <code>config.json</code> の値を上書きします（<code>config.json</code> 自体は書き換わりません）。引数なしで起動するのが既定です（<code>127.0.0.1:8108</code> で待ち受け）。</p>
+<table><thead><tr><th>引数</th><th>意味</th></tr></thead><tbody>
+<tr><td><code>--addr host:port</code></td><td>待ち受けアドレスを変更します。例: <code>--addr 127.0.0.1:9000</code>、<code>--addr 0.0.0.0:8108</code>（全インターフェース）。<code>--port</code> と同時には指定できません。</td></tr>
+<tr><td><code>--port ポート</code></td><td>待ち受けポートだけを変更します（0〜65535）。ホスト側は <code>config.json</code> の <code>server.addr</code> のままです。例: <code>--port 9000</code></td></tr>
+<tr><td><code>--home ディレクトリ</code></td><td>設定・データの保存先を変更します。未指定なら環境変数 <code>FREEMAN_HOME</code>、それもなければ <code>~/.freeman</code>。例: <code>--home /path/to/freeman-home</code></td></tr>
+<tr><td><code>--help</code> / <code>-h</code></td><td>使い方を表示して終了します。</td></tr>
+</tbody></table>
+<pre><code># 例: ポートを 9000 に変えて起動（Linux / macOS）
+./freeman --port 9000
+# 例: Windows
+.\freeman.exe --port 9000</code></pre>
+<p>フラグ名以外の引数（位置引数）を渡したり、<code>--addr</code> と <code>--port</code> を同時に指定したりすると、使い方を表示してエラー終了します。環境変数を含めた詳細は <a href="../reference/cli-env.html">CLI と環境変数</a> を参照してください。</p>
+<h2>LAN 内の他の端末から開くには</h2>
+<p>既定では <code>127.0.0.1</code>（自PC）でしか待ち受けません。同一LAN内の別端末・タブレットなどから開くには、待ち受けアドレスに加えて <code>allowed_hosts</code>（許可する <code>Host</code> ヘッダー）も変更する必要があります。変更しないと、アクセス時に「ホストヘッダが不正です」（HTTP 400）となります。</p>
+<p><strong>一時的に開く場合（フラグだけ）</strong>。自PCのLAN IPアドレス（例: <code>192.168.1.10</code>）を指定して起動します。特定IPで待ち受ける場合は、そのアドレスが今回の起動分だけ自動的に <code>allowed_hosts</code> に追加されます。</p>
+<pre><code># Linux / macOS（自PCのLAN IPに置き換える）
+./freeman --addr 192.168.1.10:8108
+# Windows
+.\freeman.exe --addr 192.168.1.10:8108</code></pre>
+<p><strong>常にLANで待ち受ける場合（config.json）</strong>。<code>~/.freeman/config.json</code> の <code>server</code> を編集して再起動します。</p>
+<pre><code>"server": {
+  "addr": "0.0.0.0:8108",
+  "allowed_hosts": ["localhost", "127.0.0.1", "192.168.1.10"]
+}</code></pre>
+<ul>
+<li><code>addr</code> は <code>0.0.0.0:8108</code>（全インターフェース）か、自PCのLAN IPアドレスを指定します。</li>
+<li><code>allowed_hosts</code> には、アクセスに使うIPアドレスまたはホスト名を追加します（例: 上記の <code>192.168.1.10</code>）。<code>--addr 0.0.0.0:8108</code> のようなワイルドカード指定では自動追加されないため、この追記を省略できません。</li>
+<li>Windows では初回起動時にファイアウォール確認が出た場合は許可し、別端末から <code>http://192.168.1.10:8108/</code>（自PCのLAN IP:8108）を開いて確認します。</li>
+</ul>
+<div class="callout"><strong>LAN 公開時の注意</strong>一度開くと、同一LAN内の端末から画面を開いて操作できるようになります。Freeman にはサンドボックスも承認 UI もなく、モデルが実行するコマンドは利用者の OS 権限で実行されます（Bearer トークンは <code>/api/v1</code> 用であり、画面のログイン認証ではありません）。信頼できるLAN内でのみ有効にし、不要になったら <code>--addr</code> を指定しない起動に戻すか、<code>server.addr</code> を <code>127.0.0.1:8108</code> に戻してください。認証が必要な場合はCaddy等のリバースプロキシをお使いください。詳しくは <a href="../reference/security.html">セキュリティ</a> を参照してください。</div>
+<h2>Docker Compose で起動</h2>
+<pre><code>export WORKSPACE_DIR=/path/to/your/repo
+export OPENCODE_API_KEY=...   # または OPENROUTER_API_KEY / CMD_API_KEY / GEMINI_API_KEY
+docker compose up --build</code></pre>
+<p>起動後 <code>http://127.0.0.1:8108/</code> を開きます。設定・SQLite DB・会話履歴は名前付きボリューム <code>freeman_home</code> に保存され、<code>WORKSPACE_DIR</code> が <code>/workspace</code> にマウントされます。</p>
+<h2>ソースからビルド</h2>
+<p>配布バイナリで足りない場合や、開発用にソースをビルドしたい場合はこちらを使います。</p>
+<pre><code>go build -o freeman ./cmd/freeman
+./freeman</code></pre>
+<p>既定では <code>http://127.0.0.1:8108/</code> で待ち受けます。起動時にブラウザで開くには <code>config.json</code> の <code>server.open_browser</code> を <code>true</code> にしてください。</p>
+<p><code>Ctrl+C</code>（SIGINT）または <code>SIGTERM</code> で安全に終了します。</p>
+<h2>次のステップ</h2>
+<p><a href="setup.html">初期設定</a>でプロバイダとモデルを設定してください。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../index.html">← Freeman ドキュメント</a></span><span class="next"><a href="../getting-started/setup.html">初期設定 →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../getting-started/install.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Action Dialog | Freeman Documentation</title>
+<meta name="description" content="Automate session creation, Git, worktrees, Skills, and Freeman settings from Alt+/">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/action-dialog.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/action-dialog.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/action-dialog.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/guide/action-dialog.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html" aria-current="page">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / User Guide</p>
+<h1>Action Dialog</h1>
+
+<p class="lead">Instead of slash commands or @ commands, Freeman automates Git, worktree, Skills, and configuration tasks through the Action Dialog (<span class="kbd">Alt+/</span>).</p>
+<figure><img src="../images/action-dialog.png" width="664" height="434" alt="Action Dialog"><figcaption>Action Dialog (Alt+/)</figcaption></figure>
+<h2>Create Session</h2>
+<ul>
+<li>Choose a <strong>working folder</strong> (or pick one with the folder picker) to create a session.</li>
+<li>Specify a <strong>worktree parent directory</strong> and a short description (e.g. "fix login flow"), and the AI picks a branch name and creates the worktree automatically.</li>
+<li><strong>History carryover</strong>: choose between starting fresh or carrying over a summary of the current conversation.</li>
+</ul>
+<p>The action runs in a temporary background session; if history is not carried over, it moves to the trash after finishing. When complete, you are taken to the new session.</p>
+<h2>Git</h2>
+<p>Choose a <strong>target folder</strong> and run either operation in a temporary background session (results appear inside the dialog):</p>
+<ul>
+<li><strong>commit + push</strong>: inspects staged and unstaged changes, stages only clearly intentional changes, drafts a concise commit message from the diff and optional note, and commits and pushes to the current branch (using <code>git push -u origin &lt;branch&gt;</code> when no upstream is set). If there are no changes, it reports that without committing.</li>
+<li><strong>pull (fast-forward)</strong>: runs <code>git pull --ff-only</code> only when the working tree is clean. If there are local changes or conflicts, it stops and reports them without resolving.</li>
+</ul>
+<p>Neither operation performs history rewriting (force push, <code>--amend</code>, rebase, reset) or reads/writes secret files.</p>
+<h2>Freeman Settings</h2>
+<p>Describe the change you want (e.g. "Add DBHub MCP server"), and a temporary background session updates <code>config.json</code>. Reload from the options screen to apply it to new sessions.</p>
+<div class="callout"><strong>Tip</strong>When you want to add an MCP server, change a value in <code>config.json</code>, or install a skill, using Freeman Settings in this dialog is the easiest way — the AI applies the configuration for you.</div>
+<h2>Skills</h2>
+<p>Installing a skill from the <strong>Skills</strong> tab automatically runs safety checks (such as prompt-injection inspection). See <a href="skills.html">Skills</a> for details.</p>
+<div class="callout"><strong>Note</strong>Actions execute in temporary sessions in the background while you stay in your parent session. Results appear inside the dialog with links to open the target session or folder.</div>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../guide/tools.html">← Tools &amp; Context</a></span><span class="next"><a href="../guide/subagents.html">Subagents →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/guide/action-dialog.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

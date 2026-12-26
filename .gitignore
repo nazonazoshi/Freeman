@@ -1,6 +1,11 @@
 /freeman
-/freeman.exe
-/freeman-next.exe
+# ビルド成果物。場所を問わず実行ファイル・ライブラリをコミットしない。
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
 /next.log
 /tmp/
 # compose.yml の既定マウント先。ディレクトリだけ追跡し、中身は無視する。

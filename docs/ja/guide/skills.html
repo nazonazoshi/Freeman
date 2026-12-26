@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills | Freeman ドキュメント</title>
+<meta name="description" content="SKILL.md で手順をモジュール化し、必要時にだけ読み込む">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/skills.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/skills.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/skills.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../guide/skills.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html" aria-current="page">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / 使い方ガイド</p>
+<h1>Skills</h1>
+
+<p class="lead">Freeman は Agent Skills 形式をサポートします。1 スキル = 1 ディレクトリ（<code>SKILL.md</code> を含む）です。</p>
+<h2>配置</h2>
+<pre><code>$FREEMAN_HOME/skills/
+└── my-skill/
+    ├── SKILL.md
+    └── scripts/        # 任意の補助ファイル</code></pre>
+<p>スキルは次のターンで <code>skill_&lt;name&gt;</code> ツールとして <code>tool_search</code> → <code>tool_invoke</code> 経由で発見されるため、Freeman の再起動は不要です。</p>
+<h2>SKILL.md のルール</h2>
+<ul>
+<li><code>name</code>（必須）: ディレクトリ名と完全一致。小文字英数字と単一ハイフンのみ、64 文字まで。</li>
+<li><code>description</code>（必須）: 1024 文字まで。検索発見に使われます。</li>
+<li>その他の任意フィールド（<code>license</code>、<code>compatibility</code>、<code>metadata</code>、<code>allowed-tools</code> など）は無視されます。</li>
+</ul>
+<div class="callout"><strong>予約名前空間</strong><code>$FREEMAN_HOME/skills/freeman-*</code> はバイナリ埋め込みの組み込みスキル（<code>freeman-api</code>、<code>freeman-config-reference</code>、<code>freeman-install-skill</code>）用です。起動ごとに削除して展開し直されるため、カスタムスキルを <code>freeman-</code> プレフィックスで作らないでください。</div>
+<h2>インストールと安全検査</h2>
+<p><a href="action-dialog.html">アクションダイアログ</a>の <strong>Skills</strong> からスキルをインストールすると、プロンプトインジェクション等の安全検査が自動で実行されます。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../guide/mcp.html">← MCP サーバー</a></span><span class="next"><a href="../guide/shortcuts.html">キーボードショートカット →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../guide/skills.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

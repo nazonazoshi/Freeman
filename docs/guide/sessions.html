@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessions | Freeman Documentation</title>
+<meta name="description" content="Per-cwd session management, history, and backup relationship">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/sessions.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/sessions.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/sessions.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/guide/sessions.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html" aria-current="page">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / User Guide</p>
+<h1>Sessions</h1>
+
+<p class="lead">Freeman does not require Git and manages sessions per working directory (<code>cwd</code>), referring to files and directories by full or relative path.</p>
+<h2>Session Basics</h2>
+<ul>
+<li>Open any previous session from the session list to continue working.</li>
+<li>Copy a session ID from next to the title. When you reference a session ID in a prompt, Freeman recognizes it and the model can read context from that other session.</li>
+<li>Settings are snapshotted when a session starts, so existing sessions are unaffected by later changes. To apply edits to <code>config.json</code>, reload in Options → Language &amp; Config and start a new session (<code>agent.max_duration_m</code>, <code>subagent.max_duration_m</code>, and <code>subagent.presets</code> are exceptions that take effect immediately even for running turns when saved from Options).</li>
+</ul>
+<h2>Storage Format &amp; Recovery</h2>
+<p>Each session is kept in sync between SQLite (<code>freeman.sqlite</code>) and <code>sessions/&lt;id&gt;/transcript.json</code>. On startup, interrupted turns are recovered; if <code>transcript.json</code> is corrupted, Freeman restores from <code>transcript.last-good.json</code> and notifies you.</p>
+<ul>
+<li>Editing <code>transcript.json</code> directly changes the context used on the next turn.</li>
+<li>Default retention limits: 50 sessions per <code>cwd</code> (<code>session_retention.max_sessions_per_cwd</code>) and 30 days in trash (<code>session_retention.trash_retention_days</code>).</li>
+<li>The number of sessions shown in the session menu can be tuned with <code>session_menu.max_per_cwd</code> (default 10).</li>
+</ul>
+<h2>Temporary Sessions (for Actions)</h2>
+<p>Operations launched from the <a href="action-dialog.html">Action Dialog</a> run in background temporary sessions that do not appear in the main list. Once finished, they move to the trash and are permanently deleted after the trash retention period (default 30 days).</p>
+<p>For the full directory layout and backup procedure, see <a href="../reference/data-backup.html">Data &amp; Backup</a>.</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../guide/chat.html">← Chat</a></span><span class="next"><a href="../guide/tools.html">Tools &amp; Context →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/guide/sessions.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

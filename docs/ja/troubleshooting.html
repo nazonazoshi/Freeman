@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トラブルシューティング | Freeman ドキュメント</title>
+<meta name="description" content="困ったときの確認ポイント">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/troubleshooting.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/troubleshooting.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/troubleshooting.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="getting-started/install.html">はじめに</a>
+<a href="guide/chat.html">使い方</a>
+<a href="reference/configuration.html">リファレンス</a>
+<a href="faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../troubleshooting.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="getting-started/install.html">インストール</a></li>
+<li><a href="getting-started/setup.html">初期設定</a></li>
+<li><a href="getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="guide/chat.html">会話画面</a></li>
+<li><a href="guide/sessions.html">セッション管理</a></li>
+<li><a href="guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="guide/subagents.html">サブエージェント</a></li>
+<li><a href="guide/mcp.html">MCP サーバー</a></li>
+<li><a href="guide/skills.html">Skills</a></li>
+<li><a href="guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="reference/options.html">Options 画面</a></li>
+<li><a href="reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="reference/http-api.html">HTTP API</a></li>
+<li><a href="reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="faq.html">FAQ</a></li>
+<li><a href="troubleshooting.html" aria-current="page">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="index.html">ドキュメント</a> / サポート</p>
+<h1>トラブルシューティング</h1>
+
+<h2>まず確認すること</h2>
+<table><thead><tr><th>症状</th><th>確認ポイント</th></tr></thead><tbody>
+<tr><td>ブラウザで <code>127.0.0.1:8108</code> が開けない</td><td>Freeman が起動しているか、<code>--addr</code> / <code>--port</code> / <code>server.addr</code> の指定、別ホストから開く場合は <code>server.allowed_hosts</code> と <code>base_path</code> を確認。</td></tr>
+<tr><td>モデルが応答しない / 一覧が空</td><td>「モデル一覧を更新」で同期したか、使うモデルを有効化して保存したか、API キー（<code>OPENCODE_API_KEY</code> など）が設定済みか。</td></tr>
+<tr><td>設定変更が効かない</td><td><code>config.json</code> を編集後、「オプション → 言語と設定」で「config.json を再読み込み」を押し、新しいセッションを開始（既存セッションには反映されません。ターン実行中は <code>409</code>）。起動時固定キー（<code>server.*</code> など）は再起動が必要。</td></tr>
+<tr><td>MCP ツールが見当たらない</td><td>オプション → MCP で「最新の状態に更新」を押したか。<code>enabled</code>、<code>transport</code>、<code>tool_prefix</code> とツール数上限（<code>mcp.max_tools</code> 既定 128）を確認。</td></tr>
+<tr><td><code>/api/v1</code> が 404</td><td>トークン未設定時は無効（404）。オプション → API で発行、または <code>FREEMAN_API_TOKEN</code> を設定。</td></tr>
+<tr><td>API が 400</td><td><code>Host</code> ヘッダーが <code>server.allowed_hosts</code> 外。別ホスト名/IP でアクセスする場合は設定を更新。</td></tr>
+<tr><td>SSE が途切れる・遅れる</td><td>リバースプロキシのバッファリングを <code>/api/v1/turns/*/events</code> で無効化。再接続時は <code>Last-Event-ID</code> で replay、再起動後はスナップショット（<code>GET /api/v1/turns/:id</code>）で回復。</td></tr>
+<tr><td>サブエージェントをモデルが認識しない</td><td>名前・役割を変更した場合ハッシュが変わります。新しいセッションで開始し直してください。</td></tr>
+<tr><td>Windows で bash が失敗する</td><td>Git Bash が見つかっているか。<code>agent.shell</code> で明示指定（<code>.bat</code>/<code>.cmd</code> の MCP は自動で <code>cmd.exe</code> 経由）。</td></tr>
+<tr><td>ターンが上限で止まった</td><td><code>agent.max_duration_m</code>（親）や <code>subagent.max_duration_m</code>（子、既定 30 分）に達していないか。サブエージェントはまとめ呼び出し後に <code>stopped_max_duration</code> で終了します。</td></tr>
+</tbody></table>
+<h2>ログとトレース</h2>
+<ul>
+<li>起動ログは標準エラーに出力されます。<code>log.dir</code> を設定すると日次ログファイルも書き出されます（起動時固定）。</li>
+<li>セッションごとの実行トレースは <code>sessions/&lt;id&gt;/trace.jsonl</code>（秘情報マスク済み）にあります。</li>
+<li>切り詰められたツール出力の全文は <code>sessions/&lt;id&gt;/outputs/</code> にあります。</li>
+</ul>
+<h2>それでも解決しない場合</h2>
+<p>バグ報告や機能アイデアは Issue で歓迎しています（現在 Pull Request は受け付けていません）。報告する際は、Freeman のバージョン／コミット、OS、再現手順、関連する <code>trace.jsonl</code> やエラーメッセージ（トークンや API キーを含めないでください）を添えてください。セキュリティ脆弱性は公開 Issue ではなく <a href="reference/security.html">非公開報告</a> をお願いします。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="faq.html">← FAQ</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../troubleshooting.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

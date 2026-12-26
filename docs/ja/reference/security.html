@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セキュリティ | Freeman ドキュメント</title>
+<meta name="description" content="ローカル実行前提の境界、組み込み保護、注意点">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/security.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/security.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/security.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/security.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html" aria-current="page">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>セキュリティ</h1>
+
+<p class="lead">Freeman は、信頼できるマシン上、または隔離されたコンテナ／VM 内で動かすことを前提としたローカルコーディングエージェントです。</p>
+<div class="callout"><strong>重要な注意</strong>
+<ul style="margin:.3rem 0">
+<li>Freeman には<strong>サンドボックスもコマンド承認 UI もありません</strong>。</li>
+<li><code>bash</code> ツールや stdio MCP サーバーのコマンドは、Freeman を実行している OS ユーザーの権限で直接実行されます。</li>
+<li>HTTP サーバを信頼できないネットワークや公開インターネットに直接さらさないでください。</li>
+<li>既定のループバック待ち受け（<code>127.0.0.1:8108</code>）を維持し、変更する場合はリスクを理解した上で適切に制限してください。</li>
+<li><code>config.json</code> と <code>secret.key</code> は機密ファイルとして扱ってください（権限 <code>0600</code> 推奨）。</li>
+</ul></div>
+<h2>組み込みの保護</h2>
+<ul>
+<li>ループバックのみの既定バインド（<code>127.0.0.1:8108</code>）</li>
+<li><code>Host</code> ヘッダーの検証（<code>server.allowed_hosts</code>、不一致は <code>400</code>）と CSRF 保護（Double Submit Cookie）</li>
+<li><code>/api/v1</code> の Bearer トークン認証（トークン未設定時は <code>404</code> で無効）</li>
+<li>会話 UI の Markdown サニタイズ（goldmark 変換後に bluemonday で無害化）</li>
+<li>リクエスト・添付・メッセージのサイズ上限と同時実行数の上限</li>
+<li>オプション画面から保存した API キーの暗号化（<code>secret.key</code>）と、ログ・トレースからの秘情報マスク／<code>${VAR}</code> 展開値の非表示</li>
+<li>Skills インストール時の自動セキュリティチェック（プロンプトインジェクション等）</li>
+</ul>
+<h2>推奨する運用</h2>
+<ul>
+<li>信頼できないリポジトリではコンテナまたは VM 内で実行してください。</li>
+<li>ネットワーク越しに使う場合は、TLS 終端（リバースプロキシ / Tailscale Serve 等）と <code>allowed_hosts</code> の見直し、Bearer トークン（<code>FREEMAN_API_TOKEN</code>）を併せてください。</li>
+<li>stdio MCP サーバーは信頼できるものだけを追加してください。</li>
+</ul>
+<h2>脆弱性の報告</h2>
+<p>セキュリティ上の脆弱性を見つけた場合は、エクスプロイト詳細を公開 Issue に書かず、GitHub Security Advisories（Security → Report a vulnerability）から非公開で報告してください。影響範囲、再現手順または最小 PoC、影響を受けるバージョン／コミットと OS 環境を含めてください。公式のポリシーはリポジトリの <code>SECURITY.md</code> を参照してください。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../reference/data-backup.html">← データとバックアップ</a></span><span class="next"><a href="../faq.html">FAQ →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/security.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP API | Freeman ドキュメント</title>
+<meta name="description" content="/api/v1 の非同期 API、Bearer 認証、SSE、冪等性">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/http-api.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/http-api.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/http-api.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/http-api.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html" aria-current="page">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>HTTP API</h1>
+
+<p class="lead">外部エージェント向けに、Bearer 認証の非同期 HTTP API を <code>/api/v1</code> で提供します。実行中のバイナリ自身が仕様を配信するため、外部エージェントに URL とトークンを渡すだけで自律的に操作できます。HTTP API を通じて Muse 連携にも対応しています。</p>
+<h2>認証</h2>
+<p>トークンは「オプション → API」（<code>/options/api</code>）または環境変数 <code>FREEMAN_API_TOKEN</code> で設定します。未設定時は <code>/api/v1</code> が <code>404</code> を返します（API 無効）。</p>
+<pre><code>TOKEN=...
+BASE=http://127.0.0.1:8108
+curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/guide.md"
+curl -s -H "Authorization: Bearer $TOKEN" "$BASE/api/v1/openapi.json"</code></pre>
+<h2>ディスカバリ</h2>
+<table><thead><tr><th>エンドポイント</th><th>用途</th></tr></thead><tbody>
+<tr><td><code>GET /api/v1/</code></td><td>ディスカバリ文書（<code>features</code>、<code>links</code>）</td></tr>
+<tr><td><code>GET /api/v1/guide.md</code></td><td>推奨ワークフロー、状態遷移、再試行・再接続ルール</td></tr>
+<tr><td><code>GET /api/v1/openapi.json</code></td><td>機械可読な OpenAPI 3.1 仕様</td></tr>
+</tbody></table>
+<h2>エンドポイント</h2>
+<table><thead><tr><th>メソッド</th><th>パス</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td><code>/api/v1/models</code></td><td>利用可能・有効なモデル一覧</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions</code></td><td>セッション作成（<code>Idempotency-Key</code> 対応）</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions</code></td><td>セッション一覧</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions/:id</code></td><td>セッションスナップショット</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/v1/sessions/:id</code></td><td>ゴミ箱へ移動</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/sessions/:id/messages</code></td><td>メッセージ一覧</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions/:id/messages</code></td><td>メッセージ送信（<code>mode=start</code> は <code>Idempotency-Key</code> 対応）</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/sessions/:id/attachments</code></td><td>添付ファイルのアップロード</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/turns/:id</code></td><td>ターンスナップショット</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/turns/:id/events</code></td><td>SSE でターンイベントを配信</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/turns/:id/cancel</code></td><td>実行中ターンの停止</td></tr>
+<tr><td><code>GET</code> / <code>POST</code></td><td><code>/api/v1/maintenance</code></td><td>保持・ゴミ箱の状態取得とクリーンアップ実行</td></tr>
+</tbody></table>
+<h2>SSE と再接続</h2>
+<ul>
+<li><code>GET /api/v1/turns/:id/events</code> は <code>id:</code> フィールド（<code>event_seq</code>）付きでイベントを配信します。</li>
+<li>再接続時に <code>Last-Event-ID</code> を渡すと、インメモリのリングバッファから見逃したイベントを replay できます。</li>
+<li>リングバッファはインメモリのため、Freeman を再起動すると消えます。その場合は <code>GET /api/v1/turns/:id</code> と <code>GET /api/v1/sessions/:id/messages</code> で状態を回復してください。</li>
+</ul>
+<h2>冪等性</h2>
+<p><code>POST /api/v1/sessions</code> と <code>POST /api/v1/sessions/:id/messages</code>（<code>mode=start</code>）は <code>Idempotency-Key</code> ヘッダーを受け付けます。キーは SQLite（<code>api_idempotency</code>）に 24 時間保持されます。</p>
+<h2>運用上の注意</h2>
+<ul>
+<li><code>Host</code> ヘッダーが <code>server.allowed_hosts</code> に無いリクエストは <code>400</code> で拒否されます。</li>
+<li>Bearer トークンをネットワーク越しに送る前に、リバースプロキシや Tailscale Serve などで TLS を終端してください。</li>
+<li>レスポンスをバッファリングするリバースプロキシは SSE を遅延・切断することがあります。<code>/api/v1/turns/*/events</code> はバッファ無効にしてください。</li>
+<li>追記キューはインメモリで、サーバ再起動で消えます。</li>
+</ul>
+<p>詳細な英語版はリポジトリの <code>docs/http-api.md</code> を参照してください。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../reference/cli-env.html">← CLI と環境変数</a></span><span class="next"><a href="../reference/data-backup.html">データとバックアップ →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/http-api.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

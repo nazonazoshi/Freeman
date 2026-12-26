@@ -19,6 +19,11 @@
   </p>
 
   <p>
+    <strong>Installation &amp; Usage:</strong> <a href="https://nazonazoshi.github.io/Freeman/">https://nazonazoshi.github.io/Freeman/</a> (<a href="https://nazonazoshi.github.io/Freeman/ja/">日本語</a>) ·
+    <strong>Releases:</strong> <a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">v1.0.0</a>
+  </p>
+
+  <p>
     <strong>English</strong> · <a href="README.ja.md">日本語</a>
   </p>
 
@@ -61,7 +66,7 @@
 | Live Turn Control | Mid-turn **inject** messages and post-turn **follow-up** queue |
 | Providers & Models | Presets for OpenCode Go, OpenRouter, Command Code GOAT, and Gemini; model sync & thinking level control |
 | Usage & Cost | Token, cache, and cost tracking |
-| Compaction | Compresses older tool outputs at turn boundaries, plus model-initiated compaction via the `clean` tool |
+| Compaction | Compresses older tool outputs at turn boundaries, plus model-initiated compaction via the `compact_context` tool (`tool_search` → `tool_invoke`) |
 | Skills Security Check | Installing a skill from **Skills** in the Action Dialog (`Alt+/`) automatically runs a security check |
 | MCP Support | Extends tools via stdio / streamable HTTP MCP servers (lazy connection) |
 | Action Dialog Automation | Traditional slash commands and `@` commands are removed; Git, worktree, Skills, and settings workflows are automated via the Action Dialog (`Alt+/`) |
@@ -96,132 +101,11 @@
 
 ## Requirements
 
-- **Go** 1.27
-- **OS**: macOS / Linux / Windows
+- **OS**: Linux / Windows (no macOS binary is published; on macOS, build from source or use Docker Compose)
+- **Go** 1.27 (only required when building from source)
 - **Node.js** 22 (only required when rebuilding frontend assets; prebuilt assets are embedded in the repository under `web/assets/`)
 
-## Quick Start
-
-### Build from Source
-
-```sh
-go build -o freeman ./cmd/freeman
-./freeman
-```
-
-On Windows, Freeman automatically detects **Git Bash**. If Git Bash is not found, it falls back to `cmd`, though normal operation is difficult with `cmd`. You can also specify another shell via `agent.shell` in `config.json`. `.bat` / `.cmd` MCP commands (such as `npx`) are automatically wrapped via `cmd.exe`.
-
-By default, Freeman listens on `http://127.0.0.1:8108/`. Set `server.open_browser` to `true` in `config.json` to open it in your browser at startup.
-
-| Flag | Description |
-|---|---|
-| `--addr host:port` | Override listen address (cannot be combined with `--port`) |
-| `--port port` | Override listen port only |
-| `--home dir` | Override data directory (takes precedence over `FREEMAN_HOME`) |
-| `--help`, `-h` | Show usage and exit |
-
-Press `Ctrl+C` (SIGINT) or send `SIGTERM` to stop safely.
-
-### Run with Docker Compose
-
-```sh
-export WORKSPACE_DIR=/path/to/your/repo
-export OPENCODE_API_KEY=...   # or OPENROUTER_API_KEY / CMD_API_KEY / GEMINI_API_KEY
-docker compose up --build
-```
-
-Then open `http://127.0.0.1:8108/`.
-
-## Initial Setup
-
-1. **Configure an API key**
-   - Open **Options → Providers** (`/options/providers`) and save an API key, or set an environment variable (`OPENCODE_API_KEY`, `OPENROUTER_API_KEY`, `CMD_API_KEY`, or `GEMINI_API_KEY` depending on your provider config).
-   - Keys saved through the UI are encrypted using `$FREEMAN_HOME/secret.key` and are not stored in plaintext in `config.json`.
-2. **Sync models**
-   - Click **Refresh models** in Options, enable the models you want to use, and save.
-3. **Optional: Append system prompt instructions**
-   - Configure additional instructions in **Options → Prompt** (`/options/prompt`). Applied to new sessions.
-4. **Select the default model**
-   - On the home page, select your default model.
-5. **Start a session**
-   - Choose a working directory and click **Start session**.
-
-## Provider Presets
-
-Default presets generated in `config.json`:
-
-| Profile | Base URL | API Key Env |
-|---|---|---|
-| `opencode-go` | `https://opencode.ai/inference/go/openai/v1` | `OPENCODE_API_KEY` |
-| `openrouter` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
-| `commandcode-goat` | `https://api.commandcode.ai/provider/v1` | `CMD_API_KEY` |
-| `gemini` | `https://generativelanguage.googleapis.com/v1beta` | `GEMINI_API_KEY` |
-
-For OpenAI Responses API models, Freeman automatically routes per model after syncing the model list. See `docker/config.example.json` for a full configuration example including `chrome-devtools` MCP.
-
-## Keyboard Shortcuts
-
-- `Ctrl+Enter` (`Cmd+Enter` on macOS): Send message (while a turn is running, injects into the active turn instead)
-- `Ctrl+Shift+Enter` (`Cmd+Shift+Enter`): Queue as follow-up during an active turn
-- `Ctrl+F` (`Cmd+F`) or `/` (outside input): Search within conversation
-- `Alt+I` / `Alt+M`: Focus input / conversation pane
-- `Alt+@` / `Alt+/` / `Alt+R` / `Alt+O`: Open file picker / action dialog / message history / session menu
-- `Alt+↑` / `Alt+↓`: Jump between user turns
-- `Alt+[` / `Alt+]`: Switch to previous/next session with the same working directory
-
-## Data Layout & Backup
-
-```text
-$FREEMAN_HOME/
-├── config.json
-├── secret.key
-├── freeman.sqlite
-├── sessions/<session-id>/
-│   ├── transcript.json
-│   ├── transcript.last-good.json
-│   ├── trace.jsonl
-│   ├── attachments/
-│   └── outputs/
-└── trash/
-```
-
-Back up `freeman.sqlite` and `sessions/` together so session metadata and transcripts remain consistent. If backing up while running, run `PRAGMA wal_checkpoint(TRUNCATE);` on SQLite first.
-
-## Subagents
-
-Configure subagents in **Options → Subagents** by giving each one your preferred name, AI model, and role (for example, "coding" or "review"). When you ask in your prompt to "use subagents", the parent model delegates tasks to them based on their assigned roles.
-
-- A subagent's **name** is a human-friendly nickname only — the AI model does not recognize it.
-- Freeman generates a hash from the subagent's **name and role description**. Changing either mid-session may prevent the parent agent's AI model from recognizing that subagent.
-
-## Model-Initiated Compaction
-
-For long-running tasks, you can instruct the model in your prompt (for example, *"commit at reasonable checkpoints and use the clean tool"*). The AI model will invoke compaction using the `clean` tool to keep the context manageable.
-
-## Execution Time Limits
-
-- **Parent agent (`agent.max_duration_m`, default `0` = unlimited)**: Stops immediately with `stopped_max_duration` when the limit is reached (no wrap-up call).
-- **Subagent (`subagent.max_duration_m`, default `30` minutes, `0` = unlimited)**: Runs one final wrap-up model call (without executing further tools) to report progress, modified files, and remaining work before ending with `stopped_max_duration`.
-
-## MCP Servers
-
-> **Tip**: When you want to add an MCP server, change values in `config.json`, or add a skill, use **Freeman Settings** in the Action Dialog (`Alt+/`). The AI will configure it automatically for you.
-
-Add MCP servers (`stdio` or streamable `http`) under `mcp.servers` in `config.json`, then click **Refresh** in `/options/mcp` (no restart required).
-
-- Only MCP **tools** are supported (no resources/prompts/sampling/elicitation).
-- Tool names are exposed as `mcp__<prefix>__<tool>`.
-- Environment variables and headers support `${VAR}` expansion and are never printed to logs, traces, or UI responses.
-- **Warning**: `stdio` MCP servers execute with Freeman's OS user permissions. Only configure servers you trust.
-
-## HTTP API
-
-Freeman exposes an asynchronous HTTP API under `/api/v1` using Bearer token authentication.
-
-- Issue or revoke tokens in **Options → API** (`/options/api`), or set `FREEMAN_API_TOKEN`. If no token is configured, `/api/v1` returns `404`.
-- Discovery & docs endpoints: `GET /api/v1/`, `GET /api/v1/guide.md`, `GET /api/v1/openapi.json`.
-- Event streaming: `GET /api/v1/turns/:id/events` (SSE with `Last-Event-ID` replay).
-- Supports **Muse** integration via the HTTP API.
+See the [full documentation](https://nazonazoshi.github.io/Freeman/) for installation, initial setup, provider presets, keyboard shortcuts, backup, subagents, compaction, limits, MCP servers, and HTTP API details.
 
 ## Development
 
@@ -251,6 +135,8 @@ Rebuilding only one of the frontend or Go binary does not update the running UI.
 
 ## Documentation
 
+- [Installation &amp; User Guide (English)](https://nazonazoshi.github.io/Freeman/)
+- [インストール方法・使い方ガイド（日本語）](https://nazonazoshi.github.io/Freeman/ja/)
 - [Configuration (including MCP & Skills)](docs/configuration.md)
 - [HTTP API (`/api/v1`)](docs/http-api.md)
 - [Architecture](docs/architecture.md)

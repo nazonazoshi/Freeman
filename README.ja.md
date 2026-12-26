@@ -19,6 +19,11 @@
   </p>
 
   <p>
+    <strong>インストール方法や使い方はこちら →</strong> <a href="https://nazonazoshi.github.io/Freeman/ja/">https://nazonazoshi.github.io/Freeman/ja/</a>（<a href="https://nazonazoshi.github.io/Freeman/">English</a>） ·
+    <strong>リリース:</strong> <a href="https://github.com/nazonazoshi/Freeman/releases/tag/v1.0.0">v1.0.0</a>
+  </p>
+
+  <p>
     <a href="README.md">English</a> · <strong>日本語</strong>
   </p>
 
@@ -61,7 +66,7 @@
 | 実行中の操作 | 差し込み（`inject`）と、ターン終了後に実行する追記キュー（`followup`） |
 | プロバイダ・モデル | OpenCode Go / OpenRouter / Command Code GOAT / Gemini に対応、モデル同期・Thinking Level 変更 |
 | コスト | トークン・キャッシュ・コストの集計 |
-| コンパクション | ターン境界で古いツール出力を省略しコンテキストを圧縮。AIモデルからの `clean` ツール実行にも対応 |
+| コンパクション | ターン境界で古いツール出力を省略しコンテキストを圧縮。AIモデルからの `compact_context` ツール実行（`tool_search` → `tool_invoke` 経由）にも対応 |
 | スキル自動セキュリティチェック | アクションダイアログ（`Alt+/`）の **Skills** からスキルをインストールすると、自動でセキュリティチェックを実行 |
 | MCP | `config.json` で追加した MCP サーバ（stdio / streamable HTTP）のツールを遅延接続で利用 |
 | アクションダイアログによる自動化 | スラッシュコマンド・@ コマンドを廃止し、Git・worktree・Skills・設定に関する操作はアクションダイアログ（Alt+/）から自動化しています。 |
@@ -96,132 +101,11 @@
 
 ## 動作環境
 
-- **Go** 1.27
-- **OS**: macOS / Linux / Windows
+- **OS**: Linux / Windows（macOS 向けバイナリは配布されていません。macOS ではソースからのビルドまたは Docker Compose を使ってください）
+- **Go** 1.27（ソースからビルドする場合のみ必要）
 - **Node.js** 22（フロントエンドを再ビルドするときのみ必要。生成済みの `web/assets/` を同梱）
 
-## クイックスタート
-
-### ソースからビルド
-
-```sh
-go build -o freeman ./cmd/freeman
-./freeman
-```
-
-Windows 版は自動で **Git Bash** を認識します。見つからない場合は `cmd` に設定されますが、通常動作は困難です。`config.json` の `agent.shell` で別のシェルを指定することもできます。MCP サーバの `.bat` / `.cmd`（`npx` など）は自動で `cmd.exe` 経由に包み直します。
-
-既定では `http://127.0.0.1:8108/` で待ち受けます。起動時にブラウザで開くには `config.json` の `server.open_browser` を `true` にしてください。
-
-| フラグ | 意味 |
-|---|---|
-| `--addr host:port` | 待ち受けアドレスを上書き（`--port` と同時指定不可） |
-| `--port ポート` | 待ち受けポートのみ上書き |
-| `--home ディレクトリ` | 保存先を上書き（`FREEMAN_HOME` より優先） |
-| `--help` / `-h` | 使い方を表示して終了 |
-
-`Ctrl+C`（SIGINT）または `SIGTERM` で安全に終了します。
-
-### Docker Compose で起動
-
-```sh
-export WORKSPACE_DIR=/path/to/your/repo
-export OPENCODE_API_KEY=...   # または OPENROUTER_API_KEY / CMD_API_KEY / GEMINI_API_KEY
-docker compose up --build
-```
-
-起動後、`http://127.0.0.1:8108/` を開きます。
-
-## 最初の設定
-
-1. **API キーを設定する**
-   - 「オプション → プロバイダ」（`/options/providers`）で API キーを保存するか、環境変数（`OPENCODE_API_KEY` / `OPENROUTER_API_KEY` / `CMD_API_KEY` / `GEMINI_API_KEY` など）を設定します。
-   - 画面から保存したキーは `$FREEMAN_HOME/secret.key` で暗号化され、`config.json` には平文で残りません。
-2. **モデル一覧を取得する**
-   - オプション画面で「モデル一覧を更新」を押し、使うモデルを有効にして保存します。
-3. **システムプロンプトへの追記（任意）**
-   - 「オプション → プロンプト」（`/options/prompt`）で追加指示を保存できます（新規セッションから反映）。
-4. **既定のモデルを選択する**
-   - トップページで既定のモデルを選択します。
-5. **セッションを開始する**
-   - 作業ディレクトリを選択し、「セッションを開始」でセッションを開始します。
-
-## プロバイダプリセット
-
-`config.json` 初回生成時の既定プリセット:
-
-| プロファイル | 接続先 | API キーの環境変数 |
-|---|---|---|
-| `opencode-go` | `https://opencode.ai/inference/go/openai/v1` | `OPENCODE_API_KEY` |
-| `openrouter` | `https://openrouter.ai/api/v1` | `OPENROUTER_API_KEY` |
-| `commandcode-goat` | `https://api.commandcode.ai/provider/v1` | `CMD_API_KEY` |
-| `gemini` | `https://generativelanguage.googleapis.com/v1beta` | `GEMINI_API_KEY` |
-
-OpenAI Responses API 専用モデルは、モデル一覧の同期後に自動でルーティングされます。`chrome-devtools` MCP を含む完全な設定例は `docker/config.example.json` を参照してください。
-
-## キーボードショートカット
-
-- `Ctrl+Enter`（macOS は `Cmd+Enter`）: 送信（ターン実行中は実行中のターンへ差込）
-- `Ctrl+Shift+Enter`（macOS は `Cmd+Shift+Enter`）: 実行中に追記キューへ追加
-- `Ctrl+F`（macOS は `Cmd+F`）または `/`（入力欄以外）: 会話内検索
-- `Alt+I` / `Alt+M`: 入力欄 / 会話欄へフォーカス
-- `Alt+@` / `Alt+/` / `Alt+R` / `Alt+O`: ファイルダイアログ / アクションダイアログ / メッセージ履歴 / セッションメニュー
-- `Alt+↑` / `Alt+↓`: 前後のユーザーターンへ移動
-- `Alt+[` / `Alt+]`: 同じ作業ディレクトリの前後セッションへ移動
-
-## 保存先とバックアップ
-
-```text
-$FREEMAN_HOME/
-├── config.json
-├── secret.key
-├── freeman.sqlite
-├── sessions/<session-id>/
-│   ├── transcript.json
-│   ├── transcript.last-good.json
-│   ├── trace.jsonl
-│   ├── attachments/
-│   └── outputs/
-└── trash/
-```
-
-バックアップは `freeman.sqlite` と `sessions/` を同じ世代で取得してください。起動中に取得する場合は先に `PRAGMA wal_checkpoint(TRUNCATE);` を実行してください。
-
-## サブエージェント
-
-**オプション → サブエージェント**で、好きな名前・AI モデル・「コーディング用」「レビュー用」などの役割を設定できます。メッセージで「サブエージェントを使ってください。」とプロンプトに記述すると、AI モデルが役割をもとに作業をサブエージェントへ分担します。
-
-- サブエージェントの**名前**は人間用の愛称であり、AI モデルは認識しません。
-- **名前と役割の説明からハッシュを作成している**ため、セッション途中でどちらかを変更すると、親エージェントの AI モデルから認識できなくなる可能性があります。
-
-## AI モデルからのコンパクション
-
-長いタスクを実行させるときに、「適度な区分でコミットし、クリーンツールを使ってください」のようにプロンプトへ記述すると、AI モデルがクリーンツール（`clean`）によるコンパクションを実行します。
-
-## 実行時間の上限
-
-- **親エージェント（`agent.max_duration_m`、既定値 `0` = 無制限）**: 上限到達時にまとめ呼び出しを行わず、そのまま `stopped_max_duration` で停止します。
-- **サブエージェント（`subagent.max_duration_m`、既定値 `30` 分、`0` = 無制限）**: 上限到達時に **1 回だけ** ツールを実行しないまとめ呼び出しを行い、調査・作業結果や変更ファイル・残作業を最終報告してから `stopped_max_duration` で終了します。
-
-## MCP サーバ
-
-> **ヒント**: MCP サーバを追加したいとき、`config.json` の値を変更したいとき、skill を追加したいときは、アクションダイアログ（`Alt+/`）の **Freeman 設定** を使ってください。AI が自動で設定してくれます。
-
-`config.json` の `mcp.servers` に `stdio` または streamable `http` サーバを追記し、`/options/mcp` で「最新の状態に更新」を押すと再起動なしで反映されます。
-
-- 対応するのは **tools のみ**（resources / prompts / sampling / elicitation は非対応）。
-- ツール名は `mcp__<prefix>__<tool>` の形式で公開されます。
-- `env` / `headers` は `${VAR}` 展開に対応し、ログ・トレース・画面レスポンスには出しません。
-- **注意**: `stdio` サーバは Freeman と同じ OS ユーザー権限で実行されます。信頼できるサーバのみ追加してください。
-
-## HTTP API
-
-外部エージェント向けに、Bearer 認証の非同期 HTTP API を `/api/v1` で提供します。
-
-- トークンは「オプション → API」（`/options/api`）または環境変数 `FREEMAN_API_TOKEN` で設定します。未設定時は `404` を返します。
-- ディスカバリ・仕様: `GET /api/v1/`、`GET /api/v1/guide.md`、`GET /api/v1/openapi.json`
-- イベント購読: `GET /api/v1/turns/:id/events`（SSE、`Last-Event-ID` による replay 対応）
-- HTTP API を通じて **Muse** 連携に対応しています。
+インストール方法・使い方（初期設定・プロバイダプリセット・キーボードショートカット・バックアップ・サブエージェント・コンパクション・実行時間上限・MCP サーバ・HTTP API など）は [ガイドサイト](https://nazonazoshi.github.io/Freeman/ja/) を参照してください。
 
 ## 開発
 
@@ -249,8 +133,10 @@ go build -o freeman ./cmd/freeman
 
 フロントエンドだけ、または Go バイナリだけを再ビルドしても、実行中の UI には反映されません。
 
-## ドキュメント
+## インストール・使い方・リファレンス
 
+- [インストール方法・使い方ガイド（日本語）](https://nazonazoshi.github.io/Freeman/ja/)
+- [Installation &amp; User Guide (English)](https://nazonazoshi.github.io/Freeman/)
 - [設定（MCP・スキル含む / 英語）](docs/configuration.md)
 - [HTTP API（`/api/v1` / 英語）](docs/http-api.md)
 - [アーキテクチャ（英語）](docs/architecture.md)

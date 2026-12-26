@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>config.json リファレンス | Freeman ドキュメント</title>
+<meta name="description" content="主要キーと既定値の一覧">
+<link rel="icon" href="../../images/favicon.ico">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/reference/configuration.html">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/reference/configuration.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/reference/configuration.html">
+</head>
+<body>
+<a class="skip" href="#main">本文へスキップ</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../../images/freeman-logo-400.png" alt="">Freeman <small>ドキュメント</small></a>
+<nav class="topnav" aria-label="主要">
+<a href="../getting-started/install.html">はじめに</a>
+<a href="../guide/chat.html">使い方</a>
+<a href="../reference/configuration.html">リファレンス</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../../reference/configuration.html" lang="en" hreflang="en">EN</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">目次</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="ドキュメント"><h2 style="margin-top:0">ドキュメント</h2><ul><li><a href="../index.html">トップ</a></li></ul>
+<h2>はじめに</h2><ul>
+<li><a href="../getting-started/install.html">インストール</a></li>
+<li><a href="../getting-started/setup.html">初期設定</a></li>
+<li><a href="../getting-started/first-session.html">最初のセッション</a></li>
+</ul>
+<h2>使い方ガイド</h2><ul>
+<li><a href="../guide/chat.html">会話画面</a></li>
+<li><a href="../guide/sessions.html">セッション管理</a></li>
+<li><a href="../guide/tools.html">ツールとコンテキスト</a></li>
+<li><a href="../guide/action-dialog.html">アクションダイアログ</a></li>
+<li><a href="../guide/subagents.html">サブエージェント</a></li>
+<li><a href="../guide/mcp.html">MCP サーバー</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">キーボードショートカット</a></li>
+</ul>
+<h2>リファレンス</h2><ul>
+<li><a href="../reference/options.html">Options 画面</a></li>
+<li><a href="../reference/configuration.html" aria-current="page">config.json リファレンス</a></li>
+<li><a href="../reference/cli-env.html">CLI と環境変数</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">データとバックアップ</a></li>
+<li><a href="../reference/security.html">セキュリティ</a></li>
+</ul>
+<h2>サポート</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">トラブルシューティング</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">ドキュメント</a> / リファレンス</p>
+<h1>config.json リファレンス</h1>
+
+<p class="lead"><code>config.json</code> は <code>$FREEMAN_HOME/config.json</code> に置かれます。存在しない場合は既定値で生成されます。画面から保存したユーザーオプション（<code>ui.locale</code>、<code>agent.max_duration_m</code>、<code>subagent.max_duration_m</code>、<code>system_prompt_append</code>、<code>subagent.presets</code>、<code>default_provider</code>、<code>mcp.server.enabled.*</code>、プロバイダ API キー、<code>server.api_token</code>）は SQLite に保存され、<code>config.json</code> より優先されます。有効なモデルは <code>models</code> テーブルに保持されます。</p>
+<h2>最小例</h2>
+<pre><code>{
+  "server": { "addr": "127.0.0.1:8108", "open_browser": false },
+  "default_provider": "opencode-go",
+  "providers": {
+    "opencode-go": { "api_key_env": "OPENCODE_API_KEY" }
+  },
+  "agent": { "bash_timeout_s": 120 }
+}</code></pre>
+<p>完全な設定例はリポジトリの <code>docker/config.example.json</code>、全キーの詳細（英語）は <code>docs/configuration.md</code> を参照してください。</p>
+<h2>サーバー（<code>server</code>）— 起動時固定</h2>
+<table><thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>addr</code></td><td><code>"127.0.0.1:8108"</code></td><td>待ち受けアドレス。ループバック以外にする場合は制限を理解した上で。</td></tr>
+<tr><td><code>base_path</code></td><td><code>""</code></td><td>任意のサブパス接頭辞（例: <code>"/freeman"</code>）</td></tr>
+<tr><td><code>allowed_hosts</code></td><td><code>["localhost", "127.0.0.1"]</code></td><td>許可する <code>Host</code> ヘッダー値。別ホスト/IP から開く場合は更新。</td></tr>
+<tr><td><code>open_browser</code></td><td><code>false</code></td><td>起動時に既定ブラウザを開く</td></tr>
+<tr><td><code>shutdown_timeout_sec</code></td><td><code>10</code></td><td>グレースフルシャットダウンのタイムアウト（秒）</td></tr>
+<tr><td><code>max_concurrent_runs</code></td><td><code>4</code></td><td>同時実行できるターンの上限</td></tr>
+<tr><td><code>api_token</code></td><td><code>""</code></td><td><code>/api/v1</code> 用 Bearer トークン（32 文字以上）。<code>FREEMAN_API_TOKEN</code> が優先。</td></tr>
+</tbody></table>
+<h2>UI と保存先（<code>ui</code> / <code>db</code> / <code>log</code>）</h2>
+<table><thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>ui.locale</code></td><td><code>"ja"</code></td><td>UI 言語（<code>"ja"</code> / <code>"en"</code>）。初回は OS ロケールから初期化。</td></tr>
+<tr><td><code>db.path</code>（起動時固定）</td><td><code>$FREEMAN_HOME/freeman.sqlite</code></td><td>SQLite データベースのパス</td></tr>
+<tr><td><code>log.dir</code>（起動時固定）</td><td><code>""</code></td><td>設定すると stderr に加えて日次ログファイルも書き出す</td></tr>
+</tbody></table>
+<h2>プロバイダ（<code>default_provider</code> / <code>providers</code>）</h2>
+<p><code>default_provider</code> は既定プロファイル名（既定 <code>"opencode-go"</code>）。プリセットは <a href="../getting-started/setup.html">初期設定</a> の表を参照してください。</p>
+<table><thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>protocol</code></td><td>必須</td><td><code>"openai-chat"</code> / <code>"openai-responses"</code> / <code>"gemini"</code>。同期したモデルメタデータがモデルごとに上書きします。</td></tr>
+<tr><td><code>base_url</code></td><td>必須</td><td>プロバイダ API のベース URL</td></tr>
+<tr><td><code>models_url</code></td><td>—</td><td>モデルカタログのエンドポイント（省略時は <code>base_url</code> から導出）</td></tr>
+<tr><td><code>api_key</code> / <code>api_key_env</code></td><td>—</td><td>API キー / 環境変数名（<code>api_key</code> が優先）</td></tr>
+<tr><td><code>default_model</code></td><td>—</td><td>このプロファイルの既定モデル ID</td></tr>
+<tr><td><code>user_agent</code></td><td><code>"freeman/0.1"</code></td><td>カスタム <code>User-Agent</code></td></tr>
+<tr><td><code>timeout_seconds</code></td><td><code>300</code></td><td>HTTP リクエストのタイムアウト（秒）</td></tr>
+</tbody></table>
+<h2>エージェント（<code>agent</code>）</h2>
+<table><thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>reasoning_effort</code></td><td><code>"high"</code></td><td>既定の思考レベル（<code>auto</code>/<code>off</code>/<code>none</code>/<code>minimal</code>/<code>low</code>/<code>medium</code>/<code>high</code>/<code>xhigh</code>/<code>max</code>）</td></tr>
+<tr><td><code>bash_timeout_s</code></td><td><code>120</code></td><td><code>bash</code> ツールのタイムアウト（秒）</td></tr>
+<tr><td><code>tool_output_max_chars</code></td><td><code>4000</code></td><td>ツール出力のインライン上限（全文は <code>outputs/</code> へ）</td></tr>
+<tr><td><code>max_duration_m</code></td><td><code>0</code></td><td>ターンの上限（分、<code>0</code> = 無制限、上限 10080）。オプションから即時反映。</td></tr>
+<tr><td><code>max_cost_usd</code></td><td><code>0</code></td><td>ターンあたりコスト上限（USD、<code>0</code> = 無効）</td></tr>
+<tr><td><code>shell</code></td><td>OS 既定</td><td>シェルの上書き（<code>bash</code>/<code>cmd</code>/<code>powershell</code>/<code>pwsh</code>/フルパス）</td></tr>
+<tr><td><code>system_prompt_append</code></td><td><code>""</code></td><td>新規セッションのシステムプロンプトへの追記</td></tr>
+<tr><td><code>compaction.enabled</code></td><td><code>true</code></td><td>ターン境界でのコンテキスト圧縮</td></tr>
+<tr><td><code>compaction.reserve_tokens</code></td><td><code>16384</code></td><td>圧縮時に確保するトークン数</td></tr>
+<tr><td><code>compaction.keep_recent_tokens</code></td><td><code>20000</code></td><td>そのまま保持する直近トークン数</td></tr>
+<tr><td><code>request_max_retries</code> / <code>stream_max_retries</code></td><td><code>4</code> / <code>5</code></td><td>リクエスト失敗 / ストリーム中断時の再試行回数</td></tr>
+<tr><td><code>stream_idle_timeout_ms</code></td><td><code>300000</code></td><td>ストリームのアイドルタイムアウト（ミリ秒）</td></tr>
+</tbody></table>
+<h2>上限・ツール検索・サブエージェント・保持</h2>
+<table><thead><tr><th>キー</th><th>既定値</th><th>説明</th></tr></thead><tbody>
+<tr><td><code>limits.message_max_runes</code></td><td><code>20000</code></td><td>入力メッセージの最大文字数</td></tr>
+<tr><td><code>limits.attachment_max_bytes</code></td><td><code>2097152</code></td><td>添付 1 ファイルの上限（2 MiB）</td></tr>
+<tr><td><code>limits.attachment_request_bytes</code></td><td><code>4194304</code></td><td>1 リクエストのアップロード合計上限（4 MiB）</td></tr>
+<tr><td><code>tools.search.max_results</code></td><td><code>8</code></td><td><code>tool_search</code> の既定結果数</td></tr>
+<tr><td><code>tools.search.always_public</code></td><td><code>[]</code></td><td>モデルの <code>tools</code> 配列に常に含めるツール名</td></tr>
+<tr><td><code>subagent.enabled</code></td><td><code>true</code></td><td><code>subagent</code> ツールを公開する</td></tr>
+<tr><td><code>subagent.max_duration_m</code></td><td><code>30</code></td><td>子ターンあたりの上限（分、<code>0</code> = 無制限）</td></tr>
+<tr><td><code>session_retention.max_sessions_per_cwd</code></td><td><code>50</code></td><td>作業ディレクトリあたりの既定保持数</td></tr>
+<tr><td><code>session_retention.trash_retention_days</code></td><td><code>30</code></td><td>ゴミ箱セッションを削除するまでの日数</td></tr>
+<tr><td><code>model_overrides</code></td><td><code>{}</code></td><td>モデルごとのコンテキスト長・料金の上書き</td></tr>
+</tbody></table>
+<p>MCP（<code>mcp.*</code>）と Skills の詳細は <a href="../guide/mcp.html">MCP サーバー</a> / <a href="../guide/skills.html">Skills</a> を参照してください。反映方法（再読み込み・起動時固定・ターン実行中は <code>409</code>）は <a href="options.html">Options 画面</a> を参照してください。</p>
+
+<nav class="prevnext" aria-label="ページ送り"><span class="prev"><a href="../reference/options.html">← Options 画面</a></span><span class="next"><a href="../reference/cli-env.html">CLI と環境変数 →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+素の HTML/CSS で作られた静的サイトです（ビルド不要）。英語版ドキュメントは <a href="../../reference/configuration.html" lang="en" hreflang="en">English</a>、詳細な開発者向けリファレンスはリポジトリの <code>docs/configuration.md</code>・<code>docs/http-api.md</code>・<code>docs/architecture.md</code> を参照してください。</span>
+</div></footer>
+</body>
+</html>

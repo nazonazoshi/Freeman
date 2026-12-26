@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard Shortcuts | Freeman Documentation</title>
+<meta name="description" content="Keys for sending, searching, dialogs, and navigation">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/shortcuts.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/shortcuts.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/shortcuts.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/guide/shortcuts.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html" aria-current="page">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / User Guide</p>
+<h1>Keyboard Shortcuts</h1>
+
+<p class="lead">On macOS, use <span class="kbd">Cmd</span> in place of <span class="kbd">Ctrl</span>. <span class="kbd">Alt</span> corresponds to Option, but because Option+letter produces special characters on macOS, <span class="kbd">Alt+O</span> (matched by physical key) and non-arrow Alt shortcuts may not work as expected.</p>
+<table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+<tr><td><span class="kbd">Ctrl+Enter</span> / <span class="kbd">Cmd+Enter</span></td><td>Send (injects into the running turn if one is active)</td></tr>
+<tr><td><span class="kbd">Ctrl+Shift+Enter</span> / <span class="kbd">Cmd+Shift+Enter</span></td><td>Add to the follow-up queue while a turn is running</td></tr>
+<tr><td><span class="kbd">Ctrl+F</span> / <span class="kbd">Cmd+F</span>, or <span class="kbd">/</span> (outside composer)</td><td>Open in-conversation search</td></tr>
+<tr><td><span class="kbd">Enter</span> / <span class="kbd">Shift+Enter</span> (in search box)</td><td>Jump to next / previous match</td></tr>
+<tr><td><span class="kbd">Esc</span> (in search box)</td><td>Close search</td></tr>
+<tr><td><span class="kbd">Alt+I</span> / <span class="kbd">Alt+M</span></td><td>Focus composer / conversation pane</td></tr>
+<tr><td><span class="kbd">Alt+@</span></td><td>Open file picker for attachments</td></tr>
+<tr><td><span class="kbd">Alt+/</span></td><td>Open Action Dialog (create session, Git, worktree, Freeman settings, Skills)</td></tr>
+<tr><td><span class="kbd">Alt+R</span></td><td>Open message history</td></tr>
+<tr><td><span class="kbd">Alt+O</span></td><td>Open session menu (when menu button is present)</td></tr>
+<tr><td><span class="kbd">Alt+↑</span> / <span class="kbd">Alt+↓</span></td><td>Jump to previous / next user turn</td></tr>
+<tr><td><span class="kbd">Alt+[</span> / <span class="kbd">Alt+]</span></td><td>Switch to previous / next session in the same working directory</td></tr>
+<tr><td><span class="kbd">Esc</span> (session menu / message history)</td><td>Close menu</td></tr>
+<tr><td><span class="kbd">←</span> / <span class="kbd">→</span> / <span class="kbd">Home</span> / <span class="kbd">End</span> (Action Dialog tabs)</td><td>Move to previous / next / first / last tab</td></tr>
+</tbody></table>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../guide/skills.html">← Skills</a></span><span class="next"><a href="../reference/options.html">Options Screen →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/guide/shortcuts.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>

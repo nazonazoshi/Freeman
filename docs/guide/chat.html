@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat | Freeman Documentation</title>
+<meta name="description" content="Streaming responses, tool execution, attachments, and mid-turn controls">
+<link rel="icon" href="../images/favicon.ico">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="alternate" hreflang="en" href="https://nazonazoshi.github.io/Freeman/guide/chat.html">
+<link rel="alternate" hreflang="ja" href="https://nazonazoshi.github.io/Freeman/ja/guide/chat.html">
+<link rel="alternate" hreflang="x-default" href="https://nazonazoshi.github.io/Freeman/guide/chat.html">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="header-in">
+<a class="brand" href="../index.html"><img src="../images/freeman-logo-400.png" alt="">Freeman <small>Docs</small></a>
+<nav class="topnav" aria-label="Primary">
+<a href="../getting-started/install.html">Getting Started</a>
+<a href="../guide/chat.html">Guide</a>
+<a href="../reference/configuration.html">Reference</a>
+<a href="../faq.html">FAQ</a>
+</nav>
+<a class="lang-switch" href="../ja/guide/chat.html" lang="ja" hreflang="ja">日本語</a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="sidebar" onclick="var s=document.getElementById('sidebar');var o=s.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+</div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><nav aria-label="Documentation"><h2 style="margin-top:0">Documentation</h2><ul><li><a href="../index.html">Home</a></li></ul>
+<h2>Getting Started</h2><ul>
+<li><a href="../getting-started/install.html">Installation</a></li>
+<li><a href="../getting-started/setup.html">Initial Setup</a></li>
+<li><a href="../getting-started/first-session.html">First Session</a></li>
+</ul>
+<h2>User Guide</h2><ul>
+<li><a href="../guide/chat.html" aria-current="page">Chat</a></li>
+<li><a href="../guide/sessions.html">Sessions</a></li>
+<li><a href="../guide/tools.html">Tools &amp; Context</a></li>
+<li><a href="../guide/action-dialog.html">Action Dialog</a></li>
+<li><a href="../guide/subagents.html">Subagents</a></li>
+<li><a href="../guide/mcp.html">MCP Servers</a></li>
+<li><a href="../guide/skills.html">Skills</a></li>
+<li><a href="../guide/shortcuts.html">Keyboard Shortcuts</a></li>
+</ul>
+<h2>Reference</h2><ul>
+<li><a href="../reference/options.html">Options Screen</a></li>
+<li><a href="../reference/configuration.html">config.json Reference</a></li>
+<li><a href="../reference/cli-env.html">CLI &amp; Environment</a></li>
+<li><a href="../reference/http-api.html">HTTP API</a></li>
+<li><a href="../reference/data-backup.html">Data &amp; Backup</a></li>
+<li><a href="../reference/security.html">Security</a></li>
+</ul>
+<h2>Support</h2><ul>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../troubleshooting.html">Troubleshooting</a></li>
+</ul></nav></aside>
+<main id="main">
+<p style="color:var(--muted);font-size:.88rem;margin:0 0 .4rem"><a href="../index.html">Docs</a> / User Guide</p>
+<h1>Chat</h1>
+
+<p class="lead">On the chat screen, you interact with the model and track tool execution progress in real time.</p>
+<h2>Basic Interaction</h2>
+<ul>
+<li>Type your prompt in the composer and send it (<span class="kbd">Ctrl+Enter</span> / <span class="kbd">Cmd+Enter</span> on macOS).</li>
+<li>Responses stream live and tool calls appear as one-line summaries. Outputs over the limit are truncated in the chat view, with the full output saved under <code>sessions/&lt;id&gt;/outputs/</code>.</li>
+<li>Because generation runs on the server independently of the browser connection, closing the tab never stops a turn, and reconnecting resumes display.</li>
+</ul>
+<figure><img src="../images/chat.png" width="1170" height="844" alt="Chat screen with streaming response and tool execution summaries"><figcaption>Chat screen (desktop)</figcaption></figure>
+<figure><img src="../images/chat-mobile.png" width="560" height="1217" alt="Chat screen on mobile" style="max-width:280px"><figcaption>Chat screen (mobile)</figcaption></figure>
+<h2>Attachments</h2>
+<ul>
+<li><strong>Images</strong>: PNG / JPEG / WebP / GIF</li>
+<li><strong>Text</strong>: <code>.txt</code> / <code>.md</code> / <code>.csv</code></li>
+<li>Default limits: 2 MiB per file (<code>limits.attachment_max_bytes</code>), 4 MiB total per request (<code>limits.attachment_request_bytes</code>), 20,000 characters per message (<code>limits.message_max_runes</code>)</li>
+</ul>
+<h2>Controls During a Running Turn</h2>
+<ul>
+<li><strong>Inject</strong>: sending a message while a turn is running injects it into the active turn so the model picks it up on the next response step.</li>
+<li><strong>Follow-up Queue</strong>: press <span class="kbd">Ctrl+Shift+Enter</span> to queue a message to run after the current turn finishes. Queued items can be canceled from the UI. The queue lives in memory and is cleared on server restart.</li>
+<li><strong>Stop</strong>: cancel the currently running turn.</li>
+</ul>
+<h2>In-Conversation Search &amp; Navigation</h2>
+<p>Press <span class="kbd">Ctrl+F</span> (<span class="kbd">Cmd+F</span> on macOS) or <span class="kbd">/</span> outside the composer to open in-conversation search. See <a href="shortcuts.html">Keyboard Shortcuts</a> for all navigation shortcuts.</p>
+<h2>Thinking Level &amp; Cost</h2>
+<p>You can adjust the Thinking Level from the composer area and view token, cache, and cost summaries directly on screen. Duration and cost caps can be configured in settings (<a href="tools.html">Tools &amp; Context</a>).</p>
+
+<nav class="prevnext" aria-label="Pagination"><span class="prev"><a href="../getting-started/first-session.html">← First Session</a></span><span class="next"><a href="../guide/sessions.html">Sessions →</a></span></nav>
+</main>
+</div>
+<footer class="site-footer"><div class="footer-in">
+<img src="../images/maxdigital-logo.png" alt="MAXDIGITAL CO., LTD.">
+<span>Copyright (C) 2026 MAXDIGITAL CO., LTD. / GNU General Public License v3.0 or later<br>
+Plain HTML/CSS static site (no build step). Japanese documentation is available in <a href="../ja/guide/chat.html" lang="ja" hreflang="ja">日本語</a>. For detailed developer references, see <code>docs/configuration.md</code>, <code>docs/http-api.md</code>, and <code>docs/architecture.md</code> in the repository.</span>
+</div></footer>
+</body>
+</html>
